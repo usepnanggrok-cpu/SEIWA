@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 90" width="420" height="90">
+  <g transform="translate(5, 5)">
+    <!-- Outer Triangle Frame -->
+    <polygon points="40,5 75,72 5,72" fill="none" stroke="#011C40" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+
+    <!-- 3 Stars Pyramid Inside Triangle -->
+    <!-- Top Star (Center Top) -->
+    <polygon points="40,20 42.5,27.5 50,27.5 44,32 46.5,39.5 40,35 33.5,39.5 36,32 30,27.5 37.5,27.5" fill="#2563EB" />
+
+    <!-- Bottom Left Star -->
+    <polygon points="25,44 27.5,51.5 35,51.5 29,56 31.5,63.5 25,59 18.5,63.5 21,56 15,51.5 22.5,51.5" fill="#2563EB" />
+
+    <!-- Bottom Right Star -->
+    <polygon points="55,44 57.5,51.5 65,51.5 59,56 61.5,63.5 55,59 48.5,63.5 51,56 45,51.5 52.5,51.5" fill="#2563EB" />
+  </g>
+
+  <!-- Divider Line -->
+  <line x1="95" y1="12" x2="95" y2="78" stroke="#CBD5E1" stroke-width="1.5" />
+
+  <!-- Typography Branding -->
+  <text x="110" y="36" font-family="'Helvetica', 'Arial', sans-serif" font-weight="bold" font-size="24" letter-spacing="2" fill="#011C40">
+    MITSUBOSHI
+  </text>
+  <text x="110" y="55" font-family="'Helvetica', 'Arial', sans-serif" font-weight="bold" font-size="12" letter-spacing="1.5" fill="#2563EB">
+    PT. SEIWA INDONESIA
+  </text>
+  <text x="110" y="70" font-family="'Helvetica', 'Arial', sans-serif" font-weight="normal" font-size="9" letter-spacing="1" fill="#64748B">
+    VANBELT QUALITY CONTROL DIVISION
+  </text>
+</svg>

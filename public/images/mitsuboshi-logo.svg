@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 110" width="100%" height="100%">
+  <defs>
+    <!-- Cyan/Blue Glow Filter -->
+    <filter id="logo-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur1" />
+      <feGaussianBlur stdDeviation="8" result="blur2" />
+      <feComponentTransfer in="blur2" result="brightBlur">
+        <feFuncA type="linear" slope="0.8"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="brightBlur" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="tri-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+
+    <linearGradient id="star-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <linearGradient id="text-white" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F0F9FF" />
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#logo-glow)">
+    <!-- Triangle Emblem (Left Side) -->
+    <g transform="translate(10, 5)">
+      <!-- Outer Triangle -->
+      <polygon points="50,10 95,92 5,92" fill="none" stroke="url(#tri-stroke)" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" />
+
+      <!-- Top Star -->
+      <polygon points="50,28 53,37.5 62.5,37.5 54.8,43 57.8,52.5 50,47 42.2,52.5 45.2,43 37.5,37.5 47,37.5" fill="url(#star-fill)" />
+
+      <!-- Bottom Left Star -->
+      <polygon points="31,57 34,66.5 43.5,66.5 35.8,72 38.8,81.5 31,76 23.2,81.5 26.2,72 18.5,66.5 28,66.5" fill="url(#star-fill)" />
+
+      <!-- Bottom Right Star -->
+      <polygon points="69,57 72,66.5 81.5,66.5 73.8,72 76.8,81.5 69,76 61.2,81.5 64.2,72 56.5,66.5 66,66.5" fill="url(#star-fill)" />
+    </g>
+
+    <!-- Text Branding "MITSUBOSHI" -->
+    <text x="125" y="60" font-family="'Inter', 'Helvetica', 'Arial', sans-serif" font-weight="900" font-size="34" letter-spacing="3" fill="url(#text-white)">
+      MITSUBOSHI
+    </text>
+
+    <!-- Subtitle "BELTING / SEIWA INDONESIA" -->
+    <text x="127" y="80" font-family="'Inter', 'Helvetica', 'Arial', sans-serif" font-weight="700" font-size="11" letter-spacing="4" fill="#38BDF8">
+      PT. SEIWA INDONESIA
+    </text>
+  </g>
+</svg>
