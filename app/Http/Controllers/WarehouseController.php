@@ -8,6 +8,7 @@ use App\Models\ActivityLog;
 use App\Models\MasterLocation;
 use App\Models\MasterPart;
 use App\Models\WarehouseStock;
+use App\Services\WarehouseService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -15,49 +16,15 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class WarehouseController extends Controller
 {
+    public function __construct(
+        protected WarehouseService $warehouseService
+    ) {}
+
     public function index(Request $request)
     {
-        $query = WarehouseStock::with(['inspection', 'creator']);
+        $items = $this->warehouseService->getFilteredStocks($request);
+        $kpi = $this->warehouseService->getWarehouseKpi();
 
-        // Search
-        if ($request->filled('search')) {
-            $s = $request->search;
-            $query->where(function ($q) use ($s) {
-                $q->where('item_code', 'like', "%{$s}%")
-                    ->orWhere('part_number', 'like', "%{$s}%")
-                    ->orWhere('product_name', 'like', "%{$s}%")
-                    ->orWhere('lot_number', 'like', "%{$s}%");
-            });
-        }
-
-        // Filters
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-
-        if ($request->filled('part_number')) {
-            $query->where('part_number', $request->part_number);
-        }
-
-        if ($request->filled('location')) {
-            $query->where('location', $request->location);
-        }
-
-        if ($request->filled('date')) {
-            $query->whereDate('entry_date', $request->date);
-        }
-
-        $items = $query->latest('entry_date')->paginate(15)->withQueryString();
-
-        // Summary KPI
-        $kpi = [
-            'total_stock' => (int) WarehouseStock::sum('quantity'),
-            'available_stock' => (int) WarehouseStock::sum('available_stock'),
-            'total_batches' => WarehouseStock::count(),
-            'lulus_stock' => (int) WarehouseStock::where('status', 'Lulus')->sum('quantity'),
-        ];
-
-        // Dropdowns
         $parts = MasterPart::where('status', 'active')->get();
         $locations = MasterLocation::where('status', 'active')->get();
         $statuses = ['Lulus', 'Reject', 'Karantina', 'Dipindahkan', 'Keluar'];
@@ -77,12 +44,7 @@ class WarehouseController extends Controller
     public function store(StoreWarehouseStockRequest $request)
     {
         $validated = $request->validated();
-
-        $prefix = 'GDG-'.date('ymd').'-';
-        $latest = WarehouseStock::where('item_code', 'like', "{$prefix}%")->orderBy('id', 'desc')->first();
-        $nextNum = $latest ? str_pad(((int) substr($latest->item_code, -3)) + 1, 3, '0', STR_PAD_LEFT) : '001';
-
-        $validated['item_code'] = $prefix.$nextNum;
+        $validated['item_code'] = $this->warehouseService->generateItemCode();
         $validated['available_stock'] = $validated['available_stock'] ?? $validated['quantity'];
         $validated['created_by'] = Auth::id();
 
@@ -155,31 +117,7 @@ class WarehouseController extends Controller
 
     public function exportPdf(Request $request)
     {
-        $query = WarehouseStock::query();
-
-        if ($request->filled('search')) {
-            $s = $request->search;
-            $query->where(function ($q) use ($s) {
-                $q->where('item_code', 'like', "%{$s}%")
-                    ->orWhere('part_number', 'like', "%{$s}%")
-                    ->orWhere('product_name', 'like', "%{$s}%")
-                    ->orWhere('lot_number', 'like', "%{$s}%");
-            });
-        }
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-        if ($request->filled('part_number')) {
-            $query->where('part_number', $request->part_number);
-        }
-        if ($request->filled('location')) {
-            $query->where('location', $request->location);
-        }
-        if ($request->filled('date')) {
-            $query->whereDate('entry_date', $request->date);
-        }
-
-        $items = $query->latest('entry_date')->get();
+        $items = $this->warehouseService->getAllFilteredStocks($request);
 
         $kpi = [
             'total_items' => $items->count(),
@@ -211,31 +149,7 @@ class WarehouseController extends Controller
 
     public function exportCsv(Request $request): StreamedResponse
     {
-        $query = WarehouseStock::query();
-
-        if ($request->filled('search')) {
-            $s = $request->search;
-            $query->where(function ($q) use ($s) {
-                $q->where('item_code', 'like', "%{$s}%")
-                    ->orWhere('part_number', 'like', "%{$s}%")
-                    ->orWhere('product_name', 'like', "%{$s}%")
-                    ->orWhere('lot_number', 'like', "%{$s}%");
-            });
-        }
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-        if ($request->filled('part_number')) {
-            $query->where('part_number', $request->part_number);
-        }
-        if ($request->filled('location')) {
-            $query->where('location', $request->location);
-        }
-        if ($request->filled('date')) {
-            $query->whereDate('entry_date', $request->date);
-        }
-
-        $items = $query->latest('entry_date')->get();
+        $items = $this->warehouseService->getAllFilteredStocks($request);
 
         ActivityLog::log('export_warehouse_csv', "Mengekspor data gudang ke CSV ({$items->count()} item)", 'WarehouseStock');
 
