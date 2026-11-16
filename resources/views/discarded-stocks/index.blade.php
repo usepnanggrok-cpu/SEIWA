@@ -151,7 +151,8 @@
                             class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
                             <option value="">Semua Line</option>
                             @foreach($lines as $ln)
-                                <option value="{{ $ln->line_name }}" {{ request('production_line') == $ln->line_name ? 'selected' : '' }}>{{ $ln->line_name }}</option>
+                                @php $lineName = is_object($ln) ? ($ln->line_name ?? $ln->name ?? '') : $ln; @endphp
+                                <option value="{{ $lineName }}" {{ request('production_line') == $lineName ? 'selected' : '' }}>{{ $lineName }}</option>
                             @endforeach
                         </select>
                     </div>

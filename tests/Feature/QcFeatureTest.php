@@ -302,6 +302,15 @@ class QcFeatureTest extends TestCase
         $this->assertEquals('application/pdf', $responseUser->headers->get('content-type'));
     }
 
+    public function test_admin_and_user_can_view_discarded_stocks_index(): void
+    {
+        $responseAdmin = $this->actingAs($this->admin)->get(route('discarded-stocks.index'));
+        $responseAdmin->assertStatus(200);
+
+        $responseUser = $this->actingAs($this->inspector)->get(route('discarded-stocks.index'));
+        $responseUser->assertStatus(200);
+    }
+
     public function test_admin_can_export_discarded_stocks_pdf(): void
     {
         $response = $this->actingAs($this->admin)->get(route('discarded-stocks.pdf'));
