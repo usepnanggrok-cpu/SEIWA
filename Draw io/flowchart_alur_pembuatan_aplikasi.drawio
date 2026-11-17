@@ -1,0 +1,416 @@
+<mxfile host="app.diagrams.net" modified="2026-11-17T04:15:00.000Z" agent="Antigravity" version="24.0.0">
+  <!-- ========================================================================= -->
+  <!-- TAB 1: FLOWCHART ALUR PEMBUATAN APLIKASI SEIWA QC (TAILORED UNTUK PROJECT) -->
+  <!-- ========================================================================= -->
+  <diagram id="flowchart-seiwa-qc" name="Alur Pembuatan Aplikasi SEIWA QC">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== KOLOM 1 ==================== -->
+        <!-- 1. Mulai -->
+        <mxCell id="s1_mulai" value="Mulai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;strokeWidth=2;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="85" y="30" width="130" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 2. Preparation (Hexagon) -->
+        <mxCell id="s1_prep" value="Alat : Laptop,&#xa;Bahan : Laragon,&#xa;VSCode, MySQL,&#xa;Laravel 11" style="shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;spacingLeft=5;spacingRight=5;" vertex="1" parent="1">
+          <mxGeometry x="70" y="110" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- 3. Buka Laragon -->
+        <mxCell id="s1_laragon" value="Buka laragon lalu&#xa;klik &quot;Start All&quot;" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="75" y="205" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 4. Database -->
+        <mxCell id="s1_db" value="Membuat database&#xa;qc_vanbelt" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="75" y="285" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 5. Install Laravel -->
+        <mxCell id="s1_laravel" value="Menginstal Laravel 11&#xa;menggunakan&#xa;composer" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="75" y="365" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- 6. VS Code -->
+        <mxCell id="s1_vscode" value="Membuka project&#xa;SEIWA pada&#xa;Visual Studio Code" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="75" y="450" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- 7. Config .env -->
+        <mxCell id="s1_env" value="Melakukan&#xa;konfigurasi project&#xa;pada file .env" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="75" y="535" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- 8. Layout Dasar -->
+        <mxCell id="s1_layout" value="Membuat tampilan&#xa;dasar website&#xa;(Navbar, Sidebar,&#xa;Footer, dan CSS)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="75" y="620" width="150" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- 9. Connector A -->
+        <mxCell id="s1_conn_a" value="A" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontStyle=1;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="125" y="715" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Edges Kolom 1 -->
+        <mxCell id="se1_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s1_mulai" target="s1_prep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se1_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s1_prep" target="s1_laragon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se1_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s1_laragon" target="s1_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se1_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s1_db" target="s1_laravel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se1_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s1_laravel" target="s1_vscode">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se1_6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s1_vscode" target="s1_env">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se1_7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s1_env" target="s1_layout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se1_8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s1_layout" target="s1_conn_a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== KOLOM 2 ==================== -->
+        <!-- 1. Connector A Top -->
+        <mxCell id="s2_conn_a" value="A" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontStyle=1;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="375" y="30" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 2. Fitur Autentikasi -->
+        <mxCell id="s2_auth" value="Mengembangkan fitur&#xa;autentikasi &amp; peran&#xa;(Admin &amp; User)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="325" y="115" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 3. Fitur Master Data -->
+        <mxCell id="s2_master" value="Mengembangkan fitur&#xa;master data (Part,&#xa;Line, Defect, Lokasi)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="325" y="200" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 4. Modul Inspeksi QC -->
+        <mxCell id="s2_inspeksi" value="Mengembangkan modul&#xa;inspeksi Quality&#xa;Control Vanbelt" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="325" y="285" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 5. Papan Kanban QC -->
+        <mxCell id="s2_kanban" value="Mengembangkan sistem&#xa;papan Kanban QC&#xa;kolaboratif" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="325" y="370" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- 6. Tracking Produksi & Verifikasi -->
+        <mxCell id="s2_tracking" value="Mengembangkan fitur&#xa;tracking produksi &amp;&#xa;verifikasi QC" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="325" y="455" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- 7. Integrasi Stok Gudang & Reject -->
+        <mxCell id="s2_integrasi" value="Mengintegrasikan&#xa;stok gudang &amp;&#xa;data reject otomatis" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="325" y="540" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 8. Connector B Bottom -->
+        <mxCell id="s2_conn_b" value="B" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontStyle=1;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="375" y="625" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Edges Kolom 2 -->
+        <mxCell id="se2_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s2_conn_a" target="s2_auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s2_auth" target="s2_master">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s2_master" target="s2_inspeksi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s2_inspeksi" target="s2_kanban">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s2_kanban" target="s2_tracking">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2_6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s2_tracking" target="s2_integrasi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2_7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s2_integrasi" target="s2_conn_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== KOLOM 3 ==================== -->
+        <!-- 1. Connector B Top -->
+        <mxCell id="s3_conn_b" value="B" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontStyle=1;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="625" y="30" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 2. Ekspor Laporan -->
+        <mxCell id="s3_laporan" value="Mengembangkan fitur&#xa;ekspor laporan&#xa;(PDF &amp; Excel/CSV)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="575" y="115" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 3. Fitur Pendukung -->
+        <mxCell id="s3_support" value="Menambahkan fitur&#xa;pendukung (Multi-bahasa,&#xa;Audio Alert &amp; Notifikasi)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="575" y="200" width="150" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- 4. Pengujian Sistem -->
+        <mxCell id="s3_uji" value="Melakukan&#xa;pengujian sistem&#xa;(Pint &amp; PHPUnit)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="575" y="300" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 5. Decision Diamond -->
+        <mxCell id="s3_decision" value="Apakah&#xa;semua fitur&#xa;berjalan&#xa;dengan&#xa;baik?" style="rhombus;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="570" y="385" width="160" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- 6. Perbaikan Sistem -->
+        <mxCell id="s3_perbaikan" value="Perbaikan sistem" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="780" y="410" width="140" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 7. Parallelogram: Aplikasi Siap Digunakan -->
+        <mxCell id="s3_ready" value="Aplikasi Manajemen&#xa;Kanban Siap Digunakan" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="550" y="525" width="200" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- 8. Selesai -->
+        <mxCell id="s3_selesai" value="Selesai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;strokeWidth=2;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="585" y="625" width="130" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Edges Kolom 3 -->
+        <mxCell id="se3_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s3_conn_b" target="s3_laporan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s3_laporan" target="s3_support">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s3_support" target="s3_uji">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s3_uji" target="s3_decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3_tidak" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;endArrow=classic;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="s3_decision" target="s3_perbaikan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3_loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;entryX=1;entryY=0.5;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s3_perbaikan" target="s3_uji">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se3_ya" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="s3_decision" target="s3_ready">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3_end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="s3_ready" target="s3_selesai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 2: PERSIS 100% SESUAI GAMBAR REFERENSI ASLI                          -->
+  <!-- ========================================================================= -->
+  <diagram id="flowchart-gambar-asli" name="Sesuai Teks Gambar Referensi">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="ref_0" />
+        <mxCell id="ref_1" parent="ref_0" />
+
+        <!-- Kolom 1 -->
+        <mxCell id="rc1_mulai" value="Mulai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;strokeWidth=2;fontStyle=1;fontSize=13;" vertex="1" parent="ref_1">
+          <mxGeometry x="85" y="30" width="130" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc1_prep" value="Alat : Laptop,&#xa;Bahan : Laragon,&#xa;VScode,MySql,&#xa;Laravel" style="shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;spacingLeft=5;spacingRight=5;" vertex="1" parent="ref_1">
+          <mxGeometry x="70" y="110" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc1_laragon" value="Buka laragon lalu&#xa;klik &quot;Start All&quot;" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="75" y="205" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc1_db" value="Membuat database&#xa;db_indihome_ci" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="75" y="285" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc1_ci" value="Menginstal&#xa;CodeIgniter 4&#xa;menggunakan&#xa;composer" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="75" y="365" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc1_vscode" value="Membuka project&#xa;indihome pada&#xa;Visual Studio Code" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="75" y="450" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc1_env" value="Melakukan&#xa;konfigurasi project&#xa;pada file .env" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="75" y="535" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc1_layout" value="Membuat tampilan&#xa;dasar website&#xa;(Navbar, Footer,&#xa;Home, dan Css)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="75" y="620" width="150" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc1_conn_a" value="A" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontStyle=1;strokeWidth=2;fontSize=14;" vertex="1" parent="ref_1">
+          <mxGeometry x="125" y="715" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Edges Kolom 1 -->
+        <mxCell id="re1_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc1_mulai" target="rc1_prep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re1_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc1_prep" target="rc1_laragon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re1_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc1_laragon" target="rc1_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re1_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc1_db" target="rc1_ci">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re1_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc1_ci" target="rc1_vscode">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re1_6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc1_vscode" target="rc1_env">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re1_7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc1_env" target="rc1_layout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re1_8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc1_layout" target="rc1_conn_a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Kolom 2 -->
+        <mxCell id="rc2_conn_a" value="A" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontStyle=1;strokeWidth=2;fontSize=14;" vertex="1" parent="ref_1">
+          <mxGeometry x="375" y="30" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc2_paket" value="Mengembangkan&#xa;fitur paket internet" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="325" y="115" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc2_kontak" value="Mengembangkan&#xa;fitur kontak" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="325" y="200" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc2_admin" value="Mengembangkan&#xa;sistem admin" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="325" y="285" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc2_daftar" value="Mengembangkan&#xa;sistem pendaftaran&#xa;pelanggan" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="325" y="370" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc2_status" value="Mengembangkan&#xa;fitur cek status&#xa;pendaftaran" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="325" y="455" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc2_gsheet" value="Mengintegrasikan&#xa;Google Sheets" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="325" y="540" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc2_conn_b" value="B" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontStyle=1;strokeWidth=2;fontSize=14;" vertex="1" parent="ref_1">
+          <mxGeometry x="375" y="625" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Edges Kolom 2 -->
+        <mxCell id="re2_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc2_conn_a" target="rc2_paket">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re2_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc2_paket" target="rc2_kontak">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re2_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc2_kontak" target="rc2_admin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re2_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc2_admin" target="rc2_daftar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re2_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc2_daftar" target="rc2_status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re2_6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc2_status" target="rc2_gsheet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re2_7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc2_gsheet" target="rc2_conn_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Kolom 3 -->
+        <mxCell id="rc3_conn_b" value="B" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontStyle=1;strokeWidth=2;fontSize=14;" vertex="1" parent="ref_1">
+          <mxGeometry x="625" y="30" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc3_ai" value="Mengembangkan&#xa;fitur AI Assistant" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="575" y="115" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc3_support" value="Menambahkan fitur&#xa;pendukung&#xa;(WhatsApp &amp;&#xa;Layanan Gangguan)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="575" y="200" width="150" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc3_uji" value="Melakukan&#xa;pengujian sistem" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="575" y="300" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc3_decision" value="Apakah&#xa;semua fitur&#xa;berjalan&#xa;dengan&#xa;baik?" style="rhombus;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="570" y="385" width="160" height="95" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc3_perbaikan" value="Perbaikan sistem" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;" vertex="1" parent="ref_1">
+          <mxGeometry x="780" y="410" width="140" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc3_ready" value="Aplikasi Manajemen&#xa;Kanban Siap Digunakan" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=11;fontStyle=2;" vertex="1" parent="ref_1">
+          <mxGeometry x="550" y="525" width="200" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rc3_selesai" value="Selesai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;strokeWidth=2;fontStyle=1;fontSize=13;" vertex="1" parent="ref_1">
+          <mxGeometry x="585" y="625" width="130" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Edges Kolom 3 -->
+        <mxCell id="re3_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc3_conn_b" target="rc3_ai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re3_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc3_ai" target="rc3_support">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re3_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc3_support" target="rc3_uji">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re3_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc3_uji" target="rc3_decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re3_tidak" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;endArrow=classic;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="ref_1" source="rc3_decision" target="rc3_perbaikan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re3_loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;entryX=1;entryY=0.5;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc3_perbaikan" target="rc3_uji">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re3_ya" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="ref_1" source="rc3_decision" target="rc3_ready">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re3_end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;endArrow=classic;" edge="1" parent="ref_1" source="rc3_ready" target="rc3_selesai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
