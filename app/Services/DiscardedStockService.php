@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Services/DiscardedStockService.php
+ * Fungsi: Service manajemen stok dibuang
+ * Deskripsi: Menangani logika bisnis pemindahan barang reject dari hasil inspeksi ke daftar scrap.
+ */
+
 namespace App\Services;
 
 use App\Models\DiscardedStock;
@@ -142,11 +148,13 @@ class DiscardedStockService
         $lineLabels = array_keys($allLineStats);
         $lineValues = array_values($allLineStats);
 
-        // Defect distribution
+        // Defect distribution (Top 6 Pareto defects for clean, readable chart)
         $defectStats = DiscardedStock::select('defect_name', DB::raw('SUM(quantity) as total_qty'))
             ->whereNotNull('defect_name')
+            ->where('defect_name', '!=', '')
             ->groupBy('defect_name')
             ->orderByDesc('total_qty')
+            ->take(6)
             ->get();
 
         $defectLabels = $defectStats->pluck('defect_name')->toArray();

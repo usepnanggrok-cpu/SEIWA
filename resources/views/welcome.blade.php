@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/welcome.blade.php
+    Fungsi: Tampilan Blade: resources/views/welcome
+    Deskripsi: Menyajikan antarmuka visual pengguna untuk fitur resources/views - welcome.
+--}}
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>

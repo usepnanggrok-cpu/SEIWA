@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Models/WarehouseStock.php
+ * Fungsi: Model inventaris stok gudang
+ * Deskripsi: Menyimpan data kuantitas stok vanbelt siap distribusi beserta referensi lot dan lokasinya.
+ */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;

@@ -1,4 +1,11 @@
 {
+    "_comment": [
+        "==============================================================================",
+        "File: boost.json",
+        "Fungsi: Konfigurasi ekstensi helper Laravel Boost",
+        "Deskripsi: Menyimpan preferensi tooling dan konfigurasi integrasi environment.",
+        "=============================================================================="
+    ],
     "agents": [
         "claude_code",
         "cursor"

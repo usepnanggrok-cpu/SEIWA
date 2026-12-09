@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Middleware/CheckActiveUser.php
+ * Fungsi: Middleware verifikasi status keaktifan user
+ * Deskripsi: Mencegah pengguna berstatus 'inactive' untuk mengakses aplikasi dan memaksanya logout otomatis.
+ */
+
 namespace App\Http\Middleware;
 
 use Closure;

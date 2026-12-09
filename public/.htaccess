@@ -1,3 +1,9 @@
+# ==============================================================================
+# File: public/.htaccess
+# Fungsi: Konfigurasi Server Web Apache
+# Deskripsi: Mengatur rewrite URL, proteksi direktori tanpa index, dan routing request ke front controller index.php.
+# ==============================================================================
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes

@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: database/seeders/MasterDataSeeder.php
+ * Fungsi: Seeder data referensi master
+ * Deskripsi: Mengisi tabel master part V-Belt, lini produksi, jenis defect, dan lokasi rak gudang.
+ */
+
 namespace Database\Seeders;
 
 use App\Models\Inspection;

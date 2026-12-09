@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: config/queue.php
+ * Fungsi: Konfigurasi antrean background jobs
+ * Deskripsi: Mengatur connection antrean pekerjaan background pada sistem.
+ */
+
 return [
 
     /*

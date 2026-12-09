@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Requests/Kanban/UpdateKanbanStatusRequest.php
+ * Fungsi: Form Request update status Kanban
+ * Deskripsi: Memvalidasi request perubahan kolom alur Kanban board saat kartu digeser.
+ */
+
 namespace App\Http\Requests\Kanban;
 
 use Illuminate\Foundation\Http\FormRequest;

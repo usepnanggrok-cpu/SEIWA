@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: tests/Feature/ExampleTest.php
+ * Fungsi: Contoh feature test sistem
+ * Deskripsi: Menguji ketersediaan endpoint dasar aplikasi.
+ */
+
 namespace Tests\Feature;
 
 // use Illuminate\Foundation\Testing\RefreshDatabase;

@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: config/filesystems.php
+ * Fungsi: Konfigurasi penyimpanan berkas (storage)
+ * Deskripsi: Mengatur disk penyimpanan publik dan privat untuk upload foto defect serta dokumen laporan.
+ */
+
 return [
 
     /*

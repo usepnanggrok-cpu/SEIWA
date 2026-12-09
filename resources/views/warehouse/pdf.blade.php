@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/warehouse/pdf.blade.php
+    Fungsi: Template cetak dokumen PDF: warehouse
+    Deskripsi: Menata tata letak (layout) cetak PDF untuk dokumen warehouse agar rapi dan siap cetak/arsip.
+--}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -17,7 +22,7 @@
         .header-table {
             width: 100%;
             border-collapse: collapse;
-            border-bottom: 2.5px solid #011c40;
+            border-bottom: 2.5px solid #005B94;
             padding-bottom: 8px;
             margin-bottom: 10px;
         }
@@ -31,7 +36,7 @@
             line-height: 1.2;
         }
         .report-title-box {
-            background-color: #011c40;
+            background-color: #005B94;
             color: #ffffff;
             padding: 5px 10px;
             font-size: 11px;
@@ -83,7 +88,7 @@
         .kpi-val {
             font-size: 13px;
             font-weight: bold;
-            color: #011c40;
+            color: #005B94;
             line-height: 1.1;
         }
         .kpi-lbl {
@@ -96,7 +101,7 @@
         .section-header {
             font-size: 9px;
             font-weight: bold;
-            color: #011c40;
+            color: #005B94;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             border-left: 3px solid #2563eb;
@@ -116,7 +121,7 @@
             font-size: 8px;
         }
         table.data-table th {
-            background-color: #011c40;
+            background-color: #005B94;
             color: #ffffff;
             font-weight: bold;
             text-transform: uppercase;
@@ -180,7 +185,7 @@
         .signature-role {
             font-weight: bold;
             font-size: 8px;
-            color: #011c40;
+            color: #005B94;
             text-transform: uppercase;
             border-bottom: 1px solid #e2e8f0;
             padding-bottom: 3px;
@@ -222,19 +227,19 @@
 </head>
 <body>
 
-    <!-- Header Table with Official Mitsuboshi & PT. Seiwa Indonesia Identity -->
+    <!-- Header Table with Official PT. Seiwa Indonesia Identity -->
     <table class="header-table">
         <tr>
             <td style="width: 50%;">
-                <img src="{{ public_path('images/mitsuboshi-print-logo.svg') }}" height="42" alt="Mitsuboshi Logo" style="display: block;">
+                <img src="{{ public_path('images/seiwa-pdf-logo.png') }}" style="width: 175px; height: auto; display: block; margin-bottom: 6px;" alt="SEIWA Logo">
                 <div class="company-sub">
-                    <strong>PT. SEIWA INDONESIA</strong> (A Member of Mitsuboshi Belting Group)<br>
+                    <strong>PT. SEIWA INDONESIA</strong><br>
                     Kawasan Industri MM2100, Cikarang Barat, Bekasi 17520, Jawa Barat, Indonesia
                 </div>
             </td>
-            <td style="width: 50%; text-align: right;">
+            <td style="width: 50%; vertical-align: top;">
                 <div class="report-title-box">LAPORAN DATA STOK GUDANG FINISHED GOODS</div>
-                <table class="meta-table" style="float: right; width: 90%;">
+                <table class="meta-table" style="width: 100%; margin-top: 6px;">
                     <tr>
                         <td style="width: 40%; text-align: right; color: #64748b;">No. Dokumen:</td>
                         <td style="width: 60%; text-align: right; font-weight: bold; font-family: monospace;">GDG-RPT-{{ date('Ymd') }}-{{ str_pad($items->count(), 3, '0', STR_PAD_LEFT) }}</td>
@@ -309,7 +314,7 @@
             @forelse($items as $index => $item)
                 <tr>
                     <td class="text-center font-mono">{{ $index + 1 }}</td>
-                    <td class="font-mono font-bold" style="color: #011c40;">{{ $item->item_code }}</td>
+                    <td class="font-mono font-bold" style="color: #005B94;">{{ $item->item_code }}</td>
                     <td class="font-bold">{{ $item->part_number }}</td>
                     <td>{{ $item->product_name }}</td>
                     <td class="font-mono">{{ $item->lot_number }}</td>
@@ -361,13 +366,13 @@
             <td style="width: 5%;"></td>
             <td class="signature-box">
                 <div class="signature-role">Diperiksa Oleh (Supervisor Gudang)</div>
-                <div class="signature-name">Fajar Nur</div>
+                <div class="signature-name">Fauzi</div>
                 <div class="signature-date">Tanggal: {{ date('d/m/Y') }}</div>
             </td>
             <td style="width: 5%;"></td>
             <td class="signature-box">
                 <div class="signature-role">Disetujui Oleh (Factory / QC Manager)</div>
-                <div class="signature-name">Fakhri Nur Fauzi</div>
+                <div class="signature-name">Fakhri yahwan</div>
                 <div class="signature-date">Tanggal: {{ date('d/m/Y') }}</div>
             </td>
             <td style="width: 5%;"></td>
@@ -381,7 +386,7 @@
                 Standar Penyimpanan & Manajemen Gudang: <strong>JIS K 6323 / ISO 9001:2015</strong> &bull; Finished Goods lolos uji QC PT. Seiwa Indonesia.
             </td>
             <td style="width: 40%; text-align: right;">
-                PT. SEIWA INDONESIA - MITSUBOSHI BELTING GROUP
+                PT. SEIWA INDONESIA
             </td>
         </tr>
     </table>

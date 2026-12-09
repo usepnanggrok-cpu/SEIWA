@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/warehouse/index.blade.php
+    Fungsi: Halaman utama modul warehouse
+    Deskripsi: Menampilkan antarmuka daftar data, filter pencarian, dan ringkasan informasi modul warehouse.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Data Gudang - PT. Seiwa Indonesia')
@@ -69,7 +74,7 @@
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between">
                 <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Batch Item</p>
-                <span class="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
+                <span class="p-2 bg-sky-50 text-[#00A3E0] rounded-xl">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
                     </svg>

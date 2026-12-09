@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Controllers/KanbanController.php
+ * Fungsi: Controller papan Kanban
+ * Deskripsi: Mengatur antarmuka visual alur Kanban board, pemindahan kartu status secara real-time, dan ekspor kartu inspeksi.
+ */
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Kanban\UpdateKanbanStatusRequest;
@@ -173,7 +179,9 @@ class KanbanController extends Controller
         }
 
         $logoBase64 = null;
-        $logoPath = public_path('images/mitsuboshi-print-logo.svg');
+        $logoPath = file_exists(public_path('images/seiwa-print-logo.svg'))
+            ? public_path('images/seiwa-print-logo.svg')
+            : public_path('images/mitsuboshi-print-logo.svg');
         if (file_exists($logoPath)) {
             $logoBase64 = 'data:image/svg+xml;base64,'.base64_encode(file_get_contents($logoPath));
         }

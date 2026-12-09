@@ -1,2 +1,8 @@
+# ==============================================================================
+# File: public/robots.txt
+# Fungsi: Kebijakan Web Crawler Robot
+# Deskripsi: Mengatur izin dan instruksi perayapan mesin pencari (web crawlers) untuk domain aplikasi.
+# ==============================================================================
+
 User-agent: *
 Disallow:

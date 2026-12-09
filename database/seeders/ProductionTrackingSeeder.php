@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: database/seeders/ProductionTrackingSeeder.php
+ * Fungsi: Seeder data simulasi produksi
+ * Deskripsi: Mengisi data dummy catatan produksi harian dan kartu inspeksi untuk visualisasi Kanban dan grafik.
+ */
+
 namespace Database\Seeders;
 
 use App\Models\Inspection;

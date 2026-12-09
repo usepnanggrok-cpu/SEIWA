@@ -1,10 +1,17 @@
 <?php
 
+/**
+ * File: tests/Feature/RoleAccessTest.php
+ * Fungsi: Feature test hak akses role pengguna
+ * Deskripsi: Menguji pembatasan otorisasi admin vs user: isolasi tugas mandiri, proteksi menu admin, dan respons 403.
+ */
+
 namespace Tests\Feature;
 
 use App\Models\Inspection;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class RoleAccessTest extends TestCase
@@ -50,7 +57,34 @@ class RoleAccessTest extends TestCase
         $response->assertRedirect('/login');
     }
 
-    public function test_user_sees_collaborative_inspections_in_kanban(): void
+    public function test_admin_can_reset_user_password_via_json(): void
+    {
+        $admin = User::factory()->create([
+            'role' => 'admin',
+            'status' => 'active',
+        ]);
+
+        $targetUser = User::factory()->create([
+            'role' => 'user',
+            'status' => 'active',
+            'password' => 'oldpassword123',
+        ]);
+
+        $response = $this->actingAs($admin)->postJson("/users/{$targetUser->id}/reset-password", [
+            'password' => 'newpassword123',
+            'password_confirmation' => 'newpassword123',
+        ]);
+
+        $response->assertStatus(200);
+        $response->assertJson([
+            'success' => true,
+        ]);
+
+        $targetUser->refresh();
+        $this->assertTrue(Hash::check('newpassword123', $targetUser->password));
+    }
+
+    public function test_user_only_sees_own_inspections_in_kanban_and_details(): void
     {
         $user1 = User::factory()->create(['role' => 'user', 'status' => 'active']);
         $user2 = User::factory()->create(['role' => 'user', 'status' => 'active']);
@@ -87,14 +121,14 @@ class RoleAccessTest extends TestCase
             'ng_quantity' => 0,
         ]);
 
-        // Kanban board is collaborative across the factory so counts match and don't reset on re-login
+        // User 1 only sees their own tasks
         $responseKanban = $this->actingAs($user1)->get('/kanban');
         $responseKanban->assertStatus(200);
         $responseKanban->assertSee('INS-TEST-001');
-        $responseKanban->assertSee('INS-TEST-002');
+        $responseKanban->assertDontSee('INS-TEST-002');
 
-        // User can view inspection details
+        // User 1 can view own inspection, forbidden on user 2 inspection
         $this->actingAs($user1)->get("/inspections/{$inspectionUser1->id}")->assertStatus(200);
-        $this->actingAs($user1)->get("/inspections/{$inspectionUser2->id}")->assertStatus(200);
+        $this->actingAs($user1)->get("/inspections/{$inspectionUser2->id}")->assertStatus(403);
     }
 }

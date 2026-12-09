@@ -1,3 +1,9 @@
+/**
+ * File: resources/css/app.css
+ * Fungsi: Entry point stylesheet Tailwind CSS
+ * Deskripsi: Mengimpor utility class Tailwind dan dependensi CSS front-end aplikasi.
+ */
+
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

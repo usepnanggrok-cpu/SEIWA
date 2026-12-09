@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Models/User.php
+ * Fungsi: Model pengguna dan autentikasi
+ * Deskripsi: Mewakili identitas pengguna sistem dengan atribut role (admin/user) dan status akun.
+ */
+
 namespace App\Models;
 
 use Database\Factories\UserFactory;

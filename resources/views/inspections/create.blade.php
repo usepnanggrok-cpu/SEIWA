@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/inspections/create.blade.php
+    Fungsi: Formulir tambah data modul inspections
+    Deskripsi: Menyediakan form input terstruktur untuk menambahkan entitas baru pada modul inspections.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Tambah Inspeksi')
@@ -12,10 +17,10 @@
         <!-- KOLOM KIRI (Formulir Pendaftaran Inspeksi) -->
         <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <!-- Card Header -->
-            <div class="px-6 py-4.5 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between">
+            <div class="px-5 py-4 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-base font-extrabold text-slate-900">Formulir Pendaftaran Inspeksi Baru</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Lengkapi parameter produk, data produksi, dan hasil uji mutu QC</p>
+                    <h2 class="text-sm font-extrabold text-slate-900">Formulir Pendaftaran Inspeksi Baru</h2>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Lengkapi parameter produk, data produksi, dan hasil uji mutu QC</p>
                 </div>
                 <a href="{{ route('kanban.index') }}" class="btn-outline">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -25,13 +30,13 @@
                 </a>
             </div>
 
-            <form method="POST" action="{{ route('inspections.store') }}" enctype="multipart/form-data" class="p-6 sm:p-8 space-y-8" id="inspectionForm">
+            <form method="POST" action="{{ route('inspections.store') }}" enctype="multipart/form-data" class="p-5 sm:p-6 space-y-6 text-xs" id="inspectionForm">
                 @csrf
 
                 <!-- SECTION 1: INFORMASI PRODUK -->
                 <div>
                     <div class="flex items-center space-x-2 pb-2 mb-4 border-b border-slate-200">
-                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-center">1</span>
+                        <span class="w-6 h-6 rounded-full bg-sky-100 text-[#005B94] text-xs font-bold flex items-center justify-center">1</span>
                         <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Informasi Produk (Master Part)</h3>
                     </div>
 
@@ -124,7 +129,7 @@
                 <!-- SECTION 2: INFORMASI PRODUKSI -->
                 <div>
                     <div class="flex items-center space-x-2 pb-2 mb-4 border-b border-slate-200">
-                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-center">2</span>
+                        <span class="w-6 h-6 rounded-full bg-sky-100 text-[#005B94] text-xs font-bold flex items-center justify-center">2</span>
                         <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Informasi Produksi & Batch</h3>
                     </div>
 
@@ -209,7 +214,7 @@
                 <!-- SECTION 3: INFORMASI QC & JADWAL -->
                 <div>
                     <div class="flex items-center space-x-2 pb-2 mb-4 border-b border-slate-200">
-                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-center">3</span>
+                        <span class="w-6 h-6 rounded-full bg-sky-100 text-[#005B94] text-xs font-bold flex items-center justify-center">3</span>
                         <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Informasi QC & Penugasan</h3>
                     </div>
 
@@ -289,8 +294,8 @@
                 <!-- SECTION 4: HASIL QUALITY CONTROL -->
                 <div>
                     <div class="flex items-center space-x-2 pb-2 mb-4 border-b border-slate-200">
-                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-center">4</span>
-                        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Hasil Quality Control</h3>
+                        <span class="w-6 h-6 rounded-full bg-sky-100 text-[#005B94] text-xs font-bold flex items-center justify-center">4</span>
+                        <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Hasil Quality Control</h3>
                     </div>
 
                     <!-- Validation Warning Banner -->
@@ -324,8 +329,8 @@
                             <div class="p-3 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
                                 <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Total Produksi</span>
                                 <div class="mt-1 flex items-baseline gap-1">
-                                    <span id="display_total_prod" class="text-xl font-black text-slate-900">1.000</span>
-                                    <span class="text-[11px] font-semibold text-slate-400">pcs</span>
+                                    <span id="display_total_prod" class="text-base sm:text-lg font-black text-slate-900">1.000</span>
+                                    <span class="text-[10px] font-semibold text-slate-400">pcs</span>
                                 </div>
                                 <span class="text-[10px] text-slate-400 mt-1 block">Volume produksi lot</span>
                             </div>
@@ -342,7 +347,7 @@
                                         name="ok_quantity"
                                         value="{{ old('ok_quantity', 0) }}"
                                         min="0"
-                                        class="w-full px-2.5 py-1.5 bg-emerald-50/50 border border-emerald-300 rounded-lg text-sm text-emerald-950 font-black focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                                        class="w-full h-9 px-2.5 bg-emerald-50/50 border border-emerald-300 rounded-lg text-xs text-emerald-950 font-black focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                                         oninput="calculateStats()"
                                     >
                                 </div>
@@ -361,7 +366,7 @@
                                         name="ng_quantity"
                                         value="{{ old('ng_quantity', 0) }}"
                                         min="0"
-                                        class="w-full px-2.5 py-1.5 bg-rose-50/50 border border-rose-300 rounded-lg text-sm text-rose-950 font-black focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                                        class="w-full h-9 px-2.5 bg-rose-50/50 border border-rose-300 rounded-lg text-xs text-rose-950 font-black focus:ring-2 focus:ring-rose-500 focus:outline-none"
                                         oninput="calculateStats()"
                                     >
                                 </div>
@@ -375,8 +380,8 @@
                                     <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
                                 </div>
                                 <div class="mt-1 flex items-baseline gap-1">
-                                    <span id="display_uninspected" class="text-xl font-black text-amber-600">1.000</span>
-                                    <span class="text-[11px] font-semibold text-slate-400">pcs</span>
+                                    <span id="display_uninspected" class="text-base sm:text-lg font-black text-amber-600">1.000</span>
+                                    <span class="text-[10px] font-semibold text-slate-400">pcs</span>
                                 </div>
                                 <span class="text-[10px] text-amber-700/80 font-medium mt-1 block">Otomatis dihitung sistem</span>
                             </div>
@@ -551,13 +556,13 @@
                 </div>
 
                 <div class="p-5 space-y-4">
-                    <!-- Frame Foto Asli dari Internet -->
-                    <div class="relative rounded-xl border border-slate-200 bg-slate-950 overflow-hidden group shadow-inner">
+                    <!-- Frame Foto Asli V-Belt (Tanpa teks menutupi foto) -->
+                    <div class="relative rounded-xl border border-slate-200 bg-white overflow-hidden group shadow-sm">
                         <!-- Indicator Strip Warna di atas foto -->
-                        <div id="panelColorBar" class="h-1.5 w-full bg-blue-600 transition-all duration-300"></div>
+                        <div id="panelColorBar" class="h-1.5 w-full bg-[#00A3E0] transition-all duration-300"></div>
 
-                        <!-- Foto Asli Internet Sesuai Kanban -->
-                        <div class="relative aspect-video w-full flex items-center justify-center bg-white overflow-hidden p-3">
+                        <!-- Foto V-Belt Bersih -->
+                        <div class="relative aspect-video w-full flex items-center justify-center bg-white overflow-hidden p-4">
                             <img
                                 id="templateRealPhoto"
                                 src="{{ asset('images/vbelts/vbelt_real_loop.jpg') }}"
@@ -565,37 +570,41 @@
                                 class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                                 onerror="this.src='{{ asset('images/vbelts/vbelt_real_loop.jpg') }}'"
                             >
-                            
-                            <!-- Overlay Watermark & Kodifikasi Presisi -->
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-between p-3.5 pointer-events-none">
-                                <div class="flex items-center justify-between">
-                                    <span class="px-2 py-0.5 rounded bg-slate-900/80 backdrop-blur-md text-[9px] font-bold text-white uppercase tracking-wider border border-white/20">
-                                        FOTO ASLI INTERNET
-                                    </span>
-                                    <span id="panelColorPill" class="px-2 py-0.5 rounded text-[9px] font-black uppercase text-white bg-blue-600 shadow">
-                                        A-SERIES
-                                    </span>
-                                </div>
 
-                                <div>
-                                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-300">Kode & Seri Part:</div>
-                                    <div id="panelPartCode" class="text-xl font-black text-white font-mono tracking-tight leading-tight">
-                                        V-BELT-A45
-                                    </div>
-                                    <div id="panelProductName" class="text-xs text-blue-300 font-semibold truncate">
-                                        V-Belt A45 High Power
-                                    </div>
-                                </div>
+                            <!-- Corner Badges Clean -->
+                            <div class="absolute top-2.5 inset-x-2.5 flex items-center justify-between pointer-events-none">
+                                <span class="px-2 py-0.5 rounded bg-slate-900/80 backdrop-blur-md text-[9px] font-bold text-white uppercase tracking-wider">
+                                    TEMPLATE PART
+                                </span>
+                                <span id="panelColorPill" class="px-2 py-0.5 rounded text-[9px] font-black uppercase text-white bg-[#005B94] shadow">
+                                    A-SERIES
+                                </span>
                             </div>
                         </div>
 
-                        <!-- Tag Legend Bawah Foto -->
-                        <div class="p-2.5 bg-slate-900 text-slate-300 flex items-center justify-between text-[10px] border-t border-slate-800">
+                        <!-- Dedicated Part Identity Bar (Tersusun rapi di bawah foto) -->
+                        <div class="px-3.5 py-2.5 bg-gradient-to-r from-[#003B64] to-[#005B94] text-white border-t border-slate-200">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="text-[9px] font-bold uppercase tracking-wider text-sky-200">Kode &amp; Seri Part</div>
+                                    <div id="panelPartCode" class="text-sm font-black text-white font-mono tracking-tight truncate">
+                                        V-BELT-A45
+                                    </div>
+                                </div>
+                                <span class="text-[10px] font-bold text-sky-100 bg-white/15 px-2 py-0.5 rounded flex-shrink-0">JIS K 6323</span>
+                            </div>
+                            <div id="panelProductName" class="text-[11px] text-sky-100/90 font-medium truncate mt-0.5">
+                                V-Belt A45 High Power
+                            </div>
+                        </div>
+
+                        <!-- Tag Legend Bawah -->
+                        <div class="px-3.5 py-2 bg-slate-900 text-slate-300 flex items-center justify-between text-[10px]">
                             <span class="flex items-center gap-1.5 font-mono">
-                                <span id="panelColorSample" class="w-2 h-2 rounded-full bg-blue-500"></span>
+                                <span id="panelColorSample" class="w-2 h-2 rounded-full bg-[#00A3E0]"></span>
                                 <span id="panelColorLabel">Warna: Royal Blue (#2563EB)</span>
                             </span>
-                            <span class="text-slate-400 font-semibold">JIS K 6323</span>
+                            <span class="text-slate-400 font-semibold">PT. SEIWA</span>
                         </div>
                     </div>
 

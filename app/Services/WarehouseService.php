@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Services/WarehouseService.php
+ * Fungsi: Service pengelolaan stok gudang
+ * Deskripsi: Mengelola mutasi penambahan, pengurangan, dan rekonsiliasi data stok fisik vanbelt di gudang.
+ */
+
 namespace App\Services;
 
 use App\Models\WarehouseStock;

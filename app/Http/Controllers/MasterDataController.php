@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Controllers/MasterDataController.php
+ * Fungsi: Controller master data sistem
+ * Deskripsi: Mengelola data referensi sistem meliputi master part V-Belt, lini produksi, jenis defect, dan lokasi gudang.
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;

@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/dashboard/user.blade.php
+    Fungsi: Tampilan Blade: dashboard/user
+    Deskripsi: Menyajikan antarmuka visual pengguna untuk fitur dashboard - user dengan identitas visual resmi SEIWA.
+--}}
 @extends('layouts.app')
 
 @section('title', __('Dashboard Inspector'))
@@ -7,15 +12,15 @@
 @section('content')
 <div class="space-y-6">
 
-    <!-- Greeting Banner -->
-    <div class="bg-gradient-to-r from-blue-900 via-navy-900 to-navy-950 text-white p-6 rounded-2xl shadow-xl relative overflow-hidden flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- Greeting Banner (SEIWA Deep Blue to Cyan Gradient) -->
+    <div class="bg-gradient-to-r from-[#003B64] via-[#005B94] to-[#007BBF] text-white p-6 rounded-2xl shadow-xl relative overflow-hidden flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-[#00A3E0]/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative z-10 flex-1 min-w-0">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-2">
                 {{ __('Inspector Aktif') }}
             </span>
-            <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white !text-white drop-shadow-sm" style="color: #ffffff !important;">{{ __('Halo, :name', ['name' => Auth::user()->name]) }}</h2>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl leading-relaxed">
+            <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white !text-white drop-shadow-sm" style="color: #ffffff !important;">{{ __('Halo, :name', ['name' => Auth::user()->name]) }}</h2>
+            <p class="text-xs sm:text-sm text-sky-100/90 mt-1 max-w-xl leading-relaxed">
                 {{ __('Anda memiliki') }} <span class="font-bold text-amber-300">{{ $myTasks->count() }} {{ __('tugas inspeksi') }}</span> {{ __('yang perlu diselesaikan. Pastikan pengujian sesuai standar mutu JIS K 6323.') }}
             </p>
         </div>
@@ -26,7 +31,7 @@
                 </svg>
                 <span>{{ __('Export PDF') }}</span>
             </a>
-            <a href="{{ route('kanban.index') }}" class="h-9 px-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-semibold shadow-sm transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <a href="{{ route('kanban.index') }}" class="h-9 px-3.5 bg-[#00A3E0] hover:bg-[#008ec3] text-white rounded-xl text-xs font-semibold shadow-sm transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                 <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
                 </svg>
@@ -41,13 +46,13 @@
         </div>
     </div>
 
-    <!-- Stat Cards User Grid (Section 39) -->
+    <!-- Stat Cards User Grid -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <!-- 1. Tugas Saya -->
         <div class="card-animate bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
             <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">{{ __('Tugas Saya') }}</span>
             <div class="text-2xl font-black text-slate-900 mt-1">{{ number_format($myTasks->count()) }}</div>
-            <span class="text-[10px] text-blue-600 font-semibold">{{ __('Tugas Aktif') }}</span>
+            <span class="text-[10px] text-[#005B94] font-semibold">{{ __('Tugas Aktif') }}</span>
         </div>
 
         <!-- 2. Inspeksi Saya -->
@@ -73,12 +78,12 @@
 
         <!-- 5. Belum Diperiksa (Inspector) -->
         <div class="card-animate bg-amber-50/60 p-4 rounded-2xl border border-amber-200 shadow-sm">
-            <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-amber-800 uppercase tracking-wider block">{{ __('Belum Diperiksa') }}</span>
-                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500 text-white">{{ $stats['uninspected_rate'] ?? 0 }}%</span>
-            </div>
+            <span class="text-[11px] font-bold text-amber-800 uppercase tracking-wider block">{{ __('Belum Diperiksa') }}</span>
             <div class="text-2xl font-black text-amber-600 mt-1">{{ number_format($stats['uninspected'] ?? 0) }} <span class="text-xs font-normal text-slate-400">pcs</span></div>
-            <span class="text-[10px] text-amber-700 font-semibold">{{ number_format($stats['pending']) }} {{ __('Batch Dalam Proses') }}</span>
+            <div class="flex items-center gap-1.5 mt-1">
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500 text-white flex-shrink-0">{{ $stats['uninspected_rate'] ?? 0 }}%</span>
+                <span class="text-[10px] text-amber-700 font-semibold truncate">{{ number_format($stats['pending']) }} {{ __('Batch Dalam Proses') }}</span>
+            </div>
         </div>
 
         <!-- 6. Terlambat -->
@@ -96,30 +101,30 @@
     <!-- Warehouse & Discarded Stock Integration Cards for Inspector -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Data Gudang Card -->
-        <div class="bg-gradient-to-r from-slate-900 to-navy-900 text-white p-4 sm:p-5 rounded-2xl shadow-sm flex flex-col justify-between gap-3 border border-slate-800">
+        <div class="bg-gradient-to-r from-[#003B64] to-[#005B94] text-white p-4 sm:p-5 rounded-2xl shadow-sm flex flex-col justify-between gap-3 border border-sky-900/60">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center flex-shrink-0 border border-blue-400/20">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-200 flex items-center justify-center flex-shrink-0 border border-sky-400/20">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                         </svg>
                     </div>
                     <div>
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-blue-300">{{ __('Integrasi Stok Gudang (Finished Goods)') }}</h4>
-                        <p class="text-[11px] text-slate-300 mt-0.5">{{ __('V-Belt lulus uji otomatis tercatat siap distribusi.') }}</p>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-sky-200">{{ __('Integrasi Stok Gudang (Finished Goods)') }}</h4>
+                        <p class="text-[11px] text-sky-100/80 mt-0.5">{{ __('V-Belt lulus uji otomatis tercatat siap distribusi.') }}</p>
                     </div>
                 </div>
-                <a href="{{ route('warehouse.index') }}" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-semibold transition whitespace-nowrap">
+                <a href="{{ route('warehouse.index') }}" class="px-3 py-1.5 bg-[#00A3E0] hover:bg-[#008ec3] text-white rounded-lg text-xs font-semibold transition whitespace-nowrap">
                     {{ __('Buka Gudang') }} &rarr;
                 </a>
             </div>
-            <div class="flex items-center gap-4 text-xs pt-2 border-t border-slate-800">
+            <div class="flex items-center gap-4 text-xs pt-2 border-t border-sky-800/60">
                 <div>
-                    <span class="text-slate-400 block text-[10px] uppercase font-bold">{{ __('Lulus dari Anda') }}</span>
-                    <span class="font-black text-emerald-400 text-base">{{ number_format($warehouseStats['my_passed_stock']) }} pcs</span>
+                    <span class="text-sky-200/80 block text-[10px] uppercase font-bold">{{ __('Lulus dari Anda') }}</span>
+                    <span class="font-black text-emerald-300 text-base">{{ number_format($warehouseStats['my_passed_stock']) }} pcs</span>
                 </div>
-                <div class="border-l border-slate-700 pl-4">
-                    <span class="text-slate-400 block text-[10px] uppercase font-bold">{{ __('Total Stok Gudang') }}</span>
+                <div class="border-l border-sky-800/60 pl-4">
+                    <span class="text-sky-200/80 block text-[10px] uppercase font-bold">{{ __('Total Stok Gudang') }}</span>
                     <span class="font-black text-white text-base">{{ number_format($warehouseStats['total_stock']) }} pcs</span>
                 </div>
             </div>
@@ -166,7 +171,7 @@
                     <h3 class="font-bold text-slate-900 text-sm">{{ __('Tugas Saya') }}</h3>
                     <p class="text-[11px] text-slate-500">{{ __('Daftar inspeksi yang sedang aktif ditugaskan kepada Anda') }}</p>
                 </div>
-                <a href="{{ route('inspections.index') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-700">
+                <a href="{{ route('inspections.index') }}" class="text-xs font-semibold text-[#005B94] hover:text-[#00A3E0]">
                     {{ __('Lihat Semua') }} &rarr;
                 </a>
             </div>
@@ -186,7 +191,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @forelse ($myTasks as $task)
                             <tr class="hover:bg-slate-50 transition">
-                                <td class="px-4 py-3 font-mono font-bold text-blue-600">
+                                <td class="px-4 py-3 font-mono font-bold text-[#005B94]">
                                     <a href="{{ route('inspections.show', $task->id) }}" class="hover:underline">
                                         {{ $task->inspection_code }}
                                     </a>
@@ -204,7 +209,7 @@
                                 <td class="px-4 py-3">
                                     @if ($task->deadline)
                                         <span class="{{ $task->isOverdue() ? 'text-rose-600 font-bold' : 'text-slate-600' }}">
-                                            {{ $task->deadline->format('d/m/Y') }}
+                                            {{ format_app_date($task->deadline) }}
                                         </span>
                                         @if ($task->isOverdue())
                                             <span class="block text-[9px] text-rose-500 font-extrabold uppercase">{{ __('TERLAMBAT') }}</span>
@@ -214,7 +219,7 @@
                                     @endif
                                 </td>
                                 <td class="px-4 py-3 text-right">
-                                    <a href="{{ route('inspections.edit', $task->id) }}" class="px-2.5 py-1 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded-lg text-[11px] font-bold transition">
+                                    <a href="{{ route('inspections.edit', $task->id) }}" class="px-2.5 py-1 bg-sky-50 text-[#005B94] hover:bg-[#00A3E0] hover:text-white rounded-lg text-[11px] font-bold transition">
                                         {{ __('Input QC') }}
                                     </a>
                                 </td>
@@ -243,9 +248,9 @@
                     @forelse ($upcomingDeadlines as $dead)
                         <div class="p-3 rounded-xl border {{ $dead->isOverdue() ? 'border-rose-200 bg-rose-50/50' : 'border-slate-100 bg-slate-50/70' }}">
                             <div class="flex items-center justify-between text-xs mb-1">
-                                <span class="font-mono font-bold text-blue-600">{{ $dead->inspection_code }}</span>
+                                <span class="font-mono font-bold text-[#005B94]">{{ $dead->inspection_code }}</span>
                                 <span class="font-bold text-[11px] {{ $dead->isOverdue() ? 'text-rose-600' : 'text-slate-700' }}">
-                                    {{ $dead->deadline->format('d M Y') }}
+                                    {{ format_app_date($dead->deadline) }}
                                 </span>
                             </div>
                             <div class="text-[11px] font-bold text-slate-800">{{ $dead->part_number }}</div>

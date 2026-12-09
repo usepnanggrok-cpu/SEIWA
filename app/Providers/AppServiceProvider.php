@@ -1,10 +1,18 @@
 <?php
 
+/**
+ * File: app/Providers/AppServiceProvider.php
+ * Fungsi: Provider konfigurasi layanan aplikasi
+ * Deskripsi: Menginisialisasi konfigurasi framework, registrasi gate otorisasi, dan listener global.
+ */
+
 namespace App\Providers;
 
 use App\Models\DiscardedStock;
 use App\Models\Notification;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -16,7 +24,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        if (file_exists(__DIR__.'/../helpers.php')) {
+            require_once __DIR__.'/../helpers.php';
+        }
     }
 
     /**
@@ -24,12 +34,38 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Register Blade directives for user-configured date & time formatting
+        Blade::directive('appDate', function ($expression) {
+            return "<?php echo format_app_date({$expression}); ?>";
+        });
+
+        Blade::directive('appDateTime', function ($expression) {
+            return "<?php echo format_app_datetime({$expression}); ?>";
+        });
+
+        Blade::directive('appTime', function ($expression) {
+            return "<?php echo format_app_time({$expression}); ?>";
+        });
+
+        // Register Carbon macros
+        Carbon::macro('toAppDate', function () {
+            return $this->format(app_date_format());
+        });
+
+        Carbon::macro('toAppDateTime', function (bool $withSeconds = false) {
+            return $this->format(app_datetime_format($withSeconds));
+        });
+
+        Carbon::macro('toAppTime', function (bool $withSeconds = false) {
+            return $this->format(app_time_format($withSeconds));
+        });
+
         View::composer('layouts.app', function ($view) {
-            if (Auth::check() && Schema::hasTable('notifications')) {
+            if (Auth::check()) {
                 $user = Auth::user();
 
-                // Auto-generate notifications if table is empty
-                if (Notification::count() === 0) {
+                // Auto-generate sample notifications once when empty (indexed EXISTS check)
+                if (! Notification::exists()) {
                     Notification::create([
                         'title' => 'Inspeksi Butuh Review',
                         'message' => 'Terdapat inspeksi baru yang siap untuk ditinjau.',
@@ -62,9 +98,9 @@ class AppServiceProvider extends ServiceProvider
 
                 $recentNotifications = Notification::where(function ($q) use ($user) {
                     $q->whereNull('user_id')->orWhere('user_id', $user->id);
-                })->latest()->take(5)->get();
+                })->orderBy('is_read')->latest('created_at')->latest('id')->take(5)->get();
 
-                $view->with('sidebarRejectCount', Schema::hasTable('discarded_stocks') ? DiscardedStock::sum('quantity') : 0);
+                $view->with('sidebarRejectCount', (int) DiscardedStock::sum('quantity'));
                 $view->with('unreadNotificationsCount', $unreadNotificationsCount);
                 $view->with('recentNotifications', $recentNotifications);
             }

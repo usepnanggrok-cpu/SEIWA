@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/inspections/index.blade.php
+    Fungsi: Halaman utama modul inspections
+    Deskripsi: Menampilkan antarmuka daftar data, filter pencarian, dan ringkasan informasi modul inspections.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Data Inspeksi')
@@ -86,6 +91,23 @@
                 </div>
 
                 <div class="flex items-center gap-2">
+                    <!-- Orientasi PDF Dropdown -->
+                    <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 text-xs">
+                        <span class="text-slate-500 mr-1.5 font-medium">Orientasi:</span>
+                        <select id="inspectionOrientationSelect" class="bg-transparent text-slate-800 font-semibold focus:outline-none cursor-pointer">
+                            <option value="landscape" {{ request('orientation', 'landscape') === 'landscape' ? 'selected' : '' }}>Landscape</option>
+                            <option value="portrait" {{ request('orientation') === 'portrait' ? 'selected' : '' }}>Portrait</option>
+                        </select>
+                    </div>
+
+                    <!-- Tombol Print Langsung -->
+                    <button type="button" onclick="printSelectedPdf()" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-semibold shadow-sm transition inline-flex items-center gap-1.5" title="Print Laporan Inspeksi Langsung">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span>Print</span>
+                    </button>
+
                     <button type="button" onclick="exportSelectedPdf()" class="btn-danger" title="Export PDF Laporan">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
@@ -169,7 +191,7 @@
                                 </span>
                             </td>
                             <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">
-                                {{ $item->inspection_date ? $item->inspection_date->format('d M Y') : $item->created_at->format('d M Y') }}
+                                {{ format_app_date($item->inspection_date ?? $item->created_at) }}
                             </td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">
                                 <div class="flex items-center justify-center space-x-1">
@@ -241,16 +263,33 @@
     }
 
     function exportSelectedPdf() {
+        const orientation = document.getElementById('inspectionOrientationSelect')?.value || 'landscape';
         const selected = Array.from(document.querySelectorAll('.inspection-checkbox:checked')).map(cb => cb.value);
         if (selected.length > 0) {
             showToast('Mengekspor ' + selected.length + ' data inspeksi terpilih ke PDF...', 'info');
             const ids = selected.join(',');
-            window.open(`{{ route('reports.pdf') }}?ids=${ids}`, '_blank');
+            window.open(`{{ route('reports.pdf') }}?ids=${ids}&orientation=${orientation}`, '_blank');
         } else {
             const params = new URLSearchParams(window.location.search);
+            params.set('orientation', orientation);
             showToast('Mengekspor data laporan inspeksi ke PDF...', 'info');
-            const queryStr = params.toString() ? '?' + params.toString() : '';
-            window.open(`{{ route('reports.pdf') }}${queryStr}`, '_blank');
+            window.open(`{{ route('reports.pdf') }}?` + params.toString(), '_blank');
+        }
+    }
+
+    function printSelectedPdf() {
+        const orientation = document.getElementById('inspectionOrientationSelect')?.value || 'landscape';
+        const selected = Array.from(document.querySelectorAll('.inspection-checkbox:checked')).map(cb => cb.value);
+        if (selected.length > 0) {
+            showToast('Mencetak ' + selected.length + ' data inspeksi terpilih...', 'info');
+            const ids = selected.join(',');
+            window.open(`{{ route('reports.pdf') }}?ids=${ids}&orientation=${orientation}&action=print`, '_blank');
+        } else {
+            const params = new URLSearchParams(window.location.search);
+            params.set('orientation', orientation);
+            params.set('action', 'print');
+            showToast('Menyiapkan cetak laporan inspeksi...', 'info');
+            window.open(`{{ route('reports.pdf') }}?` + params.toString(), '_blank');
         }
     }
 </script>

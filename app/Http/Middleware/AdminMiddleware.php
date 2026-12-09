@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Middleware/AdminMiddleware.php
+ * Fungsi: Middleware proteksi hak akses administrator
+ * Deskripsi: Memastikan hanya pengguna dengan role 'admin' yang dapat mengakses rute-rute khusus administratif.
+ */
+
 namespace App\Http\Middleware;
 
 use Closure;

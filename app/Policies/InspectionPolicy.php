@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Policies/InspectionPolicy.php
+ * Fungsi: Policy otorisasi inspeksi QC
+ * Deskripsi: Mengatur izin akses operasi inspeksi: admin memiliki akses penuh, user hanya dapat mengelola tugas miliknya.
+ */
+
 namespace App\Policies;
 
 use App\Models\Inspection;
@@ -20,7 +26,11 @@ class InspectionPolicy
      */
     public function view(User $user, Inspection $inspection): bool
     {
-        return true;
+        if ($user->isAdmin()) {
+            return true;
+        }
+
+        return $inspection->inspector_id === $user->id || $inspection->created_by === $user->id;
     }
 
     /**

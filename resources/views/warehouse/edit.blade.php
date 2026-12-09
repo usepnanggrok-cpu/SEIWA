@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/warehouse/edit.blade.php
+    Fungsi: Formulir edit data modul warehouse
+    Deskripsi: Menyediakan form pengubahan dan pembaruan informasi entitas yang sudah ada pada modul warehouse.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Edit Item Stok Gudang - PT. Seiwa Indonesia')

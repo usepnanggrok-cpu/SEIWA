@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/kanban/index.blade.php
+    Fungsi: Halaman utama modul kanban
+    Deskripsi: Menampilkan antarmuka daftar data, filter pencarian, dan ringkasan informasi modul kanban.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Kanban Board')
@@ -22,9 +27,9 @@
                         <div class="flex items-center space-x-2">
                             <!-- Indicator colored dot -->
                             <span class="w-2.5 h-2.5 rounded-full {{ 
-                                $statusKey == 'Masuk' ? 'bg-blue-600' : 
-                                ($statusKey == 'Inspeksi' ? 'bg-sky-500' : 
-                                ($statusKey == 'Pengujian' ? 'bg-purple-600' : 
+                                $statusKey == 'Masuk' ? 'bg-sky-700' : 
+                                ($statusKey == 'Inspeksi' ? 'bg-[#00A3E0]' : 
+                                ($statusKey == 'Pengujian' ? 'bg-sky-600' : 
                                 ($statusKey == 'Review' ? 'bg-amber-500' : 
                                 ($statusKey == 'Lulus' ? 'bg-emerald-600' : 'bg-rose-600')))) 
                             }}"></span>

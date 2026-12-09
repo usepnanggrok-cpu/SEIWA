@@ -1,1 +1,7 @@
+# ==============================================================================
+# File: database/.gitignore
+# Fungsi: Pengabaian file Git database
+# Deskripsi: Mencegah file database lokal SQLite (*.sqlite*) agar tidak ikut ter-commit ke repositori Git.
+# ==============================================================================
+
 *.sqlite*

@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: config/session.php
+ * Fungsi: Konfigurasi manajemen session
+ * Deskripsi: Mengatur driver session, lifetime waktu kedaluwarsa login, dan parameter keamanan cookie.
+ */
+
 use Illuminate\Support\Str;
 
 return [

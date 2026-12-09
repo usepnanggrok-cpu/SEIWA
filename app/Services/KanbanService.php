@@ -1,11 +1,19 @@
 <?php
 
+/**
+ * File: app/Services/KanbanService.php
+ * Fungsi: Service logika papan Kanban
+ * Deskripsi: Mengatur alur perpindahan kolom status kartu Kanban dan kalkulasi jumlah kartu per kolom.
+ */
+
 namespace App\Services;
 
 use App\Models\ActivityLog;
 use App\Models\Inspection;
+use App\Models\Notification;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class KanbanService
 {
@@ -81,6 +89,14 @@ class KanbanService
             ['status' => $newStatus]
         );
 
+        if ($oldStatus !== $newStatus && in_array($newStatus, ['Lulus', 'Ditolak'], true)) {
+            $actorName = Auth::user()?->name ?? 'Sistem';
+            $isPassed = $newStatus === 'Lulus';
+            $title = $isPassed ? 'Status Inspeksi Lulus' : 'Status Inspeksi Ditolak';
+            $msg = "Inspeksi {$inspection->inspection_code} ({$inspection->part_number}) dipindahkan ke status {$newStatus} oleh {$actorName}.";
+            Notification::notifyInspectionStatus($inspection, $title, $msg, $isPassed ? 'verified' : 'reject');
+        }
+
         return $inspection;
     }
 
@@ -91,7 +107,14 @@ class KanbanService
     {
         $counts = [];
         foreach (array_keys(self::COLUMNS) as $colKey) {
-            $counts[$colKey] = Inspection::where('status', $colKey)->count();
+            $query = Inspection::where('status', $colKey);
+            if ($user && ! $user->isAdmin()) {
+                $query->where(function ($q) use ($user) {
+                    $q->where('inspector_id', $user->id)
+                        ->orWhere('created_by', $user->id);
+                });
+            }
+            $counts[$colKey] = $query->count();
         }
 
         return $counts;

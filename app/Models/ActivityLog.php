@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Models/ActivityLog.php
+ * Fungsi: Model log audit aktivitas
+ * Deskripsi: Mencatat setiap tindakan pengguna (login, CRUD, ekspor) ke database untuk kebutuhan pelacakan riwayat audit.
+ */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;

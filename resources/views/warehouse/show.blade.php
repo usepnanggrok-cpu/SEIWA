@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/warehouse/show.blade.php
+    Fungsi: Halaman rincian data modul warehouse
+    Deskripsi: Menampilkan informasi mendetail dan status riwayat terkait entitas spesifik pada modul warehouse.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Detail Stok Gudang - PT. Seiwa Indonesia')
@@ -100,7 +105,7 @@
         <div class="space-y-6">
             <div class="bg-white rounded-xl border border-slate-100 shadow-sm p-6 text-center">
                 <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Kuantitas Tersedia</div>
-                <div class="text-4xl font-extrabold text-navy mt-2">{{ number_format($item->available_stock) }}</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-navy mt-2">{{ number_format($item->available_stock) }}</div>
                 <div class="text-xs text-slate-500 mt-1">dari total masuk {{ number_format($item->quantity) }} pcs</div>
 
                 <div class="w-full bg-slate-100 rounded-full h-2.5 mt-4 overflow-hidden">

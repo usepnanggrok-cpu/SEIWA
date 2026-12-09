@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: tests/Feature/TrackingVBeltTest.php
+ * Fungsi: Feature test tracking produksi vanbelt
+ * Deskripsi: Menguji perhitungan produksi, komparasi performa antar-periode, dan ekspor data tracking.
+ */
+
 namespace Tests\Feature;
 
 use App\Models\Inspection;
@@ -205,5 +211,30 @@ class TrackingVBeltTest extends TestCase
         ]);
         $response->assertRedirect('/settings');
         $this->assertEquals('4.5', SystemSetting::get('reject_rate_threshold'));
+    }
+
+    public function test_tracking_comparison_supports_daily_weekly_and_monthly_modes(): void
+    {
+        $response = $this->actingAs($this->admin)->get('/tracking');
+        $response->assertStatus(200);
+        $response->assertSee('Hari Ini vs Kemarin');
+        $response->assertSee('Minggu Ini vs Minggu Kemarin');
+        $response->assertSee('Bulan Ini vs Bulan Kemarin');
+        $response->assertSee('Perbandingan Produksi');
+
+        $responseWeekly = $this->actingAs($this->admin)->get('/tracking?compare_mode=weekly');
+        $responseWeekly->assertStatus(200);
+        $responseWeekly->assertSee('Perbandingan Produksi: Minggu Ini vs Minggu Kemarin');
+
+        $responseMonthly = $this->actingAs($this->admin)->get('/tracking?compare_mode=monthly');
+        $responseMonthly->assertStatus(200);
+        $responseMonthly->assertSee('Perbandingan Produksi: Bulan Ini vs Bulan Kemarin');
+    }
+
+    public function test_sidebar_displays_data_inspeksi_menu(): void
+    {
+        $response = $this->actingAs($this->admin)->get('/dashboard');
+        $response->assertStatus(200);
+        $response->assertSee('Data Inspeksi');
     }
 }

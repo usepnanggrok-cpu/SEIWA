@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/inspections/edit.blade.php
+    Fungsi: Formulir edit data modul inspections
+    Deskripsi: Menyediakan form pengubahan dan pembaruan informasi entitas yang sudah ada pada modul inspections.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Edit Inspeksi - ' . $inspection->inspection_code)

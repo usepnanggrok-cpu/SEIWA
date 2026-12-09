@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/inspections/show.blade.php
+    Fungsi: Halaman rincian data modul inspections
+    Deskripsi: Menampilkan informasi mendetail dan status riwayat terkait entitas spesifik pada modul inspections.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Detail Inspeksi - ' . $inspection->inspection_code)
@@ -116,7 +121,7 @@
                         @endif
                     </div>
                     <div class="text-xs font-bold text-slate-800 mt-1">{{ $inspection->part_number }} &bull; <span class="text-slate-500 font-normal">{{ $inspection->product_name }}</span></div>
-                    <p class="text-[11px] text-slate-400 mt-1">Dibuat pada {{ $inspection->created_at->format('d F Y, H:i') }} WIB &bull; Oleh {{ $inspection->creator->name ?? 'Sistem' }}</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Dibuat pada {{ format_app_datetime($inspection->created_at) }} &bull; Oleh {{ $inspection->creator->name ?? 'Sistem' }}</p>
                 </div>
             </div>
 
@@ -185,23 +190,23 @@
                     </div>
                     <div>
                         <span class="text-slate-400 block mb-1">Tanggal Produksi:</span>
-                        <span class="text-slate-700">{{ $inspection->production_date ? $inspection->production_date->format('d M Y') : '-' }}</span>
+                        <span class="text-slate-700">{{ format_app_date($inspection->production_date) }}</span>
                     </div>
                     <div>
                         <span class="text-slate-400 block mb-1">Tanggal Inspeksi:</span>
-                        <span class="text-slate-700">{{ $inspection->inspection_date ? $inspection->inspection_date->format('d M Y') : '-' }}</span>
+                        <span class="text-slate-700">{{ format_app_date($inspection->inspection_date) }}</span>
                     </div>
                     <div>
                         <span class="text-slate-400 block mb-1">Batas Waktu:</span>
                         <span class="font-bold {{ $inspection->isOverdue() ? 'text-rose-600' : 'text-slate-700' }}">
-                            {{ $inspection->deadline ? $inspection->deadline->format('d M Y') : '-' }}
+                            {{ format_app_date($inspection->deadline) }}
                         </span>
                     </div>
                     <div>
                         <span class="text-slate-400 block mb-1">Verifikator:</span>
                         <span class="text-slate-700 font-semibold">{{ $inspection->verifier->name ?? '-' }}</span>
                         @if($inspection->verified_at)
-                            <span class="text-[10px] text-slate-400 block">{{ $inspection->verified_at->format('d/m/y H:i') }}</span>
+                            <span class="text-[10px] text-slate-400 block">{{ format_app_datetime($inspection->verified_at) }}</span>
                         @endif
                     </div>
                 </div>

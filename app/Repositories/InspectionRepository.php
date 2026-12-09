@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Repositories/InspectionRepository.php
+ * Fungsi: Repository query inspeksi QC
+ * Deskripsi: Mengenkapsulasi query database kompleks terkait data inspeksi, pagination, dan filtering kartu Kanban.
+ */
+
 namespace App\Repositories;
 
 use App\Models\Inspection;
@@ -31,7 +37,7 @@ class InspectionRepository
      */
     public function getForKanban(User $user, array $filters = []): Collection
     {
-        $query = Inspection::with(['inspector', 'creator']);
+        $query = $this->queryForUser($user)->with(['inspector', 'creator']);
 
         if (! empty($filters['line'])) {
             $query->where('production_line', $filters['line']);

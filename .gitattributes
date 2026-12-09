@@ -1,3 +1,9 @@
+# ==============================================================================
+# File: .gitattributes
+# Fungsi: Konfigurasi penanganan file oleh Git
+# Deskripsi: Mengatur normalisasi line ending (LF) dan spesifikasi diff untuk file template Blade, CSS, dan PHP.
+# ==============================================================================
+
 * text=auto eol=lf
 
 *.blade.php diff=html

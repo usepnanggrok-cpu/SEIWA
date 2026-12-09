@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: config/mail.php
+ * Fungsi: Konfigurasi pengiriman email
+ * Deskripsi: Mengatur driver mailer dan kredensial SMTP untuk pengiriman notifikasi dan reset password.
+ */
+
 return [
 
     /*

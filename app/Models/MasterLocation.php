@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Models/MasterLocation.php
+ * Fungsi: Model master data lokasi gudang
+ * Deskripsi: Menyimpan data rak, zona, dan area penyimpanan produk di gudang.
+ */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;

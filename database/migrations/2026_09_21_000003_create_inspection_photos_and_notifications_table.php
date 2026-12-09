@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: database/migrations/2026_09_21_000003_create_inspection_photos_and_notifications_table.php
+ * Fungsi: Migrasi database: Membuat tabel inspection photos and notifications table
+ * Deskripsi: Mendefinisikan skema dan struktur tabel pada database untuk mendukung entitas terkait (2026_09_21_000003_create_inspection_photos_and_notifications_table.php).
+ */
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

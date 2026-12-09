@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/activities/index.blade.php
+    Fungsi: Halaman utama modul activities
+    Deskripsi: Menampilkan antarmuka daftar data, filter pencarian, dan ringkasan informasi modul activities.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Audit Trail Aktivitas Sistem - PT. Seiwa Indonesia')
@@ -69,7 +74,7 @@
                     @forelse($logs as $log)
                         <tr class="hover:bg-slate-50/70 transition">
                             <td class="px-4 py-3 text-xs text-slate-500 whitespace-nowrap">
-                                <div>{{ $log->created_at->format('d/m/Y H:i:s') }}</div>
+                                <div>{{ format_app_datetime($log->created_at, true) }}</div>
                                 <div class="text-[10px] text-slate-400">{{ $log->created_at->diffForHumans() }}</div>
                             </td>
                             <td class="px-4 py-3 whitespace-nowrap">

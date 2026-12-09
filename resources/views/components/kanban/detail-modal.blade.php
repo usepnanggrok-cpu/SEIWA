@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/kanban/detail-modal.blade.php
+    Fungsi: Komponen UI reusable: detail-modal
+    Deskripsi: Menyediakan modul visual reusable (detail-modal) yang disisipkan pada berbagai tampilan antarmuka.
+--}}
 <!-- Modal Quick Detail Component -->
 <div id="kanbanDetailModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden animate-fade-in">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-xl w-full overflow-hidden">

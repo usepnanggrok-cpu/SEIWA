@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/tracking/index.blade.php
+    Fungsi: Halaman utama modul tracking
+    Deskripsi: Menampilkan antarmuka daftar data, filter pencarian, dan ringkasan informasi modul tracking.
+--}}
 @extends('layouts.app')
 
 @section('title', __('Tracking V-Belt'))
@@ -55,14 +60,14 @@
     <!-- Page Header & Action -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-center space-x-3">
-            <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-lg shadow-blue-600/30 flex-shrink-0">
+            <div class="w-11 h-11 rounded-2xl bg-[#00A3E0] text-white flex items-center justify-center shadow-lg shadow-[#00A3E0]/25 flex-shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                 </svg>
             </div>
             <div>
                 <nav class="flex items-center space-x-1.5 text-xs text-slate-500 font-medium">
-                    <a href="{{ route('dashboard') }}" class="hover:text-blue-600 transition">{{ __('Dashboard') }}</a>
+                    <a href="{{ route('dashboard') }}" class="hover:text-[#00A3E0] transition">{{ __('Dashboard') }}</a>
                     <span>&rsaquo;</span>
                     <span class="text-slate-800 font-semibold">{{ __('Tracking V-Belt') }}</span>
                 </nav>
@@ -72,7 +77,7 @@
         </div>
 
         <div class="flex items-center space-x-2">
-            <button onclick="openProductionModal()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-lg shadow-blue-600/25 transition flex items-center space-x-2">
+            <button onclick="openProductionModal()" class="px-4 py-2.5 bg-[#00A3E0] hover:bg-[#008ec3] text-white text-xs font-semibold rounded-xl shadow-lg shadow-[#00A3E0]/25 transition flex items-center space-x-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 <span>{{ __('Catat Produksi Harian') }}</span>
             </button>
@@ -85,7 +90,7 @@
         <!-- Header Active Filter Label -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-2">
             <div class="flex items-center space-x-2">
-                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-black bg-blue-50 text-blue-700 border border-blue-200">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-black bg-sky-50 text-[#005B94] border border-sky-200">
                     <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     <span>{{ __('Periode Aktif:') }}</span>
                 </span>
@@ -104,15 +109,15 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="inline-flex p-1 bg-slate-100 rounded-xl space-x-1 flex-wrap gap-y-1">
                     <button type="button" onclick="setQuickDate('today')"
-                       class="px-4 py-2 rounded-lg text-xs font-extrabold transition {{ ($period === 'today' || $dateParam === 'today') ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'text-slate-700 hover:text-slate-900 hover:bg-white/70' }}">
+                       class="px-4 py-2 rounded-lg text-xs font-extrabold transition {{ ($period === 'today' || $dateParam === 'today') ? 'bg-[#00A3E0] text-white shadow-md shadow-[#00A3E0]/25' : 'text-slate-700 hover:text-slate-900 hover:bg-white/70' }}">
                         {{ __('Hari Ini') }}
                     </button>
                     <button type="button" onclick="setQuickDate('yesterday')"
-                       class="px-4 py-2 rounded-lg text-xs font-extrabold transition {{ ($period === 'yesterday' || $dateParam === 'yesterday') ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'text-slate-700 hover:text-slate-900 hover:bg-white/70' }}">
+                       class="px-4 py-2 rounded-lg text-xs font-extrabold transition {{ ($period === 'yesterday' || $dateParam === 'yesterday') ? 'bg-[#00A3E0] text-white shadow-md shadow-[#00A3E0]/25' : 'text-slate-700 hover:text-slate-900 hover:bg-white/70' }}">
                         {{ __('Kemarin') }}
                     </button>
                     <button type="button" onclick="openDatePicker()"
-                       class="px-4 py-2 rounded-lg text-xs font-extrabold transition {{ ($period === 'custom' || (!in_array($dateParam, ['today', 'yesterday', 'all']) && $dateParam)) ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'text-slate-700 hover:text-slate-900 hover:bg-white/70' }}">
+                       class="px-4 py-2 rounded-lg text-xs font-extrabold transition {{ ($period === 'custom' || (!in_array($dateParam, ['today', 'yesterday', 'all']) && $dateParam)) ? 'bg-[#00A3E0] text-white shadow-md shadow-[#00A3E0]/25' : 'text-slate-700 hover:text-slate-900 hover:bg-white/70' }}">
                         {{ __('Pilih Tanggal') }}
                     </button>
                     <button type="button" onclick="setQuickDate('all')"
@@ -122,9 +127,9 @@
                 </div>
 
                 <!-- Toggle Compare Section Button -->
-                <button type="button" onclick="toggleComparisonSection()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-blue-200 bg-blue-50/60 hover:bg-blue-100 text-blue-700 transition flex items-center space-x-1.5 shadow-sm">
-                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                    <span>{{ __('Bandingkan Hari Ini vs Kemarin') }}</span>
+                <button type="button" onclick="toggleComparisonSection()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-sky-200 bg-sky-50/70 hover:bg-sky-100 text-[#005B94] transition flex items-center space-x-1.5 shadow-sm">
+                    <svg class="w-4 h-4 text-[#00A3E0]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <span>{{ __('Perbandingan Produksi') }}</span>
                 </button>
             </div>
 
@@ -134,20 +139,20 @@
                 <div>
                     <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Tanggal Mulai') }}</label>
                     <input type="date" name="start_date" id="startDateInput" value="{{ $startDate }}"
-                           class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                           class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0] transition">
                 </div>
 
                 <!-- Tanggal Akhir -->
                 <div>
                     <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Tanggal Akhir') }}</label>
                     <input type="date" name="end_date" id="endDateInput" value="{{ $endDate }}"
-                           class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                           class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0] transition">
                 </div>
 
                 <!-- Line Produksi -->
                 <div>
                     <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Line Produksi') }}</label>
-                    <select name="line" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    <select name="line" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0] transition">
                         <option value="">{{ __('Semua Line') }}</option>
                         @foreach($lines as $l)
                             <option value="{{ $l }}" {{ $filterLine === $l ? 'selected' : '' }}>{{ $l }}</option>
@@ -158,7 +163,7 @@
                 <!-- Shift -->
                 <div>
                     <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Shift') }}</label>
-                    <select name="shift" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    <select name="shift" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0] transition">
                         <option value="">{{ __('Semua Shift') }}</option>
                         @foreach($shifts as $s)
                             <option value="{{ $s }}" {{ $filterShift === $s ? 'selected' : '' }}>{{ $s }}</option>
@@ -169,7 +174,7 @@
                 <!-- Part Number -->
                 <div>
                     <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Part Number') }}</label>
-                    <select name="part_number" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    <select name="part_number" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0] transition">
                         <option value="">{{ __('Semua V-Belt') }}</option>
                         @foreach($parts as $part)
                             <option value="{{ $part->part_number }}" {{ $filterPart === $part->part_number ? 'selected' : '' }}>
@@ -182,7 +187,7 @@
                 <!-- Lot Number -->
                 <div>
                     <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('Lot Number') }}</label>
-                    <select name="lot_number" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    <select name="lot_number" class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0] transition">
                         <option value="">{{ __('Semua Lot') }}</option>
                         @foreach($lots as $lot)
                             <option value="{{ $lot }}" {{ $filterLot === $lot ? 'selected' : '' }}>
@@ -199,7 +204,7 @@
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                     <span>{{ __('Reset') }}</span>
                 </a>
-                <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-md shadow-blue-600/20 transition flex items-center space-x-1.5">
+                <button type="submit" class="px-5 py-2 bg-[#00A3E0] hover:bg-[#008ec3] text-white text-xs font-bold rounded-xl shadow-md shadow-[#00A3E0]/25 transition flex items-center space-x-1.5">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
                     <span>{{ __('Terapkan Filter') }}</span>
                 </button>
@@ -214,7 +219,7 @@
         <div class="card-animate bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between overflow-hidden">
             <div class="flex items-center justify-between gap-1">
                 <span class="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">{{ __('Total Produksi') }}</span>
-                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-blue-50 text-[#00A3E0] flex items-center justify-center flex-shrink-0">
                     <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                 </div>
             </div>
@@ -368,17 +373,17 @@
         </div>
     </div>
 
-    <!-- CHARTS SECTION (Section 3, 4, 8) -->
+    <!-- CHARTS SECTION (Section 3, 4, 8, 9 - Penataan Rapi 2 Baris Presisi) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         
-        <!-- Chart 1: Tracking Produksi & Hasil QC (Section 3) -->
-        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <!-- Chart 1: Tracking Produksi & Hasil QC (Section 3 - Luas & Jelas Tanpa Shift) -->
+        <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3 gap-2">
                 <div>
                     <h3 class="text-sm font-bold text-slate-900">Tracking Produksi & Hasil QC</h3>
-                    <p class="text-[11px] text-slate-500">Perbandingan harian Produksi, Lulus, Reject, dan Belum Diperiksa</p>
+                    <p class="text-[11px] text-slate-500">Perbandingan volume harian Produksi, Lulus, Reject, dan Belum Diperiksa</p>
                 </div>
-                <button type="button" onclick="openChartModal('trend')" class="btn-outline !h-7 !px-2.5 !text-[11px] flex-shrink-0 inline-flex items-center gap-1 hover:text-blue-600 hover:border-blue-300">
+                <button type="button" onclick="openChartModal('trend')" class="btn-outline !h-7 !px-2.5 !text-[11px] flex-shrink-0 inline-flex items-center gap-1 hover:text-[#00A3E0] hover:border-blue-300">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                     <span>Lihat Detail</span>
                 </button>
@@ -387,21 +392,21 @@
                 <canvas id="trendChartCanvas"></canvas>
             </div>
             <div class="flex items-center justify-center space-x-4 mt-3 pt-2 border-t border-slate-100 text-[11px] font-semibold text-slate-600 flex-wrap gap-y-1">
-                <div class="flex items-center space-x-1.5"><span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span><span>Produksi</span></div>
+                <div class="flex items-center space-x-1.5"><span class="w-3 h-3 rounded-full bg-[#00A3E0] inline-block"></span><span>Produksi</span></div>
                 <div class="flex items-center space-x-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span><span>Lulus</span></div>
                 <div class="flex items-center space-x-1.5"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span><span>Reject</span></div>
-                <div class="flex items-center space-x-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span><span>Belum</span></div>
+                <div class="flex items-center space-x-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span><span>Belum Diperiksa</span></div>
             </div>
         </div>
 
-        <!-- Chart 2: Perbandingan OK vs Reject (Section 4) -->
-        <div class="lg:col-span-3 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <!-- Chart 2: Perbandingan OK vs Reject (Section 4 - Proporsi Kualitas Donut) -->
+        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between mb-2 gap-2">
                 <div>
                     <h3 class="text-sm font-bold text-slate-900">Perbandingan OK vs Reject</h3>
                     <p class="text-[11px] text-slate-500">Proporsi kualitas V-Belt yang sudah diperiksa</p>
                 </div>
-                <button type="button" onclick="openChartModal('donut')" class="btn-outline !h-7 !px-2.5 !text-[11px] flex-shrink-0 inline-flex items-center gap-1 hover:text-blue-600 hover:border-blue-300">
+                <button type="button" onclick="openChartModal('donut')" class="btn-outline !h-7 !px-2.5 !text-[11px] flex-shrink-0 inline-flex items-center gap-1 hover:text-[#00A3E0] hover:border-blue-300">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                     <span>Lihat Detail</span>
                 </button>
@@ -415,180 +420,204 @@
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Diperiksa</span>
                 </div>
             </div>
-            <div class="space-y-1.5 pt-2 border-t border-slate-100 text-xs font-semibold">
-                <div class="flex items-center justify-between text-emerald-700">
-                    <span class="flex items-center space-x-1.5">
+            <div class="grid grid-cols-2 gap-3 pt-2.5 border-t border-slate-100 text-xs font-semibold">
+                <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800">
+                    <div class="flex items-center space-x-1.5 text-[11px] font-extrabold">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                         <span>Lulus (OK)</span>
-                    </span>
-                    <span>{{ number_format($kpi['total_ok'], 0, ',', '.') }} pcs ({{ number_format($kpi['pass_rate'], 1, ',', '.') }}%)</span>
+                    </div>
+                    <div class="text-sm font-black text-emerald-700 mt-1">{{ number_format($kpi['total_ok'], 0, ',', '.') }} pcs</div>
+                    <div class="text-[10px] text-emerald-600 font-bold">{{ number_format($kpi['pass_rate'], 1, ',', '.') }}% dari diperiksa</div>
                 </div>
-                <div class="flex items-center justify-between text-rose-700">
-                    <span class="flex items-center space-x-1.5">
+                <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-100 text-rose-800">
+                    <div class="flex items-center space-x-1.5 text-[11px] font-extrabold">
                         <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
                         <span>Reject (NG)</span>
-                    </span>
-                    <span>{{ number_format($kpi['total_ng'], 0, ',', '.') }} pcs ({{ number_format($kpi['reject_rate'], 1, ',', '.') }}%)</span>
+                    </div>
+                    <div class="text-sm font-black text-rose-700 mt-1">{{ number_format($kpi['total_ng'], 0, ',', '.') }} pcs</div>
+                    <div class="text-[10px] text-rose-600 font-bold">{{ number_format($kpi['reject_rate'], 1, ',', '.') }}% dari diperiksa</div>
                 </div>
             </div>
         </div>
 
-        <!-- Chart 3: Reject per Line Produksi (Section 8) -->
-        <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <!-- Chart 3: Reject per Line Produksi (Section 8 - Lebar Proporsional 6 Kolom) -->
+        <div class="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between mb-2 gap-2">
                 <div>
-                    <h3 class="text-sm font-bold text-slate-900">Reject per Line</h3>
-                    <p class="text-[11px] text-slate-500">Distribusi jumlah cacat per line</p>
+                    <h3 class="text-sm font-bold text-slate-900">Distribusi Reject per Line</h3>
+                    <p class="text-[11px] text-slate-500">Jumlah produk cacat pada setiap line produksi</p>
                 </div>
-                <button type="button" onclick="openChartModal('line')" class="btn-outline !h-7 !px-2 !text-[11px] flex-shrink-0 inline-flex items-center gap-1 hover:text-blue-600 hover:border-blue-300">
+                <button type="button" onclick="openChartModal('line')" class="btn-outline !h-7 !px-2.5 !text-[11px] flex-shrink-0 inline-flex items-center gap-1 hover:text-[#00A3E0] hover:border-blue-300">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                     <span>Detail</span>
                 </button>
             </div>
-            <div class="relative w-full h-56">
+            <div class="relative w-full h-64">
                 <canvas id="lineChartCanvas"></canvas>
             </div>
-            <div class="text-center text-[10px] text-slate-400 font-medium pt-2 border-t border-slate-100">
-                Data aktual database
+            <div class="text-center text-[11px] text-slate-500 font-medium pt-2 border-t border-slate-100 flex items-center justify-between px-1">
+                <span>Evaluasi efisiensi per line</span>
+                <span class="font-bold text-[#005B94]">Standar Mutu JIS</span>
             </div>
         </div>
 
-        <!-- Chart 4: Jenis Defect Terbanyak (Section 9/Defect Pareto) -->
-        <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <!-- Chart 4: Jenis Defect Terbanyak (Section 9 - Lebar Proporsional 6 Kolom) -->
+        <div class="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between mb-2 gap-2">
                 <div>
-                    <h3 class="text-sm font-bold text-slate-900">Jenis Defect</h3>
-                    <p class="text-[11px] text-slate-500">5 Jenis cacat terbanyak</p>
+                    <h3 class="text-sm font-bold text-slate-900">5 Jenis Defect Terbanyak</h3>
+                    <p class="text-[11px] text-slate-500">Peringkat cacat produk untuk prioritas perbaikan</p>
                 </div>
-                <button type="button" onclick="openChartModal('defect')" class="btn-outline !h-7 !px-2 !text-[11px] flex-shrink-0 inline-flex items-center gap-1 hover:text-blue-600 hover:border-blue-300">
+                <button type="button" onclick="openChartModal('defect')" class="btn-outline !h-7 !px-2.5 !text-[11px] flex-shrink-0 inline-flex items-center gap-1 hover:text-[#00A3E0] hover:border-blue-300">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                     <span>Detail</span>
                 </button>
             </div>
-            <div class="relative w-full h-56">
+            <div class="relative w-full h-64">
                 <canvas id="defectChartCanvas"></canvas>
             </div>
-            <div class="text-center text-[10px] text-slate-400 font-medium pt-2 border-t border-slate-100">
-                Peringkat defect
+            <div class="text-center text-[11px] text-slate-500 font-medium pt-2 border-t border-slate-100 flex items-center justify-between px-1">
+                <span>Pareto analisis QC</span>
+                <span class="font-bold text-rose-600">Fokus Eliminasi Cacat</span>
             </div>
         </div>
 
     </div>
 
-    <!-- SECTION 8: PERBANDINGAN HARI INI VS KEMARIN -->
+    <!-- SECTION 8: PERBANDINGAN PRODUKSI (Hari Ini, Minggu Ini, Bulan Ini) -->
     <div id="comparisonSection" class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-            <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between pb-3.5 border-b border-slate-100 gap-3.5">
+            <div class="flex items-center space-x-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold flex-shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                 </div>
-                <div>
-                    <h3 class="text-sm font-bold text-slate-900">Perbandingan Produksi: Hari Ini vs Kemarin</h3>
-                    <p class="text-xs text-slate-500">Evaluasi performa output dan kualitas antar dua hari kerja berturut-turut</p>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h3 class="text-sm font-bold text-slate-900" id="comparisonTitle">{{ __($comparison['title'] ?? 'Perbandingan Produksi') }}</h3>
+                        <span class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200/80 px-2.5 py-0.5 rounded-full whitespace-nowrap" id="comparisonDateRange">
+                            {{ $comparison['current_label'] ?? $comparison['today_date'] }} vs {{ $comparison['previous_label'] ?? $comparison['yesterday_date'] }}
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5 truncate" id="comparisonSubtitle">{{ __($comparison['subtitle'] ?? 'Evaluasi performa output dan kualitas antar periode') }}</p>
                 </div>
             </div>
-            <span class="text-xs font-bold text-slate-400">
-                {{ $comparison['today_date'] }} vs {{ $comparison['yesterday_date'] }}
-            </span>
+
+            <!-- Mode Selector Tabs: Daily / Weekly / Monthly -->
+            <div class="inline-flex p-1 bg-slate-100 rounded-xl space-x-1 flex-shrink-0 self-start lg:self-center">
+                <button type="button" onclick="switchComparisonMode('daily')" id="btnCompDaily"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap {{ ($comparison['current_mode'] ?? 'daily') === 'daily' ? 'bg-[#00A3E0] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-white/70' }}">
+                    {{ __('Hari Ini vs Kemarin') }}
+                </button>
+                <button type="button" onclick="switchComparisonMode('weekly')" id="btnCompWeekly"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap {{ ($comparison['current_mode'] ?? 'daily') === 'weekly' ? 'bg-[#00A3E0] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-white/70' }}">
+                    {{ __('Minggu Ini vs Minggu Kemarin') }}
+                </button>
+                <button type="button" onclick="switchComparisonMode('monthly')" id="btnCompMonthly"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap {{ ($comparison['current_mode'] ?? 'daily') === 'monthly' ? 'bg-[#00A3E0] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-white/70' }}">
+                    {{ __('Bulan Ini vs Bulan Kemarin') }}
+                </button>
+            </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Produksi -->
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Produksi</div>
-                <div class="flex items-baseline justify-between mt-2">
-                    <div>
-                        <span class="text-lg font-black text-slate-900">{{ number_format($comparison['production']['today'], 0, ',', '.') }}</span>
-                        <span class="text-[10px] text-slate-400">vs {{ number_format($comparison['production']['yesterday'], 0, ',', '.') }}</span>
-                    </div>
-                    <div>
-                        @if($comparison['production']['stat']['direction'] === 'up')
-                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800">
-                                &uarr; {{ $comparison['production']['stat']['percent'] }}%
-                            </span>
-                        @elseif($comparison['production']['stat']['direction'] === 'down')
-                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-rose-100 text-rose-800">
-                                &darr; {{ $comparison['production']['stat']['percent'] }}%
-                            </span>
-                        @else
-                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-slate-200 text-slate-700">&rarr; Tetap</span>
-                        @endif
+        @foreach($comparison['modes'] as $mKey => $mData)
+            <div id="comparisonCard_{{ $mKey }}" class="comparison-mode-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 {{ ($comparison['current_mode'] ?? 'daily') === $mKey ? '' : 'hidden' }}">
+                <!-- Produksi -->
+                <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col justify-between">
+                    <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{{ __('Total Produksi') }}</div>
+                    <div class="flex items-center justify-between mt-2.5 gap-2">
+                        <div class="flex items-baseline gap-1.5 min-w-0">
+                            <span class="text-lg sm:text-xl font-black text-slate-900 whitespace-nowrap leading-none">{{ number_format($mData['production']['current'], 0, ',', '.') }}</span>
+                            <span class="text-[10px] text-slate-400 font-semibold whitespace-nowrap">vs {{ number_format($mData['production']['previous'], 0, ',', '.') }}</span>
+                        </div>
+                        <div class="flex-shrink-0">
+                            @if($mData['production']['stat']['direction'] === 'up')
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800 whitespace-nowrap">
+                                    &uarr; {{ $mData['production']['stat']['percent'] }}%
+                                </span>
+                            @elseif($mData['production']['stat']['direction'] === 'down')
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-rose-100 text-rose-800 whitespace-nowrap">
+                                    &darr; {{ $mData['production']['stat']['percent'] }}%
+                                </span>
+                            @else
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-slate-200 text-slate-700 whitespace-nowrap">&rarr; {{ __('Tetap') }}</span>
+                            @endif
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- OK -->
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Lulus (OK)</div>
-                <div class="flex items-baseline justify-between mt-2">
-                    <div>
-                        <span class="text-lg font-black text-emerald-600">{{ number_format($comparison['ok']['today'], 0, ',', '.') }}</span>
-                        <span class="text-[10px] text-slate-400">vs {{ number_format($comparison['ok']['yesterday'], 0, ',', '.') }}</span>
-                    </div>
-                    <div>
-                        @if($comparison['ok']['stat']['direction'] === 'up')
-                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800">
-                                &uarr; {{ $comparison['ok']['stat']['percent'] }}%
-                            </span>
-                        @elseif($comparison['ok']['stat']['direction'] === 'down')
-                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-rose-100 text-rose-800">
-                                &darr; {{ $comparison['ok']['stat']['percent'] }}%
-                            </span>
-                        @else
-                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-slate-200 text-slate-700">&rarr; Tetap</span>
-                        @endif
+                <!-- OK -->
+                <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col justify-between">
+                    <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{{ __('Lulus (OK)') }}</div>
+                    <div class="flex items-center justify-between mt-2.5 gap-2">
+                        <div class="flex items-baseline gap-1.5 min-w-0">
+                            <span class="text-lg sm:text-xl font-black text-emerald-600 whitespace-nowrap leading-none">{{ number_format($mData['ok']['current'], 0, ',', '.') }}</span>
+                            <span class="text-[10px] text-slate-400 font-semibold whitespace-nowrap">vs {{ number_format($mData['ok']['previous'], 0, ',', '.') }}</span>
+                        </div>
+                        <div class="flex-shrink-0">
+                            @if($mData['ok']['stat']['direction'] === 'up')
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800 whitespace-nowrap">
+                                    &uarr; {{ $mData['ok']['stat']['percent'] }}%
+                                </span>
+                            @elseif($mData['ok']['stat']['direction'] === 'down')
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-rose-100 text-rose-800 whitespace-nowrap">
+                                    &darr; {{ $mData['ok']['stat']['percent'] }}%
+                                </span>
+                            @else
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-slate-200 text-slate-700 whitespace-nowrap">&rarr; {{ __('Tetap') }}</span>
+                            @endif
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Reject -->
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Reject (NG)</div>
-                <div class="flex items-baseline justify-between mt-2">
-                    <div>
-                        <span class="text-lg font-black text-rose-600">{{ number_format($comparison['reject']['today'], 0, ',', '.') }}</span>
-                        <span class="text-[10px] text-slate-400">vs {{ number_format($comparison['reject']['yesterday'], 0, ',', '.') }}</span>
-                    </div>
-                    <div>
-                        @if($comparison['reject']['stat']['direction'] === 'up')
-                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-rose-100 text-rose-800">
-                                &uarr; {{ $comparison['reject']['stat']['percent'] }}%
-                            </span>
-                        @elseif($comparison['reject']['stat']['direction'] === 'down')
-                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800">
-                                &darr; {{ $comparison['reject']['stat']['percent'] }}%
-                            </span>
-                        @else
-                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-slate-200 text-slate-700">&rarr; Tetap</span>
-                        @endif
+                <!-- Reject -->
+                <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col justify-between">
+                    <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{{ __('Reject (NG)') }}</div>
+                    <div class="flex items-center justify-between mt-2.5 gap-2">
+                        <div class="flex items-baseline gap-1.5 min-w-0">
+                            <span class="text-lg sm:text-xl font-black text-rose-600 whitespace-nowrap leading-none">{{ number_format($mData['reject']['current'], 0, ',', '.') }}</span>
+                            <span class="text-[10px] text-slate-400 font-semibold whitespace-nowrap">vs {{ number_format($mData['reject']['previous'], 0, ',', '.') }}</span>
+                        </div>
+                        <div class="flex-shrink-0">
+                            @if($mData['reject']['stat']['direction'] === 'up')
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800 whitespace-nowrap">
+                                    &uarr; {{ $mData['reject']['stat']['percent'] }}%
+                                </span>
+                            @elseif($mData['reject']['stat']['direction'] === 'down')
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-rose-100 text-rose-800 whitespace-nowrap">
+                                    &darr; {{ $mData['reject']['stat']['percent'] }}%
+                                </span>
+                            @else
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-slate-200 text-slate-700 whitespace-nowrap">&rarr; {{ __('Tetap') }}</span>
+                            @endif
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Reject Rate -->
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Reject Rate</div>
-                <div class="flex items-baseline justify-between mt-2">
-                    <div>
-                        <span class="text-lg font-black text-slate-900">{{ number_format($comparison['reject_rate']['today'], 2, ',', '.') }}%</span>
-                        <span class="text-[10px] text-slate-400">vs {{ number_format($comparison['reject_rate']['yesterday'], 2, ',', '.') }}%</span>
-                    </div>
-                    <div>
-                        @if($comparison['reject_rate']['direction'] === 'up')
-                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-rose-100 text-rose-800">
-                                &uarr; +{{ number_format(abs($comparison['reject_rate']['diff']), 2, ',', '.') }}%
-                            </span>
-                        @elseif($comparison['reject_rate']['direction'] === 'down')
-                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800">
-                                &darr; -{{ number_format(abs($comparison['reject_rate']['diff']), 2, ',', '.') }}%
-                            </span>
-                        @else
-                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-slate-200 text-slate-700">&rarr; Tetap</span>
-                        @endif
+                <!-- Reject Rate -->
+                <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col justify-between">
+                    <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{{ __('Reject Rate') }}</div>
+                    <div class="flex items-center justify-between mt-2.5 gap-2">
+                        <div class="flex items-baseline gap-1.5 min-w-0">
+                            <span class="text-lg sm:text-xl font-black text-slate-900 whitespace-nowrap leading-none">{{ number_format($mData['reject_rate']['current'], 2, ',', '.') }}%</span>
+                            <span class="text-[10px] text-slate-400 font-semibold whitespace-nowrap">vs {{ number_format($mData['reject_rate']['previous'], 2, ',', '.') }}%</span>
+                        </div>
+                        <div class="flex-shrink-0">
+                            @if($mData['reject_rate']['direction'] === 'up')
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800 whitespace-nowrap">
+                                    &uarr; +{{ number_format(abs($mData['reject_rate']['diff']), 2, ',', '.') }}%
+                                </span>
+                            @elseif($mData['reject_rate']['direction'] === 'down')
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-rose-100 text-rose-800 whitespace-nowrap">
+                                    &darr; -{{ number_format(abs($mData['reject_rate']['diff']), 2, ',', '.') }}%
+                                </span>
+                            @else
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-slate-200 text-slate-700 whitespace-nowrap">&rarr; {{ __('Tetap') }}</span>
+                            @endif
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        @endforeach
     </div>
 
     <!-- DETAIL PRODUKSI HARIAN (Section 6, 7, 12, 13, 17) -->
@@ -600,8 +629,25 @@
             </div>
 
             <!-- Export Buttons (Aligned Single Row) -->
-            <div class="flex items-center gap-2 flex-nowrap flex-shrink-0">
-                <a href="{{ route('tracking.pdf', request()->query()) }}" target="_blank"
+            <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap flex-shrink-0">
+                <!-- Orientasi PDF Dropdown -->
+                <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 text-xs">
+                    <span class="text-slate-500 mr-1.5 font-medium">Orientasi:</span>
+                    <select id="trackingOrientationSelect" onchange="updateTrackingExportLinks()" class="bg-transparent text-slate-800 font-semibold focus:outline-none cursor-pointer">
+                        <option value="landscape" {{ request('orientation', 'landscape') === 'landscape' ? 'selected' : '' }}>Landscape</option>
+                        <option value="portrait" {{ request('orientation') === 'portrait' ? 'selected' : '' }}>Portrait</option>
+                    </select>
+                </div>
+
+                <!-- Tombol Print PDF Langsung -->
+                <button type="button" onclick="printTrackingPdf()"
+                   class="h-8 px-3.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-semibold shadow-sm transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                   title="Print Laporan Tracking PDF Langsung">
+                    <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    <span>Print PDF</span>
+                </button>
+
+                <a id="btnTrackingDownloadPdf" href="{{ route('tracking.pdf', array_merge(request()->query(), ['orientation' => request('orientation', 'landscape')])) }}" target="_blank"
                    class="h-8 px-3.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-semibold shadow-sm transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                     <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     <span>Export PDF</span>
@@ -624,7 +670,7 @@
             <!-- Table loading overlay -->
             <div id="tableLoadingOverlay" class="absolute inset-0 bg-white/70 backdrop-blur-xs flex items-center justify-center hidden z-10">
                 <div class="flex items-center space-x-2 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-md">
-                    <svg class="w-5 h-5 animate-spin text-blue-600" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    <svg class="w-5 h-5 animate-spin text-[#00A3E0]" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                     <span class="text-xs font-bold text-slate-700">Memperbarui tabel...</span>
                 </div>
             </div>
@@ -651,11 +697,11 @@
                     @forelse($records as $row)
                         <tr class="hover:bg-slate-50/80 transition">
                             <td class="py-3.5 px-4 font-semibold whitespace-nowrap">
-                                {{ \Carbon\Carbon::parse($row->production_date)->translatedFormat('d M Y') }}
+                                {{ format_app_date($row->production_date) }}
                             </td>
                             <td class="py-3.5 px-4 whitespace-nowrap">
                                 <button type="button" onclick="openLotModal('{{ $row->lot_number }}')"
-                                        class="font-mono font-extrabold text-blue-600 hover:text-blue-800 hover:underline flex items-center space-x-1"
+                                        class="font-mono font-extrabold text-[#00A3E0] hover:text-blue-800 hover:underline flex items-center space-x-1"
                                         title="Klik untuk melihat detail Lot">
                                     <span>{{ $row->lot_number }}</span>
                                     <svg class="w-3 h-3 text-blue-400 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
@@ -740,9 +786,9 @@
     </div>
 
     <!-- Footer Information Box & Live Sync Status -->
-    <div class="p-4 bg-blue-50/70 border border-blue-200/80 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-        <div class="flex items-center space-x-2.5 text-blue-900">
-            <svg class="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="p-4 bg-sky-50/70 border border-sky-200/80 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div class="flex items-center space-x-2.5 text-[#003B64]">
+            <svg class="w-5 h-5 text-[#00A3E0] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
             <span class="font-medium">
@@ -750,7 +796,7 @@
             </span>
         </div>
         <div class="flex items-center space-x-2 text-slate-500 font-semibold self-end sm:self-center">
-            <button onclick="refreshTrackingData()" class="p-1.5 hover:bg-white rounded-lg text-blue-600 hover:text-blue-800 transition" title="Refresh Data Sekarang">
+            <button onclick="refreshTrackingData()" class="p-1.5 hover:bg-white rounded-lg text-[#00A3E0] hover:text-blue-800 transition" title="Refresh Data Sekarang">
                 <svg class="w-4 h-4" id="refreshIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
             </button>
             <span class="text-[11px]">Terakhir diperbarui: <span id="lastUpdatedTime">{{ now()->translatedFormat('d M Y H:i') }}</span></span>
@@ -782,7 +828,7 @@
 
         <div class="p-5 overflow-y-auto flex-1">
             <div id="rejectModalLoading" class="py-12 text-center text-slate-400">
-                <svg class="w-8 h-8 animate-spin mx-auto text-blue-600 mb-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <svg class="w-8 h-8 animate-spin mx-auto text-[#00A3E0] mb-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                 <span>Memuat detail reject...</span>
             </div>
 
@@ -835,7 +881,7 @@
         
         <div class="p-4 sm:p-5 border-b border-slate-200 bg-blue-50/50 flex items-center justify-between flex-shrink-0">
             <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold flex-shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-blue-100 text-[#00A3E0] flex items-center justify-center font-bold flex-shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 </div>
                 <div>
@@ -855,20 +901,20 @@
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Produksi *</label>
                     <input type="date" name="production_date" value="{{ now()->toDateString() }}" required
-                           class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                           class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0]">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Lot *</label>
                     <input type="text" name="lot_number" placeholder="Contoh: L260926-07" required
-                           class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                           class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0]">
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Part Number *</label>
-                    <select name="part_number" required class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select name="part_number" required class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0]">
                         <option value="">Pilih Part Number</option>
                         @foreach($parts as $part)
                             <option value="{{ $part->part_number }}">{{ $part->part_number }} - {{ $part->product_name }}</option>
@@ -878,7 +924,7 @@
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Line Produksi *</label>
-                    <select name="production_line" required class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select name="production_line" required class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0]">
                         <option value="">Pilih Line Produksi</option>
                         @foreach($lines as $line)
                             <option value="{{ $line }}">{{ $line }}</option>
@@ -888,7 +934,7 @@
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Shift Produksi *</label>
-                    <select name="shift" required class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select name="shift" required class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0]">
                         <option value="Shift 1">Shift 1</option>
                         <option value="Shift 2">Shift 2</option>
                         <option value="Shift 3">Shift 3</option>
@@ -899,13 +945,13 @@
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Total Jumlah Produksi (pcs) *</label>
                 <input type="number" name="quantity" min="1" placeholder="Contoh: 3000" required
-                       class="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                       class="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0]">
             </div>
 
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan</label>
                 <textarea name="notes" rows="2" placeholder="Catatan shift atau spesifikasi tambahan..."
-                          class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                          class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3E0]"></textarea>
             </div>
 
             <div class="flex items-center justify-end space-x-2 pt-2 border-t border-slate-100">
@@ -930,7 +976,7 @@
         
         <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between flex-shrink-0">
             <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold flex-shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-blue-100 text-[#00A3E0] flex items-center justify-center font-bold flex-shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                 </div>
                 <div>
@@ -954,7 +1000,7 @@
             <!-- Tabular Breakdown of Chart Data -->
             <div>
                 <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <svg class="w-4 h-4 text-[#00A3E0]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     <span>Rincian Angka & Persentase Data</span>
                 </h4>
                 <div class="overflow-x-auto rounded-xl border border-slate-200">
@@ -988,7 +1034,7 @@
         
         <div class="p-4 sm:p-5 border-b border-slate-200 bg-blue-50/50 flex items-center justify-between flex-shrink-0">
             <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold flex-shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-blue-100 text-[#00A3E0] flex items-center justify-center font-bold flex-shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
                 </div>
                 <div>
@@ -1003,7 +1049,7 @@
 
         <div class="p-5 overflow-y-auto flex-1">
             <div id="lotModalLoading" class="py-12 text-center text-slate-400">
-                <svg class="w-8 h-8 animate-spin mx-auto text-blue-600 mb-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <svg class="w-8 h-8 animate-spin mx-auto text-[#00A3E0] mb-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                 <span>Memuat data Lot...</span>
             </div>
 
@@ -1104,6 +1150,24 @@
 
 @push('scripts')
 <script>
+    function updateTrackingExportLinks() {
+        const orientation = document.getElementById('trackingOrientationSelect').value;
+        const baseParams = new URLSearchParams(window.location.search);
+        baseParams.set('orientation', orientation);
+        const newUrl = `{{ route('tracking.pdf') }}?` + baseParams.toString();
+        
+        const btn = document.getElementById('btnTrackingDownloadPdf');
+        if (btn) btn.href = newUrl;
+    }
+
+    function printTrackingPdf() {
+        const orientation = document.getElementById('trackingOrientationSelect').value;
+        const params = new URLSearchParams(window.location.search);
+        params.set('orientation', orientation);
+        params.set('action', 'print');
+        window.open(`{{ route('tracking.pdf') }}?` + params.toString(), '_blank');
+    }
+
     // --- Chart Data from Backend ---
     const trendData = @json($trendChart);
     const donutData = @json($donutChart);
@@ -1117,8 +1181,41 @@
     let fpPicker = null;
 
     document.addEventListener('DOMContentLoaded', () => {
+        if (typeof Chart !== 'undefined') {
+            Chart.defaults.plugins.tooltip.animation = { duration: 250 };
+            Chart.defaults.hover = { mode: 'nearest', intersect: true, animationDuration: 300 };
+        }
         initCharts();
         initDateRangePicker();
+
+        // Listen for custom date changes
+        const sInput = document.getElementById('startDateInput');
+        const eInput = document.getElementById('endDateInput');
+        const filterForm = document.getElementById('filterForm');
+
+        if (sInput) {
+            sInput.addEventListener('change', () => {
+                document.getElementById('periodInput').value = 'custom';
+                document.getElementById('dateInput').value = '';
+            });
+        }
+        if (eInput) {
+            eInput.addEventListener('change', () => {
+                document.getElementById('periodInput').value = 'custom';
+                document.getElementById('dateInput').value = '';
+            });
+        }
+        if (filterForm) {
+            filterForm.addEventListener('submit', () => {
+                const s = sInput ? sInput.value : '';
+                const e = eInput ? eInput.value : '';
+                const p = document.getElementById('periodInput').value;
+                if (s && e && p !== 'today' && p !== 'yesterday' && p !== 'all') {
+                    document.getElementById('periodInput').value = 'custom';
+                    document.getElementById('dateInput').value = '';
+                }
+            });
+        }
         // Setup 30s auto-refresh polling (Section 15: Tracking Real-Time)
         setInterval(refreshTrackingData, 30000);
     });
@@ -1149,8 +1246,15 @@
     }
 
     function openDatePicker() {
-        if (fpPicker) {
-            fpPicker.open();
+        const sInput = document.getElementById('startDateInput');
+        if (sInput) {
+            document.getElementById('periodInput').value = 'custom';
+            document.getElementById('dateInput').value = '';
+            if (typeof sInput.showPicker === 'function') {
+                sInput.showPicker();
+            } else {
+                sInput.focus();
+            }
         }
     }
 
@@ -1165,8 +1269,8 @@
                     {
                         label: 'Produksi',
                         data: trendData.production,
-                        borderColor: '#2563EB',
-                        backgroundColor: 'rgba(37, 99, 235, 0.08)',
+                        borderColor: '#00A3E0',
+                        backgroundColor: 'rgba(0, 163, 224, 0.1)',
                         fill: true,
                         tension: 0.35,
                         pointRadius: 4,
@@ -1209,6 +1313,7 @@
                 responsive: true,
                 maintainAspectRatio: false,
                 layout: { padding: { top: 8, right: 8, bottom: 4, left: 4 } },
+                interaction: { mode: 'index', intersect: false },
                 animation: { duration: 1000, easing: 'easeInOutQuart' },
                 plugins: {
                     legend: { display: false },
@@ -1216,10 +1321,18 @@
                         mode: 'index',
                         intersect: false,
                         padding: 10,
-                        backgroundColor: '#0F172A',
+                        backgroundColor: '#003B64',
                         cornerRadius: 8,
                         callbacks: {
-                            label: (ctx) => `${ctx.dataset.label}: ${new Intl.NumberFormat('id-ID').format(ctx.raw)} pcs`
+                            title: (items) => `Periode: ${items[0]?.label || '-'}`,
+                            label: (ctx) => ` ${ctx.dataset.label}: ${new Intl.NumberFormat('id-ID').format(ctx.raw)} pcs`,
+                            afterBody: (items) => {
+                                const prod = items[0]?.raw || 0;
+                                const ok = items[1]?.raw || 0;
+                                const ng = items[2]?.raw || 0;
+                                const rate = prod > 0 ? ((ok / prod) * 100).toFixed(1) : '0.0';
+                                return `Pass Rate: ${rate}% (Lulus: ${new Intl.NumberFormat('id-ID').format(ok)} pcs, Reject: ${new Intl.NumberFormat('id-ID').format(ng)} pcs)`;
+                            }
                         }
                     }
                 },
@@ -1276,7 +1389,12 @@
                                 const val = ctx.raw;
                                 const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
                                 const pct = total > 0 ? ((val / total) * 100).toFixed(2) : 0;
-                                return `${ctx.label}: ${new Intl.NumberFormat('id-ID').format(val)} pcs (${pct}%)`;
+                                return ` ${ctx.label}: ${new Intl.NumberFormat('id-ID').format(val)} pcs (${pct}%)`;
+                            },
+                            afterLabel: (ctx) => {
+                                return ctx.dataIndex === 0
+                                    ? ' Keterangan: Memenuhi standar mutu JIS K 6323 (Siap Distribusi)'
+                                    : ' Keterangan: Cacat spesifikasi fisik (Tindakan: DIBUANG)';
                             }
                         }
                     }
@@ -1292,8 +1410,8 @@
                 labels: lineChartData.labels,
                 datasets: [{
                     data: lineChartData.data,
-                    backgroundColor: '#3B82F6',
-                    hoverBackgroundColor: '#1D4ED8',
+                    backgroundColor: '#00A3E0',
+                    hoverBackgroundColor: '#008ec3',
                     borderRadius: 6,
                     maxBarThickness: 32
                 }]
@@ -1302,66 +1420,18 @@
                 responsive: true,
                 maintainAspectRatio: false,
                 layout: { padding: { top: 6, right: 6, bottom: 4, left: 4 } },
+                interaction: { mode: 'index', intersect: false },
                 animation: { duration: 900, easing: 'easeInOutQuart' },
                 plugins: {
                     legend: { display: false },
                     tooltip: {
-                        backgroundColor: '#0F172A',
+                        backgroundColor: '#003B64',
                         padding: 10,
                         cornerRadius: 8,
                         callbacks: {
-                            label: (ctx) => `Reject: ${new Intl.NumberFormat('id-ID').format(ctx.raw)} pcs`
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: { color: '#E2E8F0' },
-                        ticks: {
-                            color: '#475569',
-                            font: { size: 10, weight: '600' },
-                            padding: 4
-                        }
-                    },
-                    x: {
-                        grid: { display: false },
-                        ticks: {
-                            color: '#1E293B',
-                            font: { size: 10, weight: '700' }
-                        }
-                    }
-                }
-            }
-        });
-
-        // 4. Bar Chart: Jenis Defect Terbanyak
-        const ctxDefect = document.getElementById('defectChartCanvas').getContext('2d');
-        defectChartInstance = new Chart(ctxDefect, {
-            type: 'bar',
-            data: {
-                labels: defectChartData.labels,
-                datasets: [{
-                    data: defectChartData.data,
-                    backgroundColor: '#EF4444',
-                    hoverBackgroundColor: '#B91C1C',
-                    borderRadius: 6,
-                    maxBarThickness: 32
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                layout: { padding: { top: 6, right: 6, bottom: 4, left: 4 } },
-                animation: { duration: 900, easing: 'easeInOutQuart' },
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        backgroundColor: '#0F172A',
-                        padding: 10,
-                        cornerRadius: 8,
-                        callbacks: {
-                            label: (ctx) => `Jumlah: ${new Intl.NumberFormat('id-ID').format(ctx.raw)} pcs`
+                            title: (items) => `Line Produksi: ${items[0]?.label || '-'}`,
+                            label: (ctx) => ` Total Reject: ${new Intl.NumberFormat('id-ID').format(ctx.raw)} pcs`,
+                            afterLabel: () => ' Keterangan: Distribusi cacat pada jalur produksi'
                         }
                     }
                 },
@@ -1380,7 +1450,80 @@
                         ticks: {
                             color: '#1E293B',
                             font: { size: 10, weight: '700' },
-                            maxRotation: 20
+                            maxRotation: 0,
+                            minRotation: 0
+                        }
+                    }
+                }
+            }
+        });
+
+        // 4. Bar Chart: Jenis Defect Terbanyak (Label lurus 0° & ringkas, detail lengkap di hover tooltip)
+        const ctxDefect = document.getElementById('defectChartCanvas').getContext('2d');
+        const fullTrackingDefectLabels = [...defectChartData.labels];
+        const shortenTrackDefect = (label, maxLen = 10) => {
+            if (!label) return '-';
+            let txt = String(label).trim();
+            if (txt.includes(',')) {
+                const parts = txt.split(',').map(s => s.trim()).filter(Boolean);
+                txt = parts.length > 1 ? `${parts[0]} (+${parts.length - 1})` : parts[0];
+            }
+            return txt.length > maxLen ? txt.slice(0, maxLen - 1).trim() + '…' : txt;
+        };
+        const trackDefectTotal = defectChartData.data.reduce((a, b) => a + Number(b || 0), 0) || 1;
+        defectChartInstance = new Chart(ctxDefect, {
+            type: 'bar',
+            data: {
+                labels: fullTrackingDefectLabels.map(l => shortenTrackDefect(l, 10)),
+                datasets: [{
+                    data: defectChartData.data,
+                    backgroundColor: '#EF4444',
+                    hoverBackgroundColor: '#B91C1C',
+                    borderRadius: 6,
+                    maxBarThickness: 32
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                layout: { padding: { top: 6, right: 6, bottom: 4, left: 4 } },
+                interaction: { mode: 'index', intersect: false },
+                animation: { duration: 900, easing: 'easeInOutQuart' },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#003B64',
+                        padding: 10,
+                        cornerRadius: 8,
+                        callbacks: {
+                            title: (items) => `Jenis Defect: ${fullTrackingDefectLabels[items[0]?.dataIndex ?? 0] || '-'}`,
+                            label: (ctx) => {
+                                const val = Number(ctx.raw || 0);
+                                const pct = ((val / trackDefectTotal) * 100).toFixed(1);
+                                return ` Jumlah: ${new Intl.NumberFormat('id-ID').format(val)} pcs (${pct}%)`;
+                            },
+                            afterLabel: () => ' Keterangan: Frekuensi cacat mutu ditemukan'
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#E2E8F0' },
+                        ticks: {
+                            color: '#475569',
+                            font: { size: 10, weight: '600' },
+                            padding: 4
+                        }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            color: '#1E293B',
+                            font: { size: 10, weight: '700' },
+                            maxRotation: 0,
+                            minRotation: 0,
+                            autoSkip: false
                         }
                     }
                 }
@@ -1407,6 +1550,55 @@
             if (!sec.classList.contains('hidden')) {
                 sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
+        }
+    }
+
+    // Switch Comparison Mode (Daily, Weekly, Monthly)
+    const comparisonMeta = {
+        daily: {
+            title: @json(__('Perbandingan Produksi: Hari Ini vs Kemarin')),
+            subtitle: @json(__('Evaluasi performa output dan kualitas antar dua hari kerja berturut-turut')),
+            range: @json(($comparison['modes']['daily']['current_label'] ?? '') . ' vs ' . ($comparison['modes']['daily']['previous_label'] ?? ''))
+        },
+        weekly: {
+            title: @json(__('Perbandingan Produksi: Minggu Ini vs Minggu Kemarin')),
+            subtitle: @json(__('Evaluasi performa output dan kualitas antar dua minggu berturut-turut')),
+            range: @json(($comparison['modes']['weekly']['current_label'] ?? '') . ' vs ' . ($comparison['modes']['weekly']['previous_label'] ?? ''))
+        },
+        monthly: {
+            title: @json(__('Perbandingan Produksi: Bulan Ini vs Bulan Kemarin')),
+            subtitle: @json(__('Evaluasi performa output dan kualitas antar dua bulan berturut-turut')),
+            range: @json(($comparison['modes']['monthly']['current_label'] ?? '') . ' vs ' . ($comparison['modes']['monthly']['previous_label'] ?? ''))
+        }
+    };
+
+    function switchComparisonMode(mode) {
+        ['daily', 'weekly', 'monthly'].forEach(m => {
+            const panel = document.getElementById('comparisonCard_' + m);
+            const btn = document.getElementById('btnComp' + m.charAt(0).toUpperCase() + m.slice(1));
+            if (panel) {
+                if (m === mode) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            }
+            if (btn) {
+                if (m === mode) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#00A3E0] text-white shadow-sm';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900 hover:bg-white/70';
+                }
+            }
+        });
+
+        if (comparisonMeta[mode]) {
+            const titleEl = document.getElementById('comparisonTitle');
+            const subEl = document.getElementById('comparisonSubtitle');
+            const rangeEl = document.getElementById('comparisonDateRange');
+            if (titleEl) titleEl.textContent = comparisonMeta[mode].title;
+            if (subEl) subEl.textContent = comparisonMeta[mode].subtitle;
+            if (rangeEl) rangeEl.textContent = comparisonMeta[mode].range;
         }
     }
 
@@ -1463,7 +1655,7 @@
                 if (lot.status === 'Selesai') {
                     statusEl.className = 'text-xs font-black text-emerald-600 mt-0.5';
                 } else if (lot.status === 'Sedang Inspeksi') {
-                    statusEl.className = 'text-xs font-black text-blue-600 mt-0.5';
+                    statusEl.className = 'text-xs font-black text-[#00A3E0] mt-0.5';
                 } else {
                     statusEl.className = 'text-xs font-black text-amber-600 mt-0.5';
                 }
@@ -1711,8 +1903,8 @@
                         {
                             label: 'Total Produksi',
                             data: trendData.production,
-                            borderColor: '#2563EB',
-                            backgroundColor: 'rgba(37, 99, 235, 0.08)',
+                            borderColor: '#00A3E0',
+                            backgroundColor: 'rgba(0, 163, 224, 0.1)',
                             fill: true,
                             tension: 0.35,
                             borderWidth: 2.5,
@@ -1861,8 +2053,20 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: { y: { beginAtZero: true } }
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#003B64',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                title: (items) => `Line Produksi: ${items[0]?.label || '-'}`,
+                                label: (c) => ` Jumlah Reject: ${new Intl.NumberFormat('id-ID').format(c.raw)} pcs`
+                            }
+                        }
+                    },
+                    scales: { y: { beginAtZero: true }, x: { ticks: { maxRotation: 0, minRotation: 0 } } }
                 }
             });
 
@@ -1911,7 +2115,18 @@
                     indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
+                    interaction: { mode: 'nearest', intersect: false },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#003B64',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: (c) => ` Total Defect: ${new Intl.NumberFormat('id-ID').format(c.raw)} pcs`
+                            }
+                        }
+                    },
                     scales: { x: { beginAtZero: true } }
                 }
             });

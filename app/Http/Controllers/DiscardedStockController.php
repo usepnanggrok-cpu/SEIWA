@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Controllers/DiscardedStockController.php
+ * Fungsi: Controller stok reject/dibuang
+ * Deskripsi: Mengelola pencatatan, detail, dan ekspor PDF data scrap/afkir hasil sortiran QC.
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
@@ -9,6 +15,7 @@ use App\Models\MasterLine;
 use App\Models\MasterPart;
 use App\Models\User;
 use App\Services\DiscardedStockService;
+use App\Services\ExcelXmlBuilder;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -79,7 +86,78 @@ class DiscardedStockController extends Controller
 
     public function exportExcel(Request $request)
     {
-        return $this->exportCsv($request, 'xls');
+        $items = $this->discardedStockService->getAllFilteredStocks($request);
+        $filename = 'stok-dibuang-'.date('Ymd_His').'.xls';
+        $totalQty = (int) $items->sum('quantity');
+
+        $columns = [
+            ['title' => 'No', 'width' => 36],
+            ['title' => 'Kode Inspeksi', 'width' => 105],
+            ['title' => 'Nomor Part', 'width' => 90],
+            ['title' => 'Nama Produk', 'width' => 170],
+            ['title' => 'Nomor Lot', 'width' => 88],
+            ['title' => 'Line', 'width' => 70],
+            ['title' => 'Qty Reject', 'width' => 82],
+            ['title' => 'Jenis Defect', 'width' => 135],
+            ['title' => 'Alasan Reject', 'width' => 170],
+            ['title' => 'Tindakan', 'width' => 78],
+            ['title' => 'Inspector', 'width' => 110],
+            ['title' => 'Tgl Dibuang', 'width' => 88],
+        ];
+
+        $metaItems = [
+            ['label' => 'Waktu Cetak', 'value' => now()->translatedFormat('d F Y H:i:s'), 'span' => 6],
+            ['label' => 'Dicetak Oleh', 'value' => auth()->user()?->name ?? 'System', 'span' => 6],
+        ];
+
+        $kpiItems = [
+            ['label' => 'TOTAL RECORD REJECT', 'value' => number_format($items->count()).' Batch', 'style' => 'KpiValNavy', 'span' => 4],
+            ['label' => 'TOTAL BARANG DIBUANG', 'value' => number_format($totalQty).' pcs', 'style' => 'KpiValNg', 'span' => 4],
+            ['label' => 'KEBIJAKAN QC', 'value' => 'DIBUANG (SCRAP)', 'style' => 'KpiValWarn', 'span' => 4],
+        ];
+
+        $rows = [];
+        foreach ($items as $idx => $row) {
+            $alt = $idx % 2 === 1 ? 'Alt' : '';
+            $rows[] = [
+                ['value' => $idx + 1, 'type' => 'Number', 'style' => 'CellCenter'.$alt],
+                ['value' => $row->inspection->inspection_code ?? '-', 'style' => 'CellCode'.$alt],
+                ['value' => $row->part_number, 'style' => 'CellLeftBold'.$alt],
+                ['value' => $row->product_name, 'style' => 'CellLeft'.$alt],
+                ['value' => $row->lot_number, 'style' => 'CellCenter'.$alt],
+                ['value' => $row->production_line, 'style' => 'CellCenter'.$alt],
+                ['value' => (int) $row->quantity, 'type' => 'Number', 'style' => 'CellNg'.$alt],
+                ['value' => $row->defect_name ?? '-', 'style' => 'CellLeft'.$alt],
+                ['value' => $row->reject_reason ?? '-', 'style' => 'CellLeft'.$alt],
+                ['value' => $row->action ?? 'DIBUANG', 'style' => 'BadgeNg'],
+                ['value' => $row->inspector->name ?? '-', 'style' => 'CellLeft'.$alt],
+                ['value' => $row->discarded_date ? $row->discarded_date->format('d/m/Y') : '-', 'style' => 'CellCenter'.$alt],
+            ];
+        }
+
+        $totalRow = [
+            ['value' => 'TOTAL BARANG DIBUANG', 'style' => 'TotalNg', 'merge' => 6],
+            ['value' => $totalQty, 'type' => 'Number', 'style' => 'TotalNg'],
+            ['value' => '', 'style' => 'TotalNg', 'merge' => 5],
+        ];
+
+        $xml = ExcelXmlBuilder::build(
+            'Data Reject Scrap',
+            'PT. SEIWA INDONESIA - LAPORAN DATA REJECT / STOK DIBUANG (QC SCRAP)',
+            $metaItems,
+            $kpiItems,
+            $columns,
+            $rows,
+            $totalRow,
+            'HeaderRed'
+        );
+
+        return response($xml, 200, [
+            'Content-Type' => 'application/vnd.ms-excel; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+            'Pragma' => 'no-cache',
+            'Expires' => '0',
+        ]);
     }
 
     public function exportCsv(Request $request, string $ext = 'csv'): StreamedResponse
@@ -95,6 +173,13 @@ class DiscardedStockController extends Controller
         return response()->stream(function () use ($items) {
             $file = fopen('php://output', 'w');
             fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
+
+            fputcsv($file, ['PT. SEIWA INDONESIA - QC VANBELT']);
+            fputcsv($file, ['LAPORAN DATA REJECT / STOK DIBUANG (QC SCRAP)']);
+            fputcsv($file, ['Waktu Cetak', now()->translatedFormat('d F Y H:i:s')]);
+            fputcsv($file, ['Dicetak Oleh', auth()->user()?->name ?? 'System']);
+            fputcsv($file, ['Total Barang Dibuang', $items->sum('quantity').' pcs', 'Total Record', $items->count()]);
+            fputcsv($file, []);
 
             fputcsv($file, [
                 'No',

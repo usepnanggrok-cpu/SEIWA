@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: routes/auth.php
+ * Fungsi: Rute autentikasi sistem
+ * Deskripsi: Mendefinisikan rute login, logout, reset password, dan manajemen profil pengguna.
+ */
+
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 

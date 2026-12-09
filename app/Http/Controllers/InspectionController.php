@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Controllers/InspectionController.php
+ * Fungsi: Controller transaksi inspeksi QC
+ * Deskripsi: Menangani proses CRUD inspeksi, upload foto bukti defect, cetak label batch, dan verifikasi kelulusan.
+ */
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Inspection\StoreInspectionRequest;
@@ -280,6 +286,15 @@ class InspectionController extends Controller
         StockSyncService::syncDiscardedStock($inspection);
         StockSyncService::syncWarehouseStock($inspection);
 
+        // Notify if status changed to Lulus or Ditolak
+        if ($oldStatus !== $inspection->status && in_array($inspection->status, ['Lulus', 'Ditolak'], true)) {
+            $actorName = Auth::user()->name;
+            $isPassed = $inspection->status === 'Lulus';
+            $title = $isPassed ? 'Status Inspeksi Lulus' : 'Status Inspeksi Ditolak';
+            $msg = "Inspeksi {$inspection->inspection_code} ({$inspection->part_number}) diperbarui ke status {$inspection->status} oleh {$actorName}.";
+            Notification::notifyInspectionStatus($inspection, $title, $msg, $isPassed ? 'verified' : 'reject');
+        }
+
         // Audit Trail
         ActivityLog::log(
             'update_inspection',
@@ -369,19 +384,18 @@ class InspectionController extends Controller
             ['verification_status' => $status, 'verification_notes' => $notes, 'verified_by' => Auth::user()->name]
         );
 
-        $notifMessage = "Inspeksi {$inspection->inspection_code} telah ".($status === 'approved' ? 'disetujui' : 'ditolak').' oleh Admin '.Auth::user()->name;
+        $notifMessage = "Inspeksi {$inspection->inspection_code} telah ".($status === 'approved' ? 'disetujui (Lulus)' : 'ditolak').' oleh Admin '.Auth::user()->name;
         if ($status === 'rejected' && $notes) {
             $notifMessage .= ". Alasan: {$notes}";
         }
 
-        // Create notification
-        Notification::create([
-            'user_id' => $inspection->inspector_id,
-            'title' => $status === 'approved' ? 'Inspeksi Disetujui' : 'Inspeksi Ditolak',
-            'message' => $notifMessage,
-            'type' => 'verified',
-            'link' => route('inspections.show', $inspection->id),
-        ]);
+        // Create unread notifications for Admin(s) and Inspector
+        Notification::notifyInspectionStatus(
+            $inspection,
+            $status === 'approved' ? 'Verifikasi Inspeksi Lulus (Disetujui)' : 'Verifikasi Inspeksi Ditolak',
+            $notifMessage,
+            $status === 'approved' ? 'verified' : 'reject'
+        );
 
         return back()->with('success', 'Status verifikasi berhasil disimpan.');
     }

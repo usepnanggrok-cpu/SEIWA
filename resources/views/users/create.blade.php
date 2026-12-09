@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/users/create.blade.php
+    Fungsi: Formulir tambah data modul users
+    Deskripsi: Menyediakan form input terstruktur untuk menambahkan entitas baru pada modul users.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Tambah Pengguna Baru')

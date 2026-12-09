@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Models/MasterPart.php
+ * Fungsi: Model master data part V-Belt
+ * Deskripsi: Menyimpan katalog nomor part, nama produk, spesifikasi, dan tipe vanbelt.
+ */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;

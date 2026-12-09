@@ -1,4 +1,11 @@
 {
+    "_comment": [
+        "==============================================================================",
+        "File: .mcp.json",
+        "Fungsi: Konfigurasi Model Context Protocol (MCP)",
+        "Deskripsi: Menyediakan definisi server MCP untuk integrasi peralatan AI dan developer.",
+        "=============================================================================="
+    ],
     "mcpServers": {
         "laravel-boost": {
             "command": "php",

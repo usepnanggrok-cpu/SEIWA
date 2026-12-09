@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: routes/inspections.php
+ * Fungsi: Rute modul transaksi inspeksi QC
+ * Deskripsi: Mendefinisikan rute alur CRUD inspeksi, upload foto bukti defect, dan verifikasi status.
+ */
+
 use App\Http\Controllers\InspectionController;
 use Illuminate\Support\Facades\Route;
 

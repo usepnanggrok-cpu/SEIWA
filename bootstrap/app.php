@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: bootstrap/app.php
+ * Fungsi: Inisialisasi bootstrapping aplikasi Laravel
+ * Deskripsi: Mengonfigurasi container aplikasi, routing (web, console), exception handling, dan registrasi middleware.
+ */
+
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\CheckActiveUser;
 use App\Http\Middleware\RoleMiddleware;

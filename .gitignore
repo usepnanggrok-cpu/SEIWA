@@ -1,3 +1,9 @@
+# ==============================================================================
+# File: .gitignore
+# Fungsi: Daftar pengabaian file Git
+# Deskripsi: Mengecualikan file sensitif (.env), dependensi vendor, node_modules, dan file cache agar tidak tersimpan di repositori.
+# ==============================================================================
+
 *.log
 .DS_Store
 .env

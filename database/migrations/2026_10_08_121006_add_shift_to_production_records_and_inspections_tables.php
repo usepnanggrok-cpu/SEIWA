@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: database/migrations/2026_10_08_121006_add_shift_to_production_records_and_inspections_tables.php
+ * Fungsi: Migrasi database: Menambahkan kolom pada tabel shift to production records and inspections tables
+ * Deskripsi: Mendefinisikan skema dan struktur tabel pada database untuk mendukung entitas terkait (2026_10_08_121006_add_shift_to_production_records_and_inspections_tables.php).
+ */
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

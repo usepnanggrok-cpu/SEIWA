@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/notifications/index.blade.php
+    Fungsi: Halaman utama modul notifications
+    Deskripsi: Menampilkan antarmuka daftar data, filter pencarian, dan ringkasan informasi modul notifications.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Pusat Notifikasi - PT. Seiwa Indonesia')
@@ -13,7 +18,7 @@
         @if($unreadCount > 0)
         <form action="{{ route('notifications.read-all') }}" method="POST">
             @csrf
-            <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition">
+            <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#005B94] bg-sky-50 hover:bg-sky-100 rounded-lg transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                 </svg>
@@ -34,10 +39,10 @@
     <!-- Tabs: All vs Unread -->
     <div class="border-b border-slate-200">
         <nav class="flex space-x-6">
-            <a href="{{ route('notifications.index', ['tab' => 'all']) }}" class="py-3 px-1 border-b-2 font-medium text-sm {{ $tab === 'all' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-500 hover:text-slate-700' }}">
+            <a href="{{ route('notifications.index', ['tab' => 'all']) }}" class="py-3 px-1 border-b-2 font-medium text-sm {{ $tab === 'all' ? 'border-[#00A3E0] text-[#005B94]' : 'border-transparent text-slate-500 hover:text-slate-700' }}">
                 Semua Notifikasi
             </a>
-            <a href="{{ route('notifications.index', ['tab' => 'unread']) }}" class="py-3 px-1 border-b-2 font-medium text-sm flex items-center gap-2 {{ $tab === 'unread' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-500 hover:text-slate-700' }}">
+            <a href="{{ route('notifications.index', ['tab' => 'unread']) }}" class="py-3 px-1 border-b-2 font-medium text-sm flex items-center gap-2 {{ $tab === 'unread' ? 'border-[#00A3E0] text-[#005B94]' : 'border-transparent text-slate-500 hover:text-slate-700' }}">
                 Belum Dibaca
                 @if($unreadCount > 0)
                     <span class="px-2 py-0.5 text-xs font-bold bg-rose-500 text-white rounded-full">{{ $unreadCount }}</span>
@@ -49,9 +54,9 @@
     <!-- Notifications List -->
     <div class="bg-white rounded-xl border border-slate-100 shadow-sm divide-y divide-slate-100 overflow-hidden">
         @forelse($notifications as $notif)
-            <div class="p-4 sm:p-5 flex items-start justify-between gap-4 transition {{ $notif->is_read ? 'bg-white hover:bg-slate-50/50' : 'bg-blue-50/30 hover:bg-blue-50/50' }}">
+            <div class="p-4 sm:p-5 flex items-start justify-between gap-4 transition {{ $notif->is_read ? 'bg-white hover:bg-slate-50/50' : 'bg-sky-50/50 hover:bg-sky-50/80' }}">
                 <div class="flex items-start gap-3">
-                    <div class="w-2.5 h-2.5 rounded-full mt-1.5 flex-shrink-0 {{ $notif->is_read ? 'bg-slate-200' : 'bg-blue-600' }}"></div>
+                    <div class="w-2.5 h-2.5 rounded-full mt-1.5 flex-shrink-0 {{ $notif->is_read ? 'bg-slate-200' : 'bg-[#00A3E0]' }}"></div>
                     <div>
                         <div class="text-sm font-semibold {{ $notif->is_read ? 'text-slate-800' : 'text-navy' }}">
                             {{ $notif->title }}
@@ -65,7 +70,7 @@
                                 <span class="uppercase tracking-wider text-[9px] px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-slate-500">{{ $notif->type }}</span>
                             @endif
                             @if($notif->link)
-                                <a href="{{ $notif->link }}" class="text-blue-600 hover:underline font-medium">Buka Tautan &rarr;</a>
+                                <a href="{{ $notif->link }}" class="text-[#00A3E0] hover:text-[#005B94] hover:underline font-medium">Buka Tautan &rarr;</a>
                             @endif
                         </div>
                     </div>
@@ -74,7 +79,7 @@
                 @if(!$notif->is_read)
                 <form action="{{ route('notifications.read', $notif->id) }}" method="POST" class="flex-shrink-0">
                     @csrf
-                    <button type="submit" class="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition" title="Tandai dibaca">
+                    <button type="submit" class="p-1.5 text-slate-400 hover:text-[#00A3E0] hover:bg-slate-100 rounded-lg transition" title="Tandai dibaca">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                         </svg>

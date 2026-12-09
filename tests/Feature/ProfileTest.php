@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: tests/Feature/ProfileTest.php
+ * Fungsi: Feature test modul profil pengguna
+ * Deskripsi: Menguji pembaruan informasi profil, validasi input, dan pergantian password user.
+ */
+
 namespace Tests\Feature;
 
 use App\Models\User;

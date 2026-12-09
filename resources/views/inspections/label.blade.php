@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/inspections/label.blade.php
+    Fungsi: Tampilan Blade: inspections/label
+    Deskripsi: Menyajikan antarmuka visual pengguna untuk fitur inspections - label.
+--}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -31,10 +36,10 @@
         <!-- Header Brand -->
         <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
             <div class="flex items-center gap-2.5">
-                <img src="{{ asset('images/mitsuboshi-print-logo.svg') }}" class="h-9" alt="Mitsuboshi Logo">
+                <img src="{{ asset('images/seiwa-print-logo.svg') }}" class="h-9" alt="SEIWA Logo">
             </div>
             <div class="text-right">
-                <span class="text-xs font-black tracking-wider uppercase px-2.5 py-1 rounded bg-slate-900 text-white">QC VANBELT</span>
+                <span class="text-xs font-black tracking-wider uppercase px-2.5 py-1 rounded bg-[#005B94] text-white">QC VANBELT</span>
             </div>
         </div>
 

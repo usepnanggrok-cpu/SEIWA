@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/discarded-stocks/index.blade.php
+    Fungsi: Halaman utama modul discarded-stocks
+    Deskripsi: Menampilkan antarmuka daftar data, filter pencarian, dan ringkasan informasi modul discarded-stocks.
+--}}
 @extends('layouts.app')
 
 @section('title', __('Dashboard Data Reject'))
@@ -224,7 +229,11 @@
                             <span>Export Excel</span>
                         </a>
                         <a href="{{ route('discarded-stocks.csv', request()->query()) }}" class="btn-outline">
-                            <span>CSV</span>
+                            <svg class="w-3.5 h-3.5 text-[#005B94]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span>Export CSV</span>
                         </a>
                     </div>
                 </div>
@@ -284,7 +293,7 @@
                                 </td>
                                 <td class="px-4 py-3 font-medium">{{ $row->inspector->name ?? '-' }}</td>
                                 <td class="px-4 py-3 font-mono text-slate-600">
-                                    {{ $row->discarded_date ? $row->discarded_date->format('d/m/Y') : '-' }}
+                                    {{ format_app_date($row->discarded_date) }}
                                 </td>
                                 <td class="px-4 py-3 text-center">
                                     <a href="{{ route('discarded-stocks.show', $row->id) }}"
@@ -316,6 +325,16 @@
     <!-- Chart.js Scripts for Data Reject -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            const shortenLabel = (label, maxLen = 11) => {
+                if (!label) return '-';
+                let txt = String(label).trim();
+                if (txt.includes(',')) {
+                    const parts = txt.split(',').map(s => s.trim()).filter(Boolean);
+                    txt = parts.length > 1 ? `${parts[0]} (+${parts.length - 1})` : parts[0];
+                }
+                return txt.length > maxLen ? txt.slice(0, maxLen - 1).trim() + '…' : txt;
+            };
+
             // A. Trend Line
             new Chart(document.getElementById('trendDiscardedChart').getContext('2d'), {
                 type: 'line',
@@ -330,86 +349,152 @@
                         tension: 0.35,
                         borderWidth: 2.5,
                         pointRadius: 4,
+                        pointHoverRadius: 6,
                         pointBackgroundColor: '#DC2626'
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
                     scales: {
                         y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 10 } } },
-                        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                        x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 0, minRotation: 0 } }
                     },
-                    plugins: { legend: { display: false } }
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#003B64',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                title: (items) => `Tanggal: ${items[0]?.label || '-'}`,
+                                label: (c) => ` Reject Dibuang: ${(c.raw || 0).toLocaleString('id-ID')} pcs`,
+                                afterLabel: () => ' Keterangan: Total item cacat mutu tercatat harian'
+                            }
+                        }
+                    }
                 }
             });
 
             // B. Per Part Bar
+            const partFullLabels = {!! json_encode($partLabels) !!};
             new Chart(document.getElementById('partDiscardedChart').getContext('2d'), {
                 type: 'bar',
                 data: {
-                    labels: {!! json_encode($partLabels) !!},
+                    labels: partFullLabels.map(l => shortenLabel(l, 12)),
                     datasets: [{
                         label: 'Qty Dibuang (pcs)',
                         data: {!! json_encode($partValues) !!},
                         backgroundColor: '#DC2626',
+                        hoverBackgroundColor: '#B91C1C',
                         borderRadius: 6
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
                     scales: {
                         y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 10 } } },
-                        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                        x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 0, minRotation: 0, autoSkip: false } }
                     },
-                    plugins: { legend: { display: false } }
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#003B64',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                title: (items) => `Part Number: ${partFullLabels[items[0]?.dataIndex ?? 0] || '-'}`,
+                                label: (c) => ` Qty Dibuang: ${(c.raw || 0).toLocaleString('id-ID')} pcs`,
+                                afterLabel: () => ' Keterangan: Akumulasi barang reject per tipe part'
+                            }
+                        }
+                    }
                 }
             });
 
             // C. Per Line Bar
+            const lineFullLabels = {!! json_encode($lineLabels) !!};
             new Chart(document.getElementById('lineDiscardedChart').getContext('2d'), {
                 type: 'bar',
                 data: {
-                    labels: {!! json_encode($lineLabels) !!},
+                    labels: lineFullLabels,
                     datasets: [{
                         label: 'Qty Dibuang (pcs)',
                         data: {!! json_encode($lineValues) !!},
-                        backgroundColor: '#011C40',
+                        backgroundColor: '#005B94',
+                        hoverBackgroundColor: '#003B64',
                         borderRadius: 6
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
                     scales: {
                         y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 10 } } },
-                        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                        x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 0, minRotation: 0 } }
                     },
-                    plugins: { legend: { display: false } }
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#003B64',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                title: (items) => `Line Produksi: ${lineFullLabels[items[0]?.dataIndex ?? 0] || '-'}`,
+                                label: (c) => ` Qty Dibuang: ${(c.raw || 0).toLocaleString('id-ID')} pcs`,
+                                afterLabel: () => ' Keterangan: Total barang reject pada line ini'
+                            }
+                        }
+                    }
                 }
             });
 
-            // D. Defect Pareto Bar
+            // D. Defect Pareto Bar (Top 6, label lurus 0° & ringkas, detail penuh di tooltip)
+            const defectFullLabels = {!! json_encode($defectLabels) !!};
+            const defectValuesData = {!! json_encode($defectValues) !!};
+            const defectTotalQty = defectValuesData.reduce((a, b) => a + Number(b || 0), 0) || 1;
             new Chart(document.getElementById('defectDiscardedChart').getContext('2d'), {
                 type: 'bar',
                 data: {
-                    labels: {!! json_encode($defectLabels) !!},
+                    labels: defectFullLabels.map(l => shortenLabel(l, 10)),
                     datasets: [{
                         label: 'Defect (pcs)',
-                        data: {!! json_encode($defectValues) !!},
+                        data: defectValuesData,
                         backgroundColor: '#F59E0B',
-                        borderRadius: 6
+                        hoverBackgroundColor: '#D97706',
+                        borderRadius: 6,
+                        maxBarThickness: 32
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
                     scales: {
-                        y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 10 } } },
-                        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                        y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 10 }, color: '#64748B' } },
+                        x: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' }, color: '#334155', maxRotation: 0, minRotation: 0, autoSkip: false } }
                     },
-                    plugins: { legend: { display: false } }
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#003B64',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                title: (items) => `Jenis Defect: ${defectFullLabels[items[0]?.dataIndex ?? 0] || '-'}`,
+                                label: (c) => {
+                                    const val = Number(c.raw || 0);
+                                    const pct = ((val / defectTotalQty) * 100).toFixed(1);
+                                    return ` Jumlah Cacat: ${val.toLocaleString('id-ID')} pcs (${pct}%)`;
+                                },
+                                afterLabel: () => ' Keterangan: Jenis cacat terbanyak yang dibuang'
+                            }
+                        }
+                    }
                 }
             });
         });

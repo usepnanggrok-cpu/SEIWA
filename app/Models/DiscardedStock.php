@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Models/DiscardedStock.php
+ * Fungsi: Model data stok reject/scrap
+ * Deskripsi: Mewakili entitas produk vanbelt yang tidak lolos QC dan dialokasikan untuk pembuangan/daur ulang.
+ */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;

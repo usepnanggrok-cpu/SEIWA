@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Requests/User/UpdateUserRequest.php
+ * Fungsi: Form Request update akun pengguna
+ * Deskripsi: Memvalidasi perubahan informasi profil dan status akun pengguna.
+ */
+
 namespace App\Http\Requests\User;
 
 use Illuminate\Foundation\Http\FormRequest;

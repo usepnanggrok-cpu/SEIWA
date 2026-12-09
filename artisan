@@ -1,6 +1,11 @@
 #!/usr/bin/env php
 <?php
 
+/**
+ * File: artisan
+ * Fungsi: Entry point CLI Artisan Laravel
+ * Deskripsi: Menjalankan perintah console Laravel seperti migrasi database, seeding, pembersihan cache, dan pengujian otomatis.
+ */
 use Illuminate\Foundation\Application;
 use Symfony\Component\Console\Input\ArgvInput;
 

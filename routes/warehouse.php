@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: routes/warehouse.php
+ * Fungsi: Rute pengelolaan gudang dan scrap
+ * Deskripsi: Mendefinisikan endpoint inventaris produk lulus inspeksi dan daftar stok dibuang.
+ */
+
 use App\Http\Controllers\DiscardedStockController;
 use App\Http\Controllers\WarehouseController;
 use Illuminate\Support\Facades\Route;

@@ -1,3 +1,9 @@
+# ==============================================================================
+# File: .editorconfig
+# Fungsi: Standarisasi gaya kode editor
+# Deskripsi: Menjaga konsistensi indentation (spasi 4), newline LF, dan charset UTF-8 di berbagai editor IDE.
+# ==============================================================================
+
 root = true
 
 [*]

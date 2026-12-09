@@ -1,10 +1,17 @@
 <?php
 
+/**
+ * File: app/Http/Controllers/SettingsController.php
+ * Fungsi: Controller pengaturan sistem
+ * Deskripsi: Mengelola preferensi pengguna seperti bahasa antarmuka, format waktu, alert audio/toast, dan konfigurasi ambang batas QC.
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
 use App\Models\SystemSetting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -95,17 +102,18 @@ class SettingsController extends Controller
 
         SystemSetting::set('user_pref_'.Auth::id(), json_encode($preferences), 'Preferensi pengguna '.Auth::user()->name);
         session(['user_preferences' => $preferences, 'app_locale' => $validated['language']]);
+        App::setLocale($validated['language']);
 
         ActivityLog::log(
             'update_preferences',
-            "Memperbarui preferensi pengguna: Bahasa {$validated['language']}, format tanggal {$validated['date_format']}",
+            "Memperbarui preferensi pengguna: Bahasa {$validated['language']}, format tanggal {$validated['date_format']}, densitas tabel {$validated['table_density']}",
             'User',
             Auth::id()
         );
 
         return redirect()
             ->back()
-            ->with('success', 'Preferensi bahasa dan pengaturan aplikasi berhasil disimpan.');
+            ->with('success', __('Preferensi bahasa dan pengaturan aplikasi berhasil disimpan.'));
     }
 
     /**

@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: config/database.php
+ * Fungsi: Konfigurasi koneksi basis data
+ * Deskripsi: Mengatur parameter koneksi MySQL, migrasi, dan konfigurasi pooling koneksi DB.
+ */
+
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 

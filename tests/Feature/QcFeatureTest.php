@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: tests/Feature/QcFeatureTest.php
+ * Fungsi: Feature test alur Quality Control
+ * Deskripsi: Menguji siklus hidup inspeksi QC, perubahan status kartu Kanban, dan validasi persentase OK/NG.
+ */
+
 namespace Tests\Feature;
 
 use App\Models\DiscardedStock;
@@ -205,6 +211,34 @@ class QcFeatureTest extends TestCase
         $inspection->refresh();
         $this->assertEquals('rejected', $inspection->verification_status);
         $this->assertEquals('Defect belum difoto dan dicatat jenisnya.', $inspection->verification_notes);
+
+        // Both Admin and Inspector must immediately receive unread notifications for approved and rejected verifications
+        $this->assertDatabaseHas('notifications', [
+            'user_id' => $this->admin->id,
+            'title' => 'Verifikasi Inspeksi Lulus (Disetujui)',
+            'is_read' => false,
+        ]);
+        $this->assertDatabaseHas('notifications', [
+            'user_id' => $this->admin->id,
+            'title' => 'Verifikasi Inspeksi Ditolak',
+            'is_read' => false,
+        ]);
+        $this->assertDatabaseHas('notifications', [
+            'user_id' => $this->inspector->id,
+            'title' => 'Verifikasi Inspeksi Lulus (Disetujui)',
+            'is_read' => false,
+        ]);
+        $this->assertDatabaseHas('notifications', [
+            'user_id' => $this->inspector->id,
+            'title' => 'Verifikasi Inspeksi Ditolak',
+            'is_read' => false,
+        ]);
+
+        // Unread notification tab on notifications dashboard immediately lists them for Admin
+        $notifPage = $this->actingAs($this->admin)->get(route('notifications.index', ['tab' => 'unread']));
+        $notifPage->assertStatus(200);
+        $notifPage->assertSee('Verifikasi Inspeksi Lulus (Disetujui)');
+        $notifPage->assertSee('Verifikasi Inspeksi Ditolak');
     }
 
     public function test_last_admin_protection_guard(): void
@@ -437,5 +471,56 @@ class QcFeatureTest extends TestCase
         $inspection->refresh();
         $this->assertEquals('Lulus', $inspection->status);
         $this->assertEquals(100, $inspection->progress);
+    }
+
+    public function test_reports_verification_displays_only_approved_and_rejected_and_exports_succeed(): void
+    {
+        Inspection::create([
+            'inspection_number' => 'INS-RPT-LULUS',
+            'inspection_code' => 'INS-RPT-LULUS',
+            'part_number' => 'VB-RPT-01',
+            'product_name' => 'Vanbelt Report Lulus',
+            'lot_number' => 'LOT-RPT-01',
+            'quantity' => 100,
+            'ok_quantity' => 100,
+            'ng_quantity' => 0,
+            'production_line' => 'Line 1',
+            'inspector_id' => $this->inspector->id,
+            'priority' => 'Sedang',
+            'status' => 'Lulus',
+            'verification_status' => 'pending', // Must still render as Approved
+        ]);
+
+        Inspection::create([
+            'inspection_number' => 'INS-RPT-TOLAK',
+            'inspection_code' => 'INS-RPT-TOLAK',
+            'part_number' => 'VB-RPT-02',
+            'product_name' => 'Vanbelt Report Tolak',
+            'lot_number' => 'LOT-RPT-02',
+            'quantity' => 100,
+            'ok_quantity' => 0,
+            'ng_quantity' => 100,
+            'production_line' => 'Line 2',
+            'inspector_id' => $this->inspector->id,
+            'priority' => 'Tinggi',
+            'status' => 'Ditolak',
+            'verification_status' => 'pending', // Must still render as Rejected
+        ]);
+
+        $reportResp = $this->actingAs($this->admin)->get(route('reports.index'));
+        $reportResp->assertStatus(200);
+        $reportResp->assertSee('Approved');
+        $reportResp->assertSee('Rejected');
+        $reportResp->assertDontSee('>Pending<', false);
+
+        $excelResp = $this->actingAs($this->admin)->get(route('reports.excel'));
+        $excelResp->assertStatus(200);
+        $this->assertStringContainsString('application/vnd.ms-excel', (string) $excelResp->headers->get('content-type'));
+        $this->assertStringContainsString('<Workbook', $excelResp->getContent());
+        $this->assertStringContainsString('HeaderNavy', $excelResp->getContent());
+
+        $csvResp = $this->actingAs($this->admin)->get(route('reports.csv'));
+        $csvResp->assertStatus(200);
+        $this->assertStringContainsString('text/csv', (string) $csvResp->headers->get('content-type'));
     }
 }

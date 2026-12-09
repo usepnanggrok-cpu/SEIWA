@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: tests/Unit/ExampleTest.php
+ * Fungsi: Contoh unit test logika
+ * Deskripsi: Menguji unit logika sederhana aplikasi.
+ */
+
 namespace Tests\Unit;
 
 use PHPUnit\Framework\TestCase;

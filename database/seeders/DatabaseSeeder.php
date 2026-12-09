@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: database/seeders/DatabaseSeeder.php
+ * Fungsi: Seeder utama basis data
+ * Deskripsi: Menjalankan seeder-seeder modular untuk menginisialisasi akun admin dan data awal sistem.
+ */
+
 namespace Database\Seeders;
 
 use App\Models\Inspection;

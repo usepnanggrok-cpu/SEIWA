@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/settings/index.blade.php
+    Fungsi: Halaman utama modul settings
+    Deskripsi: Menampilkan antarmuka daftar data, filter pencarian, dan ringkasan informasi modul settings.
+--}}
 @extends('layouts.app')
 
 @section('title', __('Pengaturan') . ' - QC VANBELT')
@@ -98,7 +103,7 @@
                     <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/60 col-span-2 sm:col-span-1">
                         <span class="text-slate-400 text-[9px] uppercase font-bold block">{{ __('Terakhir Login:') }}</span>
                         <span class="font-bold text-slate-100 text-xs block mt-0.5 truncate">
-                            {{ $user->last_login_at ? $user->last_login_at->format('d M Y, H:i') : __('Sesi Ini') }}
+                            {{ $user->last_login_at ? format_app_datetime($user->last_login_at) : __('Sesi Ini') }}
                         </span>
                     </div>
                 </div>
@@ -109,7 +114,7 @@
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/60 flex items-center justify-between">
                 <div class="flex items-center space-x-3">
-                    <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                    <div class="w-9 h-9 rounded-xl bg-sky-50 text-[#00A3E0] flex items-center justify-center font-bold">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
@@ -124,7 +129,7 @@
                     </div>
                 </div>
                 <span
-                    class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-50 text-[#005B94] border border-sky-200">
                     {{ __('Pengaturan') }}
                 </span>
             </div>
@@ -139,67 +144,61 @@
                         {{ __('Bahasa Antarmuka (Interface Language)') }} <span class="text-rose-500">*</span>
                     </label>
                     <p class="text-xs text-slate-500 mb-3">
-                        {{ __('Klik untuk langsung mengubah bahasa seluruh antarmuka sistem.') }}</p>
+                        {{ __('Pilih bahasa untuk label navigasi, status inspeksi, dan pesan sistem.') }}</p>
 
-                    <input type="hidden" name="language" value="{{ app()->getLocale() }}">
+                    <input type="hidden" name="language" id="selectedLanguageInput" value="{{ $preferences['language'] ?? app()->getLocale() }}">
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <!-- Indonesia -->
-                        <a href="{{ route('locale.switch', 'id') }}"
-                            class="lang-option relative flex items-center p-3.5 rounded-xl border-2 transition {{ app()->getLocale() === 'id' ? 'border-blue-600 bg-blue-50/50 shadow-sm ring-2 ring-blue-500/20' : 'border-slate-200 hover:border-blue-300 bg-white hover:bg-slate-50' }}">
+                        <div onclick="selectLanguageOption('id')" id="langCard_id"
+                            class="lang-option cursor-pointer relative flex items-center p-3.5 rounded-xl border-2 transition {{ ($preferences['language'] ?? app()->getLocale()) === 'id' ? 'border-blue-600 bg-blue-50/50 shadow-sm ring-2 ring-blue-500/20' : 'border-slate-200 hover:border-blue-300 bg-white hover:bg-slate-50' }}">
                             <span class="text-2xl mr-3">🇮🇩</span>
                             <div class="flex-1">
                                 <span class="block text-xs font-bold text-slate-900">{{ __('Bahasa Indonesia') }}</span>
                                 <span class="block text-[10px] text-slate-500">{{ __('Bawaan Pabrik (PT. Seiwa)') }}</span>
                             </div>
-                            @if(app()->getLocale() === 'id')
-                                <span class="check-icon">
-                                    <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd"
-                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                </span>
-                            @endif
-                        </a>
+                            <span class="check-icon {{ ($preferences['language'] ?? app()->getLocale()) === 'id' ? '' : 'hidden' }}">
+                                <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        </div>
 
                         <!-- English -->
-                        <a href="{{ route('locale.switch', 'en') }}"
-                            class="lang-option relative flex items-center p-3.5 rounded-xl border-2 transition {{ app()->getLocale() === 'en' ? 'border-blue-600 bg-blue-50/50 shadow-sm ring-2 ring-blue-500/20' : 'border-slate-200 hover:border-blue-300 bg-white hover:bg-slate-50' }}">
+                        <div onclick="selectLanguageOption('en')" id="langCard_en"
+                            class="lang-option cursor-pointer relative flex items-center p-3.5 rounded-xl border-2 transition {{ ($preferences['language'] ?? app()->getLocale()) === 'en' ? 'border-blue-600 bg-blue-50/50 shadow-sm ring-2 ring-blue-500/20' : 'border-slate-200 hover:border-blue-300 bg-white hover:bg-slate-50' }}">
                             <span class="text-2xl mr-3">🇬🇧</span>
                             <div class="flex-1">
                                 <span class="block text-xs font-bold text-slate-900">{{ __('English') }}</span>
                                 <span class="block text-[10px] text-slate-500">{{ __('International Standard') }}</span>
                             </div>
-                            @if(app()->getLocale() === 'en')
-                                <span class="check-icon">
-                                    <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd"
-                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                </span>
-                            @endif
-                        </a>
+                            <span class="check-icon {{ ($preferences['language'] ?? app()->getLocale()) === 'en' ? '' : 'hidden' }}">
+                                <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        </div>
 
                         <!-- Japanese -->
-                        <a href="{{ route('locale.switch', 'ja') }}"
-                            class="lang-option relative flex items-center p-3.5 rounded-xl border-2 transition {{ app()->getLocale() === 'ja' ? 'border-blue-600 bg-blue-50/50 shadow-sm ring-2 ring-blue-500/20' : 'border-slate-200 hover:border-blue-300 bg-white hover:bg-slate-50' }}">
+                        <div onclick="selectLanguageOption('ja')" id="langCard_ja"
+                            class="lang-option cursor-pointer relative flex items-center p-3.5 rounded-xl border-2 transition {{ ($preferences['language'] ?? app()->getLocale()) === 'ja' ? 'border-blue-600 bg-blue-50/50 shadow-sm ring-2 ring-blue-500/20' : 'border-slate-200 hover:border-blue-300 bg-white hover:bg-slate-50' }}">
                             <span class="text-2xl mr-3">🇯🇵</span>
                             <div class="flex-1">
                                 <span class="block text-xs font-bold text-slate-900">{{ __('日本語 (Japanese)') }}</span>
-                                <span class="block text-[10px] text-slate-500">{{ __('Mitsuboshi Belting HQ') }}</span>
+                                <span class="block text-[10px] text-slate-500">{{ __('Kantor Pusat SEIWA') }}</span>
                             </div>
-                            @if(app()->getLocale() === 'ja')
-                                <span class="check-icon">
-                                    <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd"
-                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                </span>
-                            @endif
-                        </a>
+                            <span class="check-icon {{ ($preferences['language'] ?? app()->getLocale()) === 'ja' ? '' : 'hidden' }}">
+                                <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        </div>
                     </div>
                 </div>
 
@@ -353,20 +352,22 @@
     </div>
 
     <script>
-        function highlightLanguageOption(radio) {
-            document.querySelectorAll('.lang-option').forEach(el => {
-                el.classList.remove('border-blue-600', 'bg-blue-50/40', 'shadow-sm');
-                el.classList.add('border-slate-200', 'bg-white');
-                const icon = el.querySelector('.check-icon');
-                if (icon) icon.classList.add('hidden');
+        function selectLanguageOption(lang) {
+            const input = document.getElementById('selectedLanguageInput');
+            if (input) input.value = lang;
+
+            ['id', 'en', 'ja'].forEach(l => {
+                const card = document.getElementById('langCard_' + l);
+                if (!card) return;
+                const icon = card.querySelector('.check-icon');
+                if (l === lang) {
+                    card.className = 'lang-option cursor-pointer relative flex items-center p-3.5 rounded-xl border-2 transition border-blue-600 bg-blue-50/50 shadow-sm ring-2 ring-blue-500/20';
+                    if (icon) icon.classList.remove('hidden');
+                } else {
+                    card.className = 'lang-option cursor-pointer relative flex items-center p-3.5 rounded-xl border-2 transition border-slate-200 hover:border-blue-300 bg-white hover:bg-slate-50';
+                    if (icon) icon.classList.add('hidden');
+                }
             });
-            const selectedLabel = radio.closest('.lang-option');
-            if (selectedLabel) {
-                selectedLabel.classList.remove('border-slate-200', 'bg-white');
-                selectedLabel.classList.add('border-blue-600', 'bg-blue-50/40', 'shadow-sm');
-                const icon = selectedLabel.querySelector('.check-icon');
-                if (icon) icon.classList.remove('hidden');
-            }
         }
     </script>
 @endsection

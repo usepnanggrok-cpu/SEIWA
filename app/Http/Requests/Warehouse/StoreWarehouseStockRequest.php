@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Requests/Warehouse/StoreWarehouseStockRequest.php
+ * Fungsi: Form Request penambahan stok gudang
+ * Deskripsi: Memvalidasi data masuk stok gudang produk vanbelt yang telah lulus QC.
+ */
+
 namespace App\Http\Requests\Warehouse;
 
 use Illuminate\Foundation\Http\FormRequest;

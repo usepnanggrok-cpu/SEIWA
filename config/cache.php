@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: config/cache.php
+ * Fungsi: Konfigurasi caching sistem
+ * Deskripsi: Mengatur driver cache data (file, redis, database) untuk meningkatkan efisiensi pembacaan data.
+ */
+
 use Illuminate\Support\Str;
 
 return [

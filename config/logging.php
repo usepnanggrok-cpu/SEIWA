@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: config/logging.php
+ * Fungsi: Konfigurasi pencatatan log sistem
+ * Deskripsi: Mengatur channel logging Laravel untuk debugging dan pemantauan error.
+ */
+
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;

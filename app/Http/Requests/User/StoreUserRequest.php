@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Requests/User/StoreUserRequest.php
+ * Fungsi: Form Request pembuatan akun pengguna
+ * Deskripsi: Memvalidasi data pengguna baru termasuk keunikan email dan kekuatan password.
+ */
+
 namespace App\Http\Requests\User;
 
 use Illuminate\Foundation\Http\FormRequest;

@@ -1,4 +1,11 @@
 {
+    "_comment": [
+        "==============================================================================",
+        "File: composer.json",
+        "Fungsi: Konfigurasi dependensi backend PHP Composer",
+        "Deskripsi: Mendefinisikan library pihak ketiga (Laravel, DomPDF), script otomatisasi (setup, dev, test), dan autoloader PSR-4.",
+        "=============================================================================="
+    ],
     "$schema": "https://getcomposer.org/schema.json",
     "name": "laravel/laravel",
     "type": "project",

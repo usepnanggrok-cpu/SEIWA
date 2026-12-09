@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Controllers/UserManagementController.php
+ * Fungsi: Controller manajemen pengguna
+ * Deskripsi: Menangani registrasi akun, edit profil, perubahan role, penguncian status akun, dan reset password oleh admin.
+ */
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\User\StoreUserRequest;
@@ -114,16 +120,24 @@ class UserManagementController extends Controller
         return redirect()->route('users.index')->with('success', "Data pengguna {$user->name} berhasil diperbarui.");
     }
 
-    public function toggleStatus(User $user)
+    public function toggleStatus(Request $request, User $user)
     {
         if ($user->role === 'admin' && $user->status === 'active') {
             $activeAdminCount = User::where('role', 'admin')->where('status', 'active')->where('id', '!=', $user->id)->count();
             if ($activeAdminCount < 1) {
+                if ($request->wantsJson() || $request->ajax()) {
+                    return response()->json(['success' => false, 'message' => 'Operasi tidak dapat dilakukan. Sistem harus memiliki minimal satu Admin aktif.'], 422);
+                }
+
                 return back()->with('error', 'Operasi tidak dapat dilakukan. Sistem harus memiliki minimal satu Admin aktif.');
             }
         }
 
         if ($user->id === Auth::id()) {
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json(['success' => false, 'message' => 'Anda tidak dapat menonaktifkan akun Anda sendiri.'], 422);
+            }
+
             return back()->with('error', 'Anda tidak dapat menonaktifkan akun Anda sendiri.');
         }
 
@@ -137,22 +151,38 @@ class UserManagementController extends Controller
             $user->id
         );
 
-        return back()->with('success', "Status pengguna {$user->name} berhasil diubah menjadi ".($newStatus === 'active' ? 'Aktif' : 'Non-aktif').'.');
+        $msg = "Status pengguna {$user->name} berhasil diubah menjadi ".($newStatus === 'active' ? 'Aktif' : 'Non-aktif').'.';
+
+        if ($request->wantsJson() || $request->ajax()) {
+            return response()->json(['success' => true, 'message' => $msg]);
+        }
+
+        return back()->with('success', $msg);
     }
 
     public function resetPassword(Request $request, User $user)
     {
-        $request->validate([
-            'password' => 'required|string|min:8|confirmed',
+        $validated = $request->validate([
+            'password' => 'required|string|min:6|confirmed',
+        ], [
+            'password.required' => 'Kata sandi baru wajib diisi.',
+            'password.min' => 'Kata sandi baru minimal 6 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ]);
 
         $user->update([
-            'password' => Hash::make($request->password),
+            'password' => Hash::make($validated['password']),
         ]);
 
         ActivityLog::log('reset_password', "Mereset kata sandi pengguna {$user->name}", 'User', $user->id);
 
-        return back()->with('success', "Kata sandi pengguna {$user->name} berhasil direset.");
+        $msg = "Kata sandi pengguna {$user->name} berhasil direset.";
+
+        if ($request->wantsJson() || $request->ajax()) {
+            return response()->json(['success' => true, 'message' => $msg]);
+        }
+
+        return back()->with('success', $msg);
     }
 
     public function destroy(User $user)

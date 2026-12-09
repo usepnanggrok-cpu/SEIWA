@@ -1,4 +1,10 @@
 /**
+ * File: public/js/kanban-board.js
+ * Fungsi: Script logika visual papan Kanban
+ * Deskripsi: Mengatur event drag-and-drop kartu Kanban dan AJAX sinkronisasi status antarkolom.
+ */
+
+/**
  * SEIWA QC VANBELT - Kanban Board Drag & Drop and Modals
  */
 
@@ -131,6 +137,11 @@ function handleDrop(e, targetStatus, updateStatusUrl) {
     }
 
     dropzone.appendChild(card);
+    card.style.transform = 'scale(0.96)';
+    card.style.transition = 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)';
+    requestAnimationFrame(() => {
+        card.style.transform = 'scale(1)';
+    });
 
     const url = updateStatusUrl || '/kanban/update-status';
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;

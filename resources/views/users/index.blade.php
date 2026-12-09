@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/users/index.blade.php
+    Fungsi: Halaman utama modul users
+    Deskripsi: Menampilkan antarmuka daftar data, filter pencarian, dan ringkasan informasi modul users.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Manajemen Pengguna')
@@ -169,9 +174,9 @@
                                     {{ $u->isActive() ? 'Aktif' : 'Nonaktif' }}
                                 </span>
                             </td>
-                            <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">{{ $u->created_at->format('d M Y') }}</td>
+                            <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">{{ format_app_date($u->created_at) }}</td>
                             <td class="py-3.5 px-4 text-slate-500 whitespace-nowrap">
-                                {{ $u->last_login_at ? $u->last_login_at->format('d M Y, H:i') : '-' }}
+                                {{ $u->last_login_at ? format_app_datetime($u->last_login_at) : '-' }}
                             </td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">
                                 <div class="flex items-center justify-center space-x-1">
@@ -200,7 +205,7 @@
                                     @endif
 
                                     <!-- Reset Password -->
-                                    <button onclick="openResetPasswordModal({{ $u->id }}, '{{ addslashes($u->name) }}')" class="p-1.5 text-slate-500 hover:text-purple-600 hover:bg-purple-50 rounded-lg transition" title="Reset Password">
+                                    <button onclick="openResetPasswordModal({{ $u->id }}, '{{ addslashes($u->name) }}')" class="p-1.5 text-slate-500 hover:text-[#00A3E0] hover:bg-sky-50 rounded-lg transition" title="Reset Password">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
                                         </svg>
@@ -261,7 +266,7 @@
                     </div>
                     <div>
                         <span class="text-slate-400 text-[10px] block uppercase font-semibold">Terakhir Login</span>
-                        <span class="text-slate-600">{{ $u->last_login_at ? $u->last_login_at->format('d/m/Y H:i') : '-' }}</span>
+                        <span class="text-slate-600">{{ $u->last_login_at ? format_app_datetime($u->last_login_at) : '-' }}</span>
                     </div>
                 </div>
 
@@ -333,7 +338,7 @@
 
             <div class="flex items-center justify-end space-x-3 pt-3">
                 <button type="button" onclick="closeResetPasswordModal()" class="px-4 py-2 bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl">Batal</button>
-                <button type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-xl shadow">Reset Password</button>
+                <button type="submit" class="px-4 py-2 bg-[#005B94] hover:bg-[#004b7a] text-white text-xs font-semibold rounded-xl shadow">Reset Password</button>
             </div>
         </form>
     </div>
@@ -402,6 +407,16 @@
         const password = document.getElementById('newPassword').value;
         const password_confirmation = document.getElementById('newPasswordConfirmation').value;
 
+        if (!password) {
+            showToast('Kata sandi baru wajib diisi!', 'error');
+            return;
+        }
+
+        if (password.length < 6) {
+            showToast('Kata sandi baru minimal 6 karakter!', 'error');
+            return;
+        }
+
         if (password !== password_confirmation) {
             showToast('Konfirmasi password tidak cocok!', 'error');
             return;
@@ -416,18 +431,20 @@
             },
             body: JSON.stringify({ password, password_confirmation })
         })
-        .then(res => res.json())
+        .then(async res => {
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                const errMsg = data.errors ? Object.values(data.errors).flat().join(', ') : (data.message || 'Gagal mereset password.');
+                throw new Error(errMsg);
+            }
+            return data;
+        })
         .then(data => {
             closeResetPasswordModal();
-            if (data.success) {
-                showToast(data.message, 'success');
-            } else {
-                showToast(data.message || 'Gagal mereset password.', 'error');
-            }
+            showToast(data.message || 'Kata sandi pengguna berhasil direset.', 'success');
         })
         .catch(err => {
-            closeResetPasswordModal();
-            showToast('Terjadi kesalahan saat reset password.', 'error');
+            showToast(err.message || 'Terjadi kesalahan saat reset password.', 'error');
         });
     }
 </script>

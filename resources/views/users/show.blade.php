@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/users/show.blade.php
+    Fungsi: Halaman rincian data modul users
+    Deskripsi: Menampilkan informasi mendetail dan status riwayat terkait entitas spesifik pada modul users.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Detail Pengguna')

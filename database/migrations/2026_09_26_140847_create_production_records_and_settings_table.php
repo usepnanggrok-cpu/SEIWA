@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: database/migrations/2026_09_26_140847_create_production_records_and_settings_table.php
+ * Fungsi: Migrasi database: Membuat tabel production records and settings table
+ * Deskripsi: Mendefinisikan skema dan struktur tabel pada database untuk mendukung entitas terkait (2026_09_26_140847_create_production_records_and_settings_table.php).
+ */
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

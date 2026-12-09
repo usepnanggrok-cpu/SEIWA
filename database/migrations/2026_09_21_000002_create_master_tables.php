@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: database/migrations/2026_09_21_000002_create_master_tables.php
+ * Fungsi: Migrasi database: Membuat tabel master tables
+ * Deskripsi: Mendefinisikan skema dan struktur tabel pada database untuk mendukung entitas terkait (2026_09_21_000002_create_master_tables.php).
+ */
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

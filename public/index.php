@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: public/index.php
+ * Fungsi: Front Controller dan Entry Point Web Laravel
+ * Deskripsi: Menerima seluruh HTTP request web dari browser/klien, memuat bootstrap kernel aplikasi, dan mengembalikan HTTP response.
+ */
+
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 

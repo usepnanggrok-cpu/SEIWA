@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: config/auth.php
+ * Fungsi: Konfigurasi autentikasi dan guards
+ * Deskripsi: Mengatur user provider, guards session, serta mekanisme password reset.
+ */
+
 use App\Models\User;
 
 return [

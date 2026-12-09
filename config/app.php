@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: config/app.php
+ * Fungsi: Konfigurasi aplikasi Laravel
+ * Deskripsi: Mengatur nama aplikasi, environment, timezone, locale default, dan service provider.
+ */
+
 return [
 
     /*

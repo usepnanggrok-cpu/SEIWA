@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Models/Inspection.php
+ * Fungsi: Model transaksi inspeksi Quality Control
+ * Deskripsi: Entitas utama yang menyimpan data lot, spesifikasi vanbelt, kuantitas OK/NG, dan status alur Kanban.
+ */
+
 namespace App\Models;
 
 use App\Services\StockSyncService;

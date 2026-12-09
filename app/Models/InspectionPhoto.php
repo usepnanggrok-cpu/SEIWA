@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Models/InspectionPhoto.php
+ * Fungsi: Model dokumentasi foto inspeksi
+ * Deskripsi: Menyimpan path file foto bukti kondisi fisik defect atau barang hasil inspeksi.
+ */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;

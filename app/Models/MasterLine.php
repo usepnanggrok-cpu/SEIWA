@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Models/MasterLine.php
+ * Fungsi: Model master data lini produksi
+ * Deskripsi: Menyimpan daftar nama dan kode jalur/mesin produksi vanbelt pada pabrik.
+ */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;

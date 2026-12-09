@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/discarded-stocks/pdf.blade.php
+    Fungsi: Template cetak dokumen PDF: discarded-stocks
+    Deskripsi: Menata tata letak (layout) cetak PDF untuk dokumen discarded-stocks agar rapi dan siap cetak/arsip.
+--}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -17,7 +22,7 @@
         .header-table {
             width: 100%;
             border-collapse: collapse;
-            border-bottom: 2.5px solid #011c40;
+            border-bottom: 2.5px solid #005B94;
             padding-bottom: 8px;
             margin-bottom: 10px;
         }
@@ -75,7 +80,7 @@
         .kpi-val {
             font-size: 13px;
             font-weight: bold;
-            color: #011c40;
+            color: #005B94;
             line-height: 1.1;
         }
         .kpi-lbl {
@@ -97,7 +102,7 @@
         .section-header {
             font-size: 9px;
             font-weight: bold;
-            color: #011c40;
+            color: #005B94;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             border-left: 3px solid #dc2626;
@@ -117,7 +122,7 @@
             font-size: 8px;
         }
         table.data-table th {
-            background-color: #011c40;
+            background-color: #005B94;
             color: #ffffff;
             font-weight: bold;
             text-transform: uppercase;
@@ -151,7 +156,7 @@
         .signature-role {
             font-weight: bold;
             font-size: 8px;
-            color: #011c40;
+            color: #005B94;
             text-transform: uppercase;
             border-bottom: 1px solid #e2e8f0;
             padding-bottom: 3px;
@@ -193,19 +198,19 @@
 </head>
 <body>
 
-    <!-- Header Table with Official Mitsuboshi Logo -->
+    <!-- Header Table with Official SEIWA Logo -->
     <table class="header-table">
         <tr>
             <td style="width: 50%;">
-                <img src="{{ public_path('images/mitsuboshi-print-logo.svg') }}" height="42" alt="Mitsuboshi Logo" style="display: block;">
+                <img src="{{ public_path('images/seiwa-pdf-logo.png') }}" style="width: 175px; height: auto; display: block; margin-bottom: 6px;" alt="SEIWA Logo">
                 <div class="company-sub">
-                    <strong>PT. SEIWA INDONESIA</strong> (A Member of Mitsuboshi Belting Group)<br>
+                    <strong>PT. SEIWA INDONESIA</strong><br>
                     Kawasan Industri MM2100, Cikarang Barat, Bekasi 17520, Jawa Barat, Indonesia
                 </div>
             </td>
-            <td style="width: 50%; text-align: right;">
+            <td style="width: 50%; vertical-align: top;">
                 <div class="report-title-box">LAPORAN DATA REJECT (QC SCRAP)</div>
-                <table class="meta-table" style="float: right; width: 90%;">
+                <table class="meta-table" style="width: 100%; margin-top: 6px;">
                     <tr>
                         <td style="width: 40%; text-align: right; color: #64748b;">No. Dokumen:</td>
                         <td style="width: 60%; text-align: right; font-weight: bold; font-family: monospace;">QC-DISC-{{ date('Ymd') }}-{{ str_pad($stocks->count(), 3, '0', STR_PAD_LEFT) }}</td>
@@ -224,7 +229,7 @@
     </table>
 
     <div class="notice-box">
-        <strong>PEMBERITAHUAN KEBIJAKAN MUTU PERUSAHAAN:</strong> Seluruh item dalam laporan ini berstatus <strong>DIBUANG</strong> sesuai prosedur Quality Control PT. Seiwa Indonesia / Mitsuboshi Belting. Tidak diperbolehkan untuk digunakan kembali, dijual, atau dialihkan ke proses produksi.
+        <strong>PEMBERITAHUAN KEBIJAKAN MUTU PERUSAHAAN:</strong> Seluruh item dalam laporan ini berstatus <strong>DIBUANG</strong> sesuai prosedur Quality Control PT. Seiwa Indonesia. Tidak diperbolehkan untuk digunakan kembali, dijual, atau dialihkan ke proses produksi.
     </div>
 
     <!-- Executive KPI Summary Cards -->
@@ -271,7 +276,7 @@
             @forelse($stocks as $index => $item)
                 <tr>
                     <td class="text-center font-mono">{{ $index + 1 }}</td>
-                    <td class="font-mono font-bold" style="color: #011c40;">{{ $item->inspection->inspection_number ?? ($item->inspection->inspection_code ?? '-') }}</td>
+                    <td class="font-mono font-bold" style="color: #005B94;">{{ $item->inspection->inspection_number ?? ($item->inspection->inspection_code ?? '-') }}</td>
                     <td>{{ $item->discarded_at ? \Carbon\Carbon::parse($item->discarded_at)->format('d/m/Y') : ($item->created_at ? $item->created_at->format('d/m/Y') : '-') }}</td>
                     <td class="font-bold">{{ $item->part_number }}</td>
                     <td>{{ $item->part_name ?? $item->product_name }}</td>
@@ -304,13 +309,13 @@
             <td style="width: 5%;"></td>
             <td class="signature-box">
                 <div class="signature-role">Diperiksa Oleh (Supervisor)</div>
-                <div class="signature-name">Fajar Nur</div>
+                <div class="signature-name">Fauzi</div>
                 <div class="signature-date">Tanggal: {{ date('d/m/Y') }}</div>
             </td>
             <td style="width: 5%;"></td>
             <td class="signature-box">
                 <div class="signature-role">Disetujui Oleh (QC Manager)</div>
-                <div class="signature-name">Fakhri Nur Fauzi</div>
+                <div class="signature-name">Fakhri yahwan</div>
                 <div class="signature-date">Tanggal: {{ date('d/m/Y') }}</div>
             </td>
             <td style="width: 5%;"></td>
@@ -324,7 +329,7 @@
                 Standar Pemusnahan Barang Cacat: <strong>SOP-QC-DISC-01 &bull; PT. Seiwa Indonesia</strong>
             </td>
             <td style="width: 40%; text-align: right;">
-                MITSUBOSHI BELTING GROUP
+                PT. SEIWA INDONESIA
             </td>
         </tr>
     </table>

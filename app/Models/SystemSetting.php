@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Models/SystemSetting.php
+ * Fungsi: Model konfigurasi sistem
+ * Deskripsi: Menyimpan pasangan key-value konfigurasi aplikasi dan preferensi personal pengguna.
+ */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;

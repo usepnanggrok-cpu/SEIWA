@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Requests/Inspection/StoreInspectionRequest.php
+ * Fungsi: Form Request pembuatan inspeksi QC
+ * Deskripsi: Melakukan validasi input form saat menambahkan data inspeksi QC vanbelt baru.
+ */
+
 namespace App\Http\Requests\Inspection;
 
 use Illuminate\Foundation\Http\FormRequest;

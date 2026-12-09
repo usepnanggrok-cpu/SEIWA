@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: routes/kanban.php
+ * Fungsi: Rute visualisasi papan Kanban
+ * Deskripsi: Mendefinisikan rute antarmuka papan Kanban dan endpoint pemindahan kartu antarkolom.
+ */
+
 use App\Http\Controllers\KanbanController;
 use Illuminate\Support\Facades\Route;
 

@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Services/ProductionTrackingService.php
+ * Fungsi: Service kalkulasi komparasi tracking produksi
+ * Deskripsi: Menghitung statistik total produksi, pass rate, reject rate, serta perbandingan periode (hari/minggu/bulan).
+ */
+
 namespace App\Services;
 
 use App\Models\Inspection;
@@ -24,25 +30,39 @@ class ProductionTrackingService
 
         $dateParam = $request->get('date');
         $period = $request->get('period');
-        $startDateParam = $request->get('start') ?? $request->get('start_date');
-        $endDateParam = $request->get('end') ?? $request->get('end_date');
+        $startDateParam = $request->get('start_date') ?? $request->get('start');
+        $endDateParam = $request->get('end_date') ?? $request->get('end');
 
         $activePeriod = 'today';
         $startDate = null;
         $endDate = null;
         $isAllTime = false;
 
-        if ($dateParam === 'today' || $period === 'today') {
+        $hasCustomDates = !empty($startDateParam) && !empty($endDateParam);
+        $isQuickDateToday = ($period === 'today' || $dateParam === 'today');
+        $isQuickDateYesterday = ($period === 'yesterday' || $dateParam === 'yesterday');
+        $isQuickDateAll = ($period === 'all' || $dateParam === 'all');
+
+        if ($hasCustomDates && ($period === 'custom' || (!$isQuickDateToday && !$isQuickDateYesterday && !$isQuickDateAll) || ($startDateParam !== $today->toDateString() || $endDateParam !== $today->toDateString()))) {
+            $activePeriod = 'custom';
+            $startDate = Carbon::parse($startDateParam, $tz);
+            $endDate = Carbon::parse($endDateParam, $tz);
+            if ($startDate->equalTo($endDate)) {
+                $periodLabel = $startDate->translatedFormat('d F Y');
+            } else {
+                $periodLabel = $startDate->translatedFormat('d M Y').' - '.$endDate->translatedFormat('d M Y');
+            }
+        } elseif ($isQuickDateToday) {
             $activePeriod = 'today';
             $startDate = $today->copy();
             $endDate = $today->copy();
             $periodLabel = 'Hari Ini ('.$today->translatedFormat('d F Y').')';
-        } elseif ($dateParam === 'yesterday' || $period === 'yesterday') {
+        } elseif ($isQuickDateYesterday) {
             $activePeriod = 'yesterday';
             $startDate = $yesterday->copy();
             $endDate = $yesterday->copy();
             $periodLabel = 'Kemarin ('.$yesterday->translatedFormat('d F Y').')';
-        } elseif ($dateParam === 'all' || $period === 'all') {
+        } elseif ($isQuickDateAll) {
             $activePeriod = 'all';
             $isAllTime = true;
             $minDate = ProductionRecord::min('production_date') ?? '2026-01-01';
@@ -56,7 +76,7 @@ class ProductionTrackingService
             $startDate = $parsedDate->copy();
             $endDate = $parsedDate->copy();
             $periodLabel = $parsedDate->translatedFormat('d F Y');
-        } elseif ($startDateParam && $endDateParam) {
+        } elseif ($hasCustomDates) {
             $activePeriod = 'custom';
             $startDate = Carbon::parse($startDateParam, $tz);
             $endDate = Carbon::parse($endDateParam, $tz);
@@ -197,22 +217,15 @@ class ProductionTrackingService
             'uninspected_rate' => $todayUninspectedRate,
         ];
 
-        // 6. Comparison Today vs Yesterday
-        $compTodayProd = $todayProd;
-        $compTodayOk = $todayOk;
-        $compTodayNg = $todayNg;
-        $compTodayInspected = $todayInspected;
-        $compTodayRejectRate = $todayRejectRate;
+        // 6. Comparison (Daily, Weekly, Monthly)
+        $compareMode = $request->get('compare_mode', 'daily');
+        if (! in_array($compareMode, ['daily', 'weekly', 'monthly'])) {
+            $compareMode = 'daily';
+        }
 
-        $yesterdayProd = (int) ProductionRecord::whereDate('production_date', $yesterday)->sum('quantity');
-        $yesterdayOk = (int) Inspection::whereDate('production_date', $yesterday)->sum('ok_quantity');
-        $yesterdayNg = (int) Inspection::whereDate('production_date', $yesterday)->sum('ng_quantity');
-        $yesterdayInspected = $yesterdayOk + $yesterdayNg;
-        $yesterdayRejectRate = $yesterdayProd > 0 ? round(($yesterdayNg / $yesterdayProd) * 100, 2) : 0.0;
-
-        $calcDiff = function ($todayVal, $yestVal) {
-            $diff = $todayVal - $yestVal;
-            $percent = $yestVal > 0 ? round(($diff / $yestVal) * 100, 1) : ($todayVal > 0 ? 100.0 : 0.0);
+        $calcDiff = function ($currentVal, $prevVal) {
+            $diff = $currentVal - $prevVal;
+            $percent = $prevVal > 0 ? round(($diff / $prevVal) * 100, 1) : ($currentVal > 0 ? 100.0 : 0.0);
             $direction = $diff > 0 ? 'up' : ($diff < 0 ? 'down' : 'same');
 
             return [
@@ -222,118 +235,169 @@ class ProductionTrackingService
             ];
         };
 
-        $comparison = [
-            'today_date' => $today->translatedFormat('d M Y'),
-            'yesterday_date' => $yesterday->translatedFormat('d M Y'),
-            'production' => [
-                'today' => $compTodayProd,
-                'yesterday' => $yesterdayProd,
-                'stat' => $calcDiff($compTodayProd, $yesterdayProd),
-            ],
-            'ok' => [
-                'today' => $compTodayOk,
-                'yesterday' => $yesterdayOk,
-                'stat' => $calcDiff($compTodayOk, $yesterdayOk),
-            ],
-            'reject' => [
-                'today' => $compTodayNg,
-                'yesterday' => $yesterdayNg,
-                'stat' => $calcDiff($compTodayNg, $yesterdayNg),
-            ],
-            'reject_rate' => [
-                'today' => $compTodayRejectRate,
-                'yesterday' => $yesterdayRejectRate,
-                'diff' => round($compTodayRejectRate - $yesterdayRejectRate, 2),
-                'direction' => $compTodayRejectRate > $yesterdayRejectRate ? 'up' : ($compTodayRejectRate < $yesterdayRejectRate ? 'down' : 'same'),
-            ],
+        $buildComparisonItem = function ($currStart, $currEnd, $prevStart, $prevEnd, $title, $subtitle, $currLabel, $prevLabel) use ($calcDiff) {
+            $currProd = (int) ProductionRecord::whereBetween('production_date', [$currStart->toDateString(), $currEnd->toDateString()])->sum('quantity');
+            $currOk = (int) Inspection::whereBetween('production_date', [$currStart->toDateString(), $currEnd->toDateString()])->sum('ok_quantity');
+            $currNg = (int) Inspection::whereBetween('production_date', [$currStart->toDateString(), $currEnd->toDateString()])->sum('ng_quantity');
+            $currInspected = $currOk + $currNg;
+            $currRejectRate = $currProd > 0 ? round(($currNg / $currProd) * 100, 2) : 0.0;
+
+            $prevProd = (int) ProductionRecord::whereBetween('production_date', [$prevStart->toDateString(), $prevEnd->toDateString()])->sum('quantity');
+            $prevOk = (int) Inspection::whereBetween('production_date', [$prevStart->toDateString(), $prevEnd->toDateString()])->sum('ok_quantity');
+            $prevNg = (int) Inspection::whereBetween('production_date', [$prevStart->toDateString(), $prevEnd->toDateString()])->sum('ng_quantity');
+            $prevInspected = $prevOk + $prevNg;
+            $prevRejectRate = $prevProd > 0 ? round(($prevNg / $prevProd) * 100, 2) : 0.0;
+
+            return [
+                'title' => $title,
+                'subtitle' => $subtitle,
+                'current_label' => $currLabel,
+                'previous_label' => $prevLabel,
+                'today_date' => $currLabel,
+                'yesterday_date' => $prevLabel,
+                'production' => [
+                    'current' => $currProd,
+                    'previous' => $prevProd,
+                    'today' => $currProd,
+                    'yesterday' => $prevProd,
+                    'stat' => $calcDiff($currProd, $prevProd),
+                ],
+                'ok' => [
+                    'current' => $currOk,
+                    'previous' => $prevOk,
+                    'today' => $currOk,
+                    'yesterday' => $prevOk,
+                    'stat' => $calcDiff($currOk, $prevOk),
+                ],
+                'reject' => [
+                    'current' => $currNg,
+                    'previous' => $prevNg,
+                    'today' => $currNg,
+                    'yesterday' => $prevNg,
+                    'stat' => $calcDiff($currNg, $prevNg),
+                ],
+                'reject_rate' => [
+                    'current' => $currRejectRate,
+                    'previous' => $prevRejectRate,
+                    'today' => $currRejectRate,
+                    'yesterday' => $prevRejectRate,
+                    'diff' => round($currRejectRate - $prevRejectRate, 2),
+                    'direction' => $currRejectRate > $prevRejectRate ? 'up' : ($currRejectRate < $prevRejectRate ? 'down' : 'same'),
+                ],
+            ];
+        };
+
+        // 1. Daily: Hari Ini vs Kemarin
+        $dailyComparison = $buildComparisonItem(
+            $today,
+            $today,
+            $yesterday,
+            $yesterday,
+            'Perbandingan Produksi: Hari Ini vs Kemarin',
+            'Evaluasi performa output dan kualitas antar dua hari kerja berturut-turut',
+            $today->translatedFormat('d M Y'),
+            $yesterday->translatedFormat('d M Y')
+        );
+
+        // 2. Weekly: Minggu Ini vs Minggu Kemarin
+        $startThisWeek = $today->copy()->startOfWeek();
+        $endThisWeek = $today->copy()->endOfWeek();
+        $startLastWeek = $today->copy()->subWeek()->startOfWeek();
+        $endLastWeek = $today->copy()->subWeek()->endOfWeek();
+        $weeklyComparison = $buildComparisonItem(
+            $startThisWeek,
+            $endThisWeek,
+            $startLastWeek,
+            $endLastWeek,
+            'Perbandingan Produksi: Minggu Ini vs Minggu Kemarin',
+            'Evaluasi performa output dan kualitas antar dua minggu berturut-turut',
+            $startThisWeek->translatedFormat('d M').' - '.$endThisWeek->translatedFormat('d M Y'),
+            $startLastWeek->translatedFormat('d M').' - '.$endLastWeek->translatedFormat('d M Y')
+        );
+
+        // 3. Monthly: Bulan Ini vs Bulan Kemarin
+        $startThisMonth = $today->copy()->startOfMonth();
+        $endThisMonth = $today->copy()->endOfMonth();
+        $startLastMonth = $today->copy()->subMonth()->startOfMonth();
+        $endLastMonth = $today->copy()->subMonth()->endOfMonth();
+        $monthlyComparison = $buildComparisonItem(
+            $startThisMonth,
+            $endThisMonth,
+            $startLastMonth,
+            $endLastMonth,
+            'Perbandingan Produksi: Bulan Ini vs Bulan Kemarin',
+            'Evaluasi performa output dan kualitas antar dua bulan berturut-turut',
+            $today->translatedFormat('F Y'),
+            $today->copy()->subMonth()->translatedFormat('F Y')
+        );
+
+        $modes = [
+            'daily' => $dailyComparison,
+            'weekly' => $weeklyComparison,
+            'monthly' => $monthlyComparison,
         ];
 
-        // 7. Trend Chart
+        $comparison = $modes[$compareMode];
+        $comparison['current_mode'] = $compareMode;
+        $comparison['modes'] = $modes;
+
+        // 7. Trend Chart (Tampilan Timeline Harian Tanpa Shift)
         $trendDates = [];
         $trendProd = [];
         $trendOk = [];
         $trendNg = [];
         $trendUninspected = [];
 
-        if ($startDate->equalTo($endDate)) {
-            $shiftsList = ['Shift 1', 'Shift 2', 'Shift 3'];
-            foreach ($shiftsList as $sName) {
-                $sProd = (int) ProductionRecord::whereDate('production_date', $startDate->toDateString())
-                    ->where('shift', $sName)
-                    ->when($filterLine, fn ($q) => $q->where('production_line', $filterLine))
-                    ->when($filterPart, fn ($q) => $q->where('part_number', $filterPart))
-                    ->when($filterLot, fn ($q) => $q->where('lot_number', $filterLot))
-                    ->sum('quantity');
+        $trendStart = $startDate->copy();
+        $trendEnd = $endDate->copy();
 
-                $sOk = (int) Inspection::whereDate('production_date', $startDate->toDateString())
-                    ->where('shift', $sName)
-                    ->when($filterLine, fn ($q) => $q->where('production_line', $filterLine))
-                    ->when($filterPart, fn ($q) => $q->where('part_number', $filterPart))
-                    ->when($filterLot, fn ($q) => $q->where('lot_number', $filterLot))
-                    ->when($filterInspector, fn ($q) => $q->where('inspector_id', $filterInspector))
-                    ->sum('ok_quantity');
+        // Jika satu hari dipilih, tampilkan tren 7 hari terakhir agar diagram memiliki konteks harian
+        if ($trendStart->equalTo($trendEnd)) {
+            $trendStart = $trendStart->copy()->subDays(6);
+        }
 
-                $sNg = (int) Inspection::whereDate('production_date', $startDate->toDateString())
-                    ->where('shift', $sName)
-                    ->when($filterLine, fn ($q) => $q->where('production_line', $filterLine))
-                    ->when($filterPart, fn ($q) => $q->where('part_number', $filterPart))
-                    ->when($filterLot, fn ($q) => $q->where('lot_number', $filterLot))
-                    ->when($filterInspector, fn ($q) => $q->where('inspector_id', $filterInspector))
-                    ->sum('ng_quantity');
+        $current = $trendStart->copy();
+        $stepDays = 1;
+        $diffDays = $trendStart->diffInDays($trendEnd);
+        if ($diffDays > 31) {
+            $stepDays = (int) ceil($diffDays / 30);
+        }
 
-                $sInspected = $sOk + $sNg;
-                $sUnins = max(0, $sProd - $sInspected);
+        while ($current->lte($trendEnd)) {
+            $cDateStr = $current->toDateString();
+            $dProd = (int) ProductionRecord::whereDate('production_date', $cDateStr)
+                ->when($filterLine, fn ($q) => $q->where('production_line', $filterLine))
+                ->when($filterShift, fn ($q) => $q->where('shift', $filterShift))
+                ->when($filterPart, fn ($q) => $q->where('part_number', $filterPart))
+                ->when($filterLot, fn ($q) => $q->where('lot_number', $filterLot))
+                ->sum('quantity');
 
-                $trendDates[] = $sName;
-                $trendProd[] = $sProd;
-                $trendOk[] = $sOk;
-                $trendNg[] = $sNg;
-                $trendUninspected[] = $sUnins;
-            }
-        } else {
-            $current = $startDate->copy();
-            $stepDays = 1;
-            $diffDays = $startDate->diffInDays($endDate);
-            if ($diffDays > 31) {
-                $stepDays = (int) ceil($diffDays / 30);
-            }
+            $dOk = (int) Inspection::whereDate('production_date', $cDateStr)
+                ->when($filterLine, fn ($q) => $q->where('production_line', $filterLine))
+                ->when($filterShift, fn ($q) => $q->where('shift', $filterShift))
+                ->when($filterPart, fn ($q) => $q->where('part_number', $filterPart))
+                ->when($filterLot, fn ($q) => $q->where('lot_number', $filterLot))
+                ->when($filterInspector, fn ($q) => $q->where('inspector_id', $filterInspector))
+                ->sum('ok_quantity');
 
-            while ($current->lte($endDate)) {
-                $cDateStr = $current->toDateString();
-                $dProd = (int) ProductionRecord::whereDate('production_date', $cDateStr)
-                    ->when($filterLine, fn ($q) => $q->where('production_line', $filterLine))
-                    ->when($filterShift, fn ($q) => $q->where('shift', $filterShift))
-                    ->when($filterPart, fn ($q) => $q->where('part_number', $filterPart))
-                    ->when($filterLot, fn ($q) => $q->where('lot_number', $filterLot))
-                    ->sum('quantity');
+            $dNg = (int) Inspection::whereDate('production_date', $cDateStr)
+                ->when($filterLine, fn ($q) => $q->where('production_line', $filterLine))
+                ->when($filterShift, fn ($q) => $q->where('shift', $filterShift))
+                ->when($filterPart, fn ($q) => $q->where('part_number', $filterPart))
+                ->when($filterLot, fn ($q) => $q->where('lot_number', $filterLot))
+                ->when($filterInspector, fn ($q) => $q->where('inspector_id', $filterInspector))
+                ->sum('ng_quantity');
 
-                $dOk = (int) Inspection::whereDate('production_date', $cDateStr)
-                    ->when($filterLine, fn ($q) => $q->where('production_line', $filterLine))
-                    ->when($filterShift, fn ($q) => $q->where('shift', $filterShift))
-                    ->when($filterPart, fn ($q) => $q->where('part_number', $filterPart))
-                    ->when($filterLot, fn ($q) => $q->where('lot_number', $filterLot))
-                    ->when($filterInspector, fn ($q) => $q->where('inspector_id', $filterInspector))
-                    ->sum('ok_quantity');
+            $dInspected = $dOk + $dNg;
+            $dUninspected = max(0, $dProd - $dInspected);
 
-                $dNg = (int) Inspection::whereDate('production_date', $cDateStr)
-                    ->when($filterLine, fn ($q) => $q->where('production_line', $filterLine))
-                    ->when($filterShift, fn ($q) => $q->where('shift', $filterShift))
-                    ->when($filterPart, fn ($q) => $q->where('part_number', $filterPart))
-                    ->when($filterLot, fn ($q) => $q->where('lot_number', $filterLot))
-                    ->when($filterInspector, fn ($q) => $q->where('inspector_id', $filterInspector))
-                    ->sum('ng_quantity');
+            $trendDates[] = $current->translatedFormat('d M');
+            $trendProd[] = $dProd;
+            $trendOk[] = $dOk;
+            $trendNg[] = $dNg;
+            $trendUninspected[] = $dUninspected;
 
-                $dInspected = $dOk + $dNg;
-                $dUninspected = max(0, $dProd - $dInspected);
-
-                $trendDates[] = $current->format('d M');
-                $trendProd[] = $dProd;
-                $trendOk[] = $dOk;
-                $trendNg[] = $dNg;
-                $trendUninspected[] = $dUninspected;
-
-                $current->addDays($stepDays);
-            }
+            $current->addDays($stepDays);
         }
 
         $trendChart = [
@@ -342,7 +406,7 @@ class ProductionTrackingService
             'ok' => $trendOk,
             'ng' => $trendNg,
             'uninspected' => $trendUninspected,
-            'is_shift_breakdown' => $startDate->equalTo($endDate),
+            'is_shift_breakdown' => false,
         ];
 
         // 8. Donut Chart

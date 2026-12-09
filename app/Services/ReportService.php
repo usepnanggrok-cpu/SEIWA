@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Services/ReportService.php
+ * Fungsi: Service agregasi laporan inspeksi
+ * Deskripsi: Mengumpulkan, memfilter, dan menyusun data rekapitulasi inspeksi QC untuk ekspor dokumen.
+ */
+
 namespace App\Services;
 
 use App\Models\Inspection;

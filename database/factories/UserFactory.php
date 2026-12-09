@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: database/factories/UserFactory.php
+ * Fungsi: Factory model User untuk pengujian
+ * Deskripsi: Menghasilkan data acak user yang valid untuk unit testing dan seeding data testing.
+ */
+
 namespace Database\Factories;
 
 use App\Models\User;

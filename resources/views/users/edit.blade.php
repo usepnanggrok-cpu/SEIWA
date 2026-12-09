@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/users/edit.blade.php
+    Fungsi: Formulir edit data modul users
+    Deskripsi: Menyediakan form pengubahan dan pembaruan informasi entitas yang sudah ada pada modul users.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Edit Pengguna')

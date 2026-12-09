@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Controllers/DashboardController.php
+ * Fungsi: Controller dashboard utama
+ * Deskripsi: Menyajikan ringkasan metrik statistik QC, grafik alur Kanban, dan data performa untuk Admin dan User.
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
@@ -30,16 +36,25 @@ class DashboardController extends Controller
     {
         $today = Carbon::today();
 
-        // 1. KPI Aggregations (Tersinkronisasi langsung dengan Tracking Produksi)
-        $totalInspections = Inspection::count();
+        // 1. KPI Aggregations (Single consolidated query for performance)
+        $inspAgg = Inspection::selectRaw("
+            COUNT(*) as total_inspections,
+            COALESCE(SUM(quantity), 0) as inspection_qty,
+            COALESCE(SUM(ok_quantity), 0) as total_ok,
+            COALESCE(SUM(ng_quantity), 0) as total_ng,
+            SUM(CASE WHEN status IN ('Lulus', 'Ditolak') THEN 1 ELSE 0 END) as completed,
+            SUM(CASE WHEN status NOT IN ('Lulus', 'Ditolak') THEN 1 ELSE 0 END) as pending,
+            SUM(CASE WHEN deadline < ? AND status NOT IN ('Lulus', 'Ditolak') THEN 1 ELSE 0 END) as `overdue`,
+            SUM(CASE WHEN priority IN ('Tinggi', 'Kritis') THEN 1 ELSE 0 END) as `high_priority_count`
+        ", [$today->toDateString()])->first();
 
-        // Total Produksi aktual dari ProductionRecord, sinkron dengan inspection volume
+        $totalInspections = (int) ($inspAgg->total_inspections ?? 0);
         $prodRecordQty = (int) ProductionRecord::sum('quantity');
-        $inspectionQty = (int) Inspection::sum('quantity');
+        $inspectionQty = (int) ($inspAgg->inspection_qty ?? 0);
         $totalQuantity = max($prodRecordQty, $inspectionQty);
 
-        $totalOk = (int) Inspection::sum('ok_quantity');
-        $totalNg = (int) Inspection::sum('ng_quantity');
+        $totalOk = (int) ($inspAgg->total_ok ?? 0);
+        $totalNg = (int) ($inspAgg->total_ng ?? 0);
 
         // Belum Diperiksa (pcs) = Total Produksi - Total OK - Total Reject
         $totalBelumDiperiksa = max(0, $totalQuantity - $totalOk - $totalNg);
@@ -48,13 +63,6 @@ class DashboardController extends Controller
         $passRate = $totalQuantity > 0 ? round(($totalOk / $totalQuantity) * 100, 1) : 0;
         $rejectRate = $totalQuantity > 0 ? round(($totalNg / $totalQuantity) * 100, 1) : 0;
         $belumDiperiksaRate = $totalQuantity > 0 ? round(($totalBelumDiperiksa / $totalQuantity) * 100, 1) : 0;
-
-        $completed = Inspection::whereIn('status', ['Lulus', 'Ditolak'])->count();
-        $pending = Inspection::whereNotIn('status', ['Lulus', 'Ditolak'])->count();
-        $overdue = Inspection::where('deadline', '<', $today)
-            ->whereNotIn('status', ['Lulus', 'Ditolak'])
-            ->count();
-        $highPriority = Inspection::whereIn('priority', ['Tinggi', 'Kritis'])->count();
 
         $stats = [
             'total_inspections' => $totalInspections,
@@ -65,10 +73,10 @@ class DashboardController extends Controller
             'pass_rate' => $passRate,
             'reject_rate' => $rejectRate,
             'uninspected_rate' => $belumDiperiksaRate,
-            'completed' => $completed,
-            'pending' => $pending,
-            'overdue' => $overdue,
-            'high_priority' => $highPriority,
+            'completed' => (int) ($inspAgg->completed ?? 0),
+            'pending' => (int) ($inspAgg->pending ?? 0),
+            'overdue' => (int) ($inspAgg->overdue ?? 0),
+            'high_priority' => (int) ($inspAgg->high_priority_count ?? 0),
         ];
 
         // 2. Donut Chart Data (Hasil QC: Lulus vs Reject)
@@ -122,14 +130,14 @@ class DashboardController extends Controller
         $trendOkData = $trendRaw->pluck('total_ok')->toArray();
         $trendNgData = $trendRaw->pluck('total_ng')->toArray();
 
-        // 4. Pareto Defect Analysis (Bar Chart sorted from most frequent to least frequent)
+        // 4. Pareto Defect Analysis (Top 6 concise sorted from most frequent to least frequent)
         $paretoDefects = Inspection::selectRaw('defect, SUM(ng_quantity) as total_defect')
             ->whereNotNull('defect')
             ->where('defect', '!=', '')
             ->where('ng_quantity', '>', 0)
             ->groupBy('defect')
             ->orderByDesc('total_defect')
-            ->take(8)
+            ->take(6)
             ->get();
 
         $paretoLabels = $paretoDefects->pluck('defect')->toArray();
@@ -180,13 +188,21 @@ class DashboardController extends Controller
             ->take(6)
             ->get();
 
-        // 8. Pendataan Stok Gudang (Finished Goods Warehouse)
+        // 8. Pendataan Stok Gudang (Consolidated query for performance)
+        $whAgg = WarehouseStock::selectRaw("
+            COUNT(*) as total_items,
+            COALESCE(SUM(available_stock), 0) as total_stock,
+            COALESCE(SUM(quantity), 0) as total_incoming,
+            COALESCE(SUM(CASE WHEN status = 'Lulus' THEN available_stock ELSE 0 END), 0) as lulus_ready,
+            COALESCE(SUM(CASE WHEN status IN ('Reject', 'Karantina') THEN available_stock ELSE 0 END), 0) as karantina
+        ")->first();
+
         $warehouseStats = [
-            'total_stock' => (int) WarehouseStock::sum('available_stock'),
-            'total_incoming' => (int) WarehouseStock::sum('quantity'),
-            'lulus_ready' => (int) WarehouseStock::where('status', 'Lulus')->sum('available_stock'),
-            'karantina' => (int) WarehouseStock::whereIn('status', ['Reject', 'Karantina'])->sum('available_stock'),
-            'total_items' => WarehouseStock::count(),
+            'total_stock' => (int) ($whAgg->total_stock ?? 0),
+            'total_incoming' => (int) ($whAgg->total_incoming ?? 0),
+            'lulus_ready' => (int) ($whAgg->lulus_ready ?? 0),
+            'karantina' => (int) ($whAgg->karantina ?? 0),
+            'total_items' => (int) ($whAgg->total_items ?? 0),
             'locations_count' => MasterLocation::where('status', 'active')->count(),
         ];
 
@@ -194,6 +210,60 @@ class DashboardController extends Controller
             ->latest('entry_date')
             ->take(6)
             ->get();
+
+        // 9. Pemantauan Produksi Harian (Tabel & Diagram Produksi Harian)
+        $dailyRecords = ProductionRecord::selectRaw('production_date, count(id) as total_lots, sum(quantity) as total_qty')
+            ->groupBy('production_date')
+            ->orderBy('production_date', 'asc')
+            ->get();
+
+        $dailyInspections = Inspection::selectRaw('inspection_date, sum(quantity) as insp_qty, sum(ok_quantity) as total_ok, sum(ng_quantity) as total_ng')
+            ->whereNotNull('inspection_date')
+            ->groupBy('inspection_date')
+            ->get()
+            ->keyBy(fn ($item) => Carbon::parse($item->inspection_date)->toDateString());
+
+        $dailySummaryList = [];
+        foreach ($dailyRecords as $rec) {
+            $dateStr = Carbon::parse($rec->production_date)->toDateString();
+            $insp = $dailyInspections->get($dateStr);
+            $qty = (int) $rec->total_qty;
+            $ok = $insp ? (int) $insp->total_ok : 0;
+            $ng = $insp ? (int) $insp->total_ng : 0;
+            $inspected = $ok + $ng;
+            $uninspected = max(0, $qty - $inspected);
+            $passRate = $inspected > 0 ? round(($ok / $inspected) * 100, 1) : ($qty > 0 && $ok > 0 ? round(($ok / $qty) * 100, 1) : 0);
+            
+            if ($inspected === 0) {
+                $status = 'Menunggu QC';
+            } elseif ($passRate >= 95) {
+                $status = 'Sangat Baik';
+            } elseif ($passRate >= 85) {
+                $status = 'Optimal';
+            } else {
+                $status = 'Perlu Evaluasi';
+            }
+
+            $dailySummaryList[] = [
+                'raw_date' => $dateStr,
+                'date_label' => Carbon::parse($rec->production_date)->translatedFormat('d M Y'),
+                'total_lots' => (int) $rec->total_lots,
+                'total_qty' => $qty,
+                'inspected_qty' => $inspected,
+                'ok_qty' => $ok,
+                'ng_qty' => $ng,
+                'uninspected_qty' => $uninspected,
+                'pass_rate' => $passRate,
+                'status' => $status,
+            ];
+        }
+
+        $dailyProductionSummary = array_slice(array_reverse($dailySummaryList), 0, 10);
+        $chartSlice = array_slice($dailySummaryList, -10);
+        $dailyChartLabels = array_map(fn ($d) => Carbon::parse($d['raw_date'])->format('d M'), $chartSlice);
+        $dailyChartProd = array_map(fn ($d) => $d['total_qty'], $chartSlice);
+        $dailyChartOk = array_map(fn ($d) => $d['ok_qty'], $chartSlice);
+        $dailyChartNg = array_map(fn ($d) => $d['ng_qty'], $chartSlice);
 
         return view('dashboard.admin', compact(
             'stats',
@@ -214,7 +284,12 @@ class DashboardController extends Controller
             'recentRejects',
             'recentActivities',
             'warehouseStats',
-            'recentWarehouseStocks'
+            'recentWarehouseStocks',
+            'dailyProductionSummary',
+            'dailyChartLabels',
+            'dailyChartProd',
+            'dailyChartOk',
+            'dailyChartNg'
         ));
     }
 
@@ -223,20 +298,28 @@ class DashboardController extends Controller
         $today = Carbon::today();
         $myInspectionsQuery = Inspection::where('inspector_id', $user->id);
 
-        $totalMy = (clone $myInspectionsQuery)->count();
-        $totalQty = (int) (clone $myInspectionsQuery)->sum('quantity');
-        $totalOk = (int) (clone $myInspectionsQuery)->sum('ok_quantity');
-        $totalNg = (int) (clone $myInspectionsQuery)->sum('ng_quantity');
+        $userAgg = (clone $myInspectionsQuery)
+            ->selectRaw("
+                COUNT(*) as total,
+                COALESCE(SUM(quantity), 0) as total_quantity,
+                COALESCE(SUM(ok_quantity), 0) as total_ok,
+                COALESCE(SUM(ng_quantity), 0) as total_ng,
+                SUM(CASE WHEN status NOT IN ('Lulus', 'Ditolak') THEN 1 ELSE 0 END) as pending,
+                SUM(CASE WHEN deadline < ? AND status NOT IN ('Lulus', 'Ditolak') THEN 1 ELSE 0 END) as overdue,
+                SUM(CASE WHEN status = 'Lulus' THEN 1 ELSE 0 END) as lulus,
+                SUM(CASE WHEN status = 'Ditolak' THEN 1 ELSE 0 END) as ditolak
+            ", [$today->toDateString()])
+            ->first();
+
+        $totalMy = (int) ($userAgg->total ?? 0);
+        $totalQty = (int) ($userAgg->total_quantity ?? 0);
+        $totalOk = (int) ($userAgg->total_ok ?? 0);
+        $totalNg = (int) ($userAgg->total_ng ?? 0);
         $totalBelumDiperiksa = max(0, $totalQty - $totalOk - $totalNg);
 
         $passRate = $totalQty > 0 ? round(($totalOk / $totalQty) * 100, 1) : 0;
         $rejectRate = $totalQty > 0 ? round(($totalNg / $totalQty) * 100, 1) : 0;
         $belumDiperiksaRate = $totalQty > 0 ? round(($totalBelumDiperiksa / $totalQty) * 100, 1) : 0;
-
-        $pending = (clone $myInspectionsQuery)->whereNotIn('status', ['Lulus', 'Ditolak'])->count();
-        $overdue = (clone $myInspectionsQuery)->where('deadline', '<', $today)
-            ->whereNotIn('status', ['Lulus', 'Ditolak'])
-            ->count();
 
         $stats = [
             'total' => $totalMy,
@@ -247,10 +330,10 @@ class DashboardController extends Controller
             'pass_rate' => $passRate,
             'reject_rate' => $rejectRate,
             'uninspected_rate' => $belumDiperiksaRate,
-            'pending' => $pending,
-            'overdue' => $overdue,
-            'lulus' => (clone $myInspectionsQuery)->where('status', 'Lulus')->count(),
-            'ditolak' => (clone $myInspectionsQuery)->where('status', 'Ditolak')->count(),
+            'pending' => (int) ($userAgg->pending ?? 0),
+            'overdue' => (int) ($userAgg->overdue ?? 0),
+            'lulus' => (int) ($userAgg->lulus ?? 0),
+            'ditolak' => (int) ($userAgg->ditolak ?? 0),
         ];
 
         // Pendataan Gudang untuk User/Inspector

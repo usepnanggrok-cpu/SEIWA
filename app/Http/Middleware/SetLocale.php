@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Middleware/SetLocale.php
+ * Fungsi: Middleware pengaturan bahasa dan preferensi
+ * Deskripsi: Mengatur bahasa aplikasi (ID, EN, JA) dan memuat preferensi UI pengguna dari basis data ke session.
+ */
+
 namespace App\Http\Middleware;
 
 use App\Models\SystemSetting;
@@ -18,12 +24,14 @@ class SetLocale
     {
         $locale = session('app_locale');
 
-        if (! $locale && Auth::check()) {
-            $prefJson = SystemSetting::get('user_pref_'.Auth::id());
-            if ($prefJson) {
-                $prefs = json_decode($prefJson, true);
-                $locale = $prefs['language'] ?? 'id';
-                session(['app_locale' => $locale, 'user_preferences' => $prefs]);
+        if (Auth::check()) {
+            if (! session()->has('user_preferences') || ! $locale) {
+                $prefJson = SystemSetting::get('user_pref_'.Auth::id());
+                if ($prefJson) {
+                    $prefs = json_decode($prefJson, true);
+                    $locale = $locale ?: ($prefs['language'] ?? 'id');
+                    session(['app_locale' => $locale, 'user_preferences' => $prefs]);
+                }
             }
         }
 

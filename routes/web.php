@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: routes/web.php
+ * Fungsi: Rute utama aplikasi web
+ * Deskripsi: Mendaftarkan middleware global, menghubungkan grup rute modular, dan routing dashboard.
+ */
+
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SettingsController;

@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/tracking/pdf.blade.php
+    Fungsi: Template cetak dokumen PDF: tracking
+    Deskripsi: Menata tata letak (layout) cetak PDF untuk dokumen tracking agar rapi dan siap cetak/arsip.
+--}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,11 +10,12 @@
     <title>Quality Control Production Tracking Report - PT. Seiwa Indonesia</title>
     <style>
         @page {
-            margin: 22px 28px 36px 28px;
+            size: a4 {{ $orientation ?? 'landscape' }};
+            margin: {{ ($orientation ?? 'landscape') === 'portrait' ? '18px 18px 30px 18px' : '22px 28px 36px 28px' }};
         }
         body {
             font-family: DejaVu Sans, 'Helvetica Neue', Arial, sans-serif;
-            font-size: 8px;
+            font-size: {{ ($orientation ?? 'landscape') === 'portrait' ? '7px' : '8px' }};
             color: #0f172a;
             line-height: 1.35;
             background-color: #ffffff;
@@ -29,7 +35,7 @@
         .header-table {
             width: 100%;
             border-collapse: collapse;
-            border-bottom: 2.5px solid #011c40;
+            border-bottom: 2.5px solid #005B94;
             padding-bottom: 6px;
             margin-bottom: 8px;
         }
@@ -39,19 +45,19 @@
         .brand-seiwa {
             font-size: 15px;
             font-weight: bold;
-            color: #011c40;
+            color: #005B94;
             letter-spacing: 0.5px;
         }
-        .brand-mitsuboshi {
+        .brand-seiwa-sub {
             font-size: 10px;
             font-weight: bold;
-            color: #2563eb;
+            color: #00A3E0;
             letter-spacing: 2px;
             text-transform: uppercase;
         }
         .brand-app {
             display: inline-block;
-            background-color: #011c40;
+            background-color: #005B94;
             color: #ffffff;
             font-size: 8px;
             font-weight: bold;
@@ -65,7 +71,7 @@
             margin-top: 2px;
         }
         .report-title-box {
-            background-color: #011c40;
+            background-color: #005B94;
             color: #ffffff;
             padding: 5px 10px;
             font-size: 11px;
@@ -127,7 +133,7 @@
         .kpi-val {
             font-size: 12px;
             font-weight: bold;
-            color: #011c40;
+            color: #005B94;
             line-height: 1.1;
         }
         .kpi-sub {
@@ -140,7 +146,7 @@
         .section-heading {
             font-size: 9px;
             font-weight: bold;
-            color: #011c40;
+            color: #005B94;
             border-bottom: 1.5px solid #2563eb;
             padding-bottom: 2px;
             margin-top: 8px;
@@ -155,7 +161,7 @@
             margin-bottom: 8px;
         }
         .data-table th {
-            background-color: #011c40;
+            background-color: #005B94;
             color: #ffffff;
             font-weight: bold;
             padding: 4px 5px;
@@ -235,7 +241,7 @@
         $y = $pdf->get_height() - 24;
         
         // Brand & standard identifier on the left
-        $leftText = "SEIWA - MITSUBOSHI BELTING GROUP  |  QC VANBELT TRACKING REPORT";
+        $leftText = "PT. SEIWA INDONESIA  |  QC VANBELT TRACKING REPORT";
         $pdf->page_text(28, $y, $leftText, $font, $size, $color);
         
         // Pagination on the right: Halaman X dari Y
@@ -245,6 +251,10 @@
         
         // Hairline rule above footer
         $pdf->line(28, $pdf->get_height() - 28, $pdf->get_width() - 28, $pdf->get_height() - 28, array(0.82, 0.85, 0.90), 0.5);
+
+        @if(!empty($isPrint))
+            $pdf->javascript('print(true);');
+        @endif
     }
 </script>
 
@@ -253,7 +263,7 @@
         <tr>
             <td style="width: 50%;">
                 <div class="brand-seiwa">PT. SEIWA INDONESIA</div>
-                <div class="brand-mitsuboshi">MITSUBOSHI BELTING GROUP <span class="brand-app">QC VANBELT</span></div>
+                <div class="brand-app" style="margin-left: 0; margin-top: 3px;">QC VANBELT SYSTEM</div>
                 <div class="company-sub">
                     Kawasan Industri MM2100, Cikarang Barat, Bekasi, Jawa Barat - Indonesia<br>
                     Standard Mutu: JIS K 6323 & ISO 9001:2015 Quality Management

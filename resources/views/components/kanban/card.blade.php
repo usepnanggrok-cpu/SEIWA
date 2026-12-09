@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/kanban/card.blade.php
+    Fungsi: Komponen UI reusable: card
+    Deskripsi: Menyediakan modul visual reusable (card) yang disisipkan pada berbagai tampilan antarmuka.
+--}}
 @props(['item'])
 
 <!-- Inspection Card -->
@@ -72,7 +77,7 @@
         <div class="pt-1 flex items-center justify-end">
             <span class="text-[9px] text-slate-400 flex items-center gap-1">
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                <span>{{ $item->inspection_date ? $item->inspection_date->format('d M Y') : $item->created_at->format('d M Y') }}</span>
+                <span>{{ format_app_date($item->inspection_date ?? $item->created_at) }}</span>
             </span>
         </div>
     </div>

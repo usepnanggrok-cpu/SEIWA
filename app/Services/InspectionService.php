@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Services/InspectionService.php
+ * Fungsi: Service alur kerja inspeksi QC
+ * Deskripsi: Menjalankan proses pembuatan inspeksi, sinkronisasi kuantitas OK/NG, serta validasi status alur kerja.
+ */
+
 namespace App\Services;
 
 use App\Models\Inspection;

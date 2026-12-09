@@ -1,4 +1,11 @@
 {
+    "_comment": [
+        "==============================================================================",
+        "File: package.json",
+        "Fungsi: Konfigurasi dependensi frontend Node/NPM",
+        "Deskripsi: Mendefinisikan paket devDependencies untuk frontend build tools (Vite, Tailwind CSS) dan script build antarmuka.",
+        "=============================================================================="
+    ],
     "$schema": "https://www.schemastore.org/package.json",
     "private": true,
     "type": "module",

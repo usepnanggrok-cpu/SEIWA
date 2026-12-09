@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/kanban/pdf.blade.php
+    Fungsi: Template cetak dokumen PDF: kanban
+    Deskripsi: Menata tata letak (layout) cetak PDF untuk dokumen kanban agar rapi dan siap cetak/arsip.
+--}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -15,14 +20,14 @@
         .header-table {
             width: 100%;
             border-collapse: collapse;
-            border-bottom: 2.5px solid #011c40;
+            border-bottom: 2.5px solid #005B94;
             padding-bottom: 6px;
             margin-bottom: 8px;
         }
         .header-table td { vertical-align: middle; }
         .company-sub { font-size: 7.5px; color: #64748b; margin-top: 2px; line-height: 1.2; }
         .report-title-box {
-            background-color: #011c40;
+            background-color: #005B94;
             color: #ffffff;
             padding: 5px 12px;
             font-size: 12px;
@@ -53,13 +58,13 @@
             font-size: 7.5px;
             color: #334155;
         }
-        .filter-bar strong { color: #011c40; }
+        .filter-bar strong { color: #005B94; }
 
         .board { width: 100%; border-collapse: collapse; table-layout: fixed; }
         .board > tbody > tr > td { vertical-align: top; padding: 0 3px; }
 
         .col-header {
-            background-color: #011c40;
+            background-color: #005B94;
             color: #ffffff;
             font-weight: bold;
             font-size: 8px;
@@ -154,16 +159,16 @@
     <table class="header-table">
         <tr>
             <td style="width: 55%;">
-                <img src="{{ public_path('images/mitsuboshi-print-logo.svg') }}" height="38" alt="Mitsuboshi Logo" style="display: block;">
+                <img src="{{ public_path('images/seiwa-pdf-logo.png') }}" style="width: 175px; height: auto; display: block; margin-bottom: 6px;" alt="SEIWA Logo">
                 <div class="company-sub">
-                    <strong>PT. SEIWA INDONESIA</strong> (A Member of Mitsuboshi Belting Group)<br>
+                    <strong>PT. SEIWA INDONESIA</strong><br>
                     Kawasan Industri MM2100, Cikarang Barat, Bekasi 17520, Jawa Barat, Indonesia
                 </div>
             </td>
-            <td style="width: 45%; text-align: right;">
+            <td style="width: 45%; vertical-align: top;">
                 <div class="report-title-box">QC VANBELT &bull; KANBAN BOARD</div>
                 <div class="report-subtitle">QUALITY CONTROL KANBAN BOARD REPORT</div>
-                <table class="meta-table" style="float: right; width: 92%;">
+                <table class="meta-table" style="width: 100%; margin-top: 5px;">
                     <tr>
                         <td style="width: 42%; text-align: right; color: #64748b;">No. Dokumen:</td>
                         <td style="width: 58%; text-align: right; font-weight: bold; font-family: monospace;">KBN-RPT-{{ date('Ymd') }}-{{ str_pad(array_sum(array_map(fn($c) => $c['count'], $columns)), 3, '0', STR_PAD_LEFT) }}</td>
@@ -247,7 +252,7 @@
     <table class="footer">
         <tr>
             <td style="width: 60%;">
-                <strong>QC VANBELT</strong> &bull; SEIWA / MITSUBOSHI BELTING GROUP &bull; Standar Mutu JIS K 6323 / ISO 9001:2015
+                <strong>QC VANBELT</strong> &bull; PT. SEIWA INDONESIA &bull; Standar Mutu JIS K 6323 / ISO 9001:2015
             </td>
             <td style="width: 40%; text-align: right;">
                 Dicetak {{ date('d/m/Y H:i') }}

@@ -1,6 +1,12 @@
 <?php
 
 /**
+ * File: generate_vbelt_placeholders.php
+ * Fungsi: Skrip generator gambar vektor SVG V-Belt
+ * Deskripsi: Menghasilkan placeholder SVG penampang V-Belt beresolusi tajam untuk master part katalog.
+ */
+
+/**
  * Generate minimal SVG placeholder images for V-Belt types.
  * Run with: php generate_vbelt_placeholders.php
  */

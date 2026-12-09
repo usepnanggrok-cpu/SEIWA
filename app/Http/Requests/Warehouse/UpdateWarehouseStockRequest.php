@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Requests/Warehouse/UpdateWarehouseStockRequest.php
+ * Fungsi: Form Request update stok gudang
+ * Deskripsi: Memvalidasi pembaruan kuantitas atau informasi lokasi stok gudang.
+ */
+
 namespace App\Http\Requests\Warehouse;
 
 use Illuminate\Foundation\Http\FormRequest;

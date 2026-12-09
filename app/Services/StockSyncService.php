@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Services/StockSyncService.php
+ * Fungsi: Service sinkronisasi stok gudang
+ * Deskripsi: Menghubungkan hasil inspeksi berstatus 'Lulus' secara otomatis ke sistem inventaris gudang.
+ */
+
 namespace App\Services;
 
 use App\Models\ActivityLog;

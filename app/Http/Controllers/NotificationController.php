@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Controllers/NotificationController.php
+ * Fungsi: Controller notifikasi internal
+ * Deskripsi: Menampilkan dan mengelola status pesan notifikasi sistem untuk pengguna.
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\Notification;
@@ -21,7 +27,7 @@ class NotificationController extends Controller
             $query->where('is_read', false);
         }
 
-        $notifications = $query->latest()->paginate(15)->withQueryString();
+        $notifications = $query->orderBy('is_read')->latest('created_at')->latest('id')->paginate(15)->withQueryString();
         $unreadCount = Notification::where(function ($q) use ($user) {
             $q->whereNull('user_id')->orWhere('user_id', $user->id);
         })->where('is_read', false)->count();

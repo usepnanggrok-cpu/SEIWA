@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/master/index.blade.php
+    Fungsi: Halaman utama modul master
+    Deskripsi: Menampilkan antarmuka daftar data, filter pencarian, dan ringkasan informasi modul master.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Master Data Sistem QC - PT. Seiwa Indonesia')
@@ -141,15 +146,22 @@
                                 </span>
                             </td>
                             <td class="px-4 py-3 text-center">
-                                <form action="{{ route('master.parts.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus master part ini?')" class="inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="p-1 text-slate-400 hover:text-rose-600 transition" title="Hapus">
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <button type="button" onclick='openEditPartModal(@json($item))' class="p-1 text-slate-400 hover:text-blue-600 transition" title="Edit Master Part">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                                         </svg>
                                     </button>
-                                </form>
+                                    <form action="{{ route('master.parts.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus master part ini?')" class="inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="p-1 text-slate-400 hover:text-rose-600 transition" title="Hapus">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                            </svg>
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                         @empty
@@ -228,15 +240,22 @@
                                 </span>
                             </td>
                             <td class="px-4 py-3 text-center">
-                                <form action="{{ route('master.lines.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus line produksi ini?')" class="inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="p-1 text-slate-400 hover:text-rose-600 transition" title="Hapus">
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <button type="button" onclick='openEditLineModal(@json($item))' class="p-1 text-slate-400 hover:text-blue-600 transition" title="Edit Line Produksi">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                                         </svg>
                                     </button>
-                                </form>
+                                    <form action="{{ route('master.lines.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus line produksi ini?')" class="inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="p-1 text-slate-400 hover:text-rose-600 transition" title="Hapus">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                            </svg>
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                         @empty
@@ -321,15 +340,22 @@
                                 </span>
                             </td>
                             <td class="px-4 py-3 text-center">
-                                <form action="{{ route('master.defects.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus master defect ini?')" class="inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="p-1 text-slate-400 hover:text-rose-600 transition" title="Hapus">
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <button type="button" onclick='openEditDefectModal(@json($item))' class="p-1 text-slate-400 hover:text-blue-600 transition" title="Edit Jenis Defect">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                                         </svg>
                                     </button>
-                                </form>
+                                    <form action="{{ route('master.defects.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus master defect ini?')" class="inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="p-1 text-slate-400 hover:text-rose-600 transition" title="Hapus">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                            </svg>
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                         @empty
@@ -408,15 +434,22 @@
                                 </span>
                             </td>
                             <td class="px-4 py-3 text-center">
-                                <form action="{{ route('master.locations.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus master lokasi ini?')" class="inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="p-1 text-slate-400 hover:text-rose-600 transition" title="Hapus">
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <button type="button" onclick='openEditLocationModal(@json($item))' class="p-1 text-slate-400 hover:text-blue-600 transition" title="Edit Lokasi Gudang">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                                         </svg>
                                     </button>
-                                </form>
+                                    <form action="{{ route('master.locations.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus master lokasi ini?')" class="inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="p-1 text-slate-400 hover:text-rose-600 transition" title="Hapus">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                            </svg>
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                         @empty
@@ -436,4 +469,211 @@
     </div>
     @endif
 </div>
+
+<!-- ==================== MODAL EDIT MASTER PART ==================== -->
+<div id="editPartModal" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center hidden p-4 animate-fade-in" onclick="closeEditModal('editPartModal')">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 max-w-lg w-full p-6 text-left" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+            <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                Edit Master Part
+            </h3>
+            <button type="button" onclick="closeEditModal('editPartModal')" class="text-slate-400 hover:text-slate-600 text-lg font-bold leading-none">&times;</button>
+        </div>
+        <form id="editPartForm" method="POST" class="space-y-4">
+            @csrf
+            @method('PUT')
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Part Number <span class="text-rose-500">*</span></label>
+                <input type="text" id="edit_part_number" name="part_number" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Produk / Tipe Belt <span class="text-rose-500">*</span></label>
+                <input type="text" id="edit_product_name" name="product_name" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Spesifikasi Teknis</label>
+                <input type="text" id="edit_specification" name="specification" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Customer / OEM</label>
+                <input type="text" id="edit_customer" name="customer" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Status Part</label>
+                <select id="edit_part_status" name="status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <option value="active">Active (Aktif)</option>
+                    <option value="inactive">Inactive (Nonaktif)</option>
+                </select>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                <button type="button" onclick="closeEditModal('editPartModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 bg-slate-100 rounded-lg transition">Batal</button>
+                <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm transition">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ==================== MODAL EDIT MASTER LINE ==================== -->
+<div id="editLineModal" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center hidden p-4 animate-fade-in" onclick="closeEditModal('editLineModal')">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 max-w-lg w-full p-6 text-left" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+            <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                Edit Line Produksi
+            </h3>
+            <button type="button" onclick="closeEditModal('editLineModal')" class="text-slate-400 hover:text-slate-600 text-lg font-bold leading-none">&times;</button>
+        </div>
+        <form id="editLineForm" method="POST" class="space-y-4">
+            @csrf
+            @method('PUT')
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kode Line <span class="text-rose-500">*</span></label>
+                <input type="text" id="edit_line_code" name="line_code" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Line / Area <span class="text-rose-500">*</span></label>
+                <input type="text" id="edit_line_name" name="line_name" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Status Line</label>
+                <select id="edit_line_status" name="status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <option value="active">Active (Beroperasi)</option>
+                    <option value="inactive">Inactive (Maintenance / Off)</option>
+                </select>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                <button type="button" onclick="closeEditModal('editLineModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 bg-slate-100 rounded-lg transition">Batal</button>
+                <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm transition">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ==================== MODAL EDIT MASTER DEFECT ==================== -->
+<div id="editDefectModal" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center hidden p-4 animate-fade-in" onclick="closeEditModal('editDefectModal')">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 max-w-lg w-full p-6 text-left" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+            <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+                Edit Jenis Defect
+            </h3>
+            <button type="button" onclick="closeEditModal('editDefectModal')" class="text-slate-400 hover:text-slate-600 text-lg font-bold leading-none">&times;</button>
+        </div>
+        <form id="editDefectForm" method="POST" class="space-y-4">
+            @csrf
+            @method('PUT')
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kode Defect <span class="text-rose-500">*</span></label>
+                <input type="text" id="edit_defect_code" name="defect_code" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Defect / Kerusakan <span class="text-rose-500">*</span></label>
+                <input type="text" id="edit_defect_name" name="defect_name" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kategori Defect</label>
+                <input type="text" id="edit_defect_category" name="category" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Status Defect</label>
+                <select id="edit_defect_status" name="status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <option value="active">Active (Digunakan)</option>
+                    <option value="inactive">Inactive (Nonaktif)</option>
+                </select>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                <button type="button" onclick="closeEditModal('editDefectModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 bg-slate-100 rounded-lg transition">Batal</button>
+                <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-lg shadow-sm transition">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ==================== MODAL EDIT MASTER LOCATION ==================== -->
+<div id="editLocationModal" class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center hidden p-4 animate-fade-in" onclick="closeEditModal('editLocationModal')">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 max-w-lg w-full p-6 text-left" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+            <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                Edit Lokasi Gudang
+            </h3>
+            <button type="button" onclick="closeEditModal('editLocationModal')" class="text-slate-400 hover:text-slate-600 text-lg font-bold leading-none">&times;</button>
+        </div>
+        <form id="editLocationForm" method="POST" class="space-y-4">
+            @csrf
+            @method('PUT')
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kode Lokasi / Rak <span class="text-rose-500">*</span></label>
+                <input type="text" id="edit_location_code" name="location_code" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Area / Keterangan <span class="text-rose-500">*</span></label>
+                <input type="text" id="edit_location_name" name="location_name" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Status Lokasi</label>
+                <select id="edit_location_status" name="status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <option value="active">Active (Dapat Digunakan)</option>
+                    <option value="inactive">Inactive (Penuh / Perbaikan)</option>
+                </select>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                <button type="button" onclick="closeEditModal('editLocationModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 bg-slate-100 rounded-lg transition">Batal</button>
+                <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm transition">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+    function openEditPartModal(part) {
+        document.getElementById('editPartForm').action = '/master-data/parts/' + part.id;
+        document.getElementById('edit_part_number').value = part.part_number || '';
+        document.getElementById('edit_product_name').value = part.product_name || '';
+        document.getElementById('edit_specification').value = part.specification || '';
+        document.getElementById('edit_customer').value = part.customer || '';
+        document.getElementById('edit_part_status').value = part.status || 'active';
+        document.getElementById('editPartModal').classList.remove('hidden');
+    }
+
+    function openEditLineModal(line) {
+        document.getElementById('editLineForm').action = '/master-data/lines/' + line.id;
+        document.getElementById('edit_line_code').value = line.line_code || '';
+        document.getElementById('edit_line_name').value = line.line_name || '';
+        document.getElementById('edit_line_status').value = line.status || 'active';
+        document.getElementById('editLineModal').classList.remove('hidden');
+    }
+
+    function openEditDefectModal(defect) {
+        document.getElementById('editDefectForm').action = '/master-data/defects/' + defect.id;
+        document.getElementById('edit_defect_code').value = defect.defect_code || '';
+        document.getElementById('edit_defect_name').value = defect.defect_name || '';
+        document.getElementById('edit_defect_category').value = defect.category || '';
+        document.getElementById('edit_defect_status').value = defect.status || 'active';
+        document.getElementById('editDefectModal').classList.remove('hidden');
+    }
+
+    function openEditLocationModal(location) {
+        document.getElementById('editLocationForm').action = '/master-data/locations/' + location.id;
+        document.getElementById('edit_location_code').value = location.location_code || '';
+        document.getElementById('edit_location_name').value = location.location_name || '';
+        document.getElementById('edit_location_status').value = location.status || 'active';
+        document.getElementById('editLocationModal').classList.remove('hidden');
+    }
+
+    function closeEditModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) modal.classList.add('hidden');
+    }
+
+    // Close on Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            ['editPartModal', 'editLineModal', 'editDefectModal', 'editLocationModal'].forEach(id => closeEditModal(id));
+        }
+    });
+</script>
+@endpush
 @endsection

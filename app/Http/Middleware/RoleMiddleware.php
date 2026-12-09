@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Middleware/RoleMiddleware.php
+ * Fungsi: Middleware otorisasi multi-role
+ * Deskripsi: Mengecek kecocokan role pengguna terhadap daftar role yang diizinkan pada rute terkait.
+ */
+
 namespace App\Http\Middleware;
 
 use Closure;

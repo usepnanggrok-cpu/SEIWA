@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: config/dompdf.php
+ * Fungsi: Konfigurasi library DomPDF
+ * Deskripsi: Mengatur rendering font, margin halaman, orientasi kertas, dan opsi eksekusi PHP pada pembuatan PDF.
+ */
+
 return [
 
     /*

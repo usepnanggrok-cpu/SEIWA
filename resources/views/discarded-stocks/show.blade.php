@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/discarded-stocks/show.blade.php
+    Fungsi: Halaman rincian data modul discarded-stocks
+    Deskripsi: Menampilkan informasi mendetail dan status riwayat terkait entitas spesifik pada modul discarded-stocks.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Detail Data Reject - ' . ($item->inspection->inspection_code ?? $item->part_number))
@@ -48,7 +53,7 @@
             </div>
             <div class="text-right">
                 <span class="text-[10px] font-bold text-slate-400 uppercase block">Jumlah Reject</span>
-                <div class="text-3xl font-black text-rose-600">{{ number_format($item->quantity) }} pcs</div>
+                <div class="text-xl sm:text-2xl font-black text-rose-600">{{ number_format($item->quantity) }} pcs</div>
             </div>
         </div>
 

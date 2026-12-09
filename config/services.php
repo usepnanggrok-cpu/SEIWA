@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: config/services.php
+ * Fungsi: Konfigurasi layanan pihak ketiga
+ * Deskripsi: Menyimpan kredensial dan endpoint integrasi API eksternal.
+ */
+
 return [
 
     /*

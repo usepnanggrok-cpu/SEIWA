@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/warehouse/create.blade.php
+    Fungsi: Formulir tambah data modul warehouse
+    Deskripsi: Menyediakan form input terstruktur untuk menambahkan entitas baru pada modul warehouse.
+--}}
 @extends('layouts.app')
 
 @section('title', 'Tambah Item Stok Gudang - PT. Seiwa Indonesia')

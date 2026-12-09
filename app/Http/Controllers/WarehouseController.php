@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Controllers/WarehouseController.php
+ * Fungsi: Controller stok gudang produk jadi
+ * Deskripsi: Mengelola pencatatan stok vanbelt yang telah lulus QC, mutasi inventaris, dan pencetakan berita acara.
+ */
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Warehouse\StoreWarehouseStockRequest;
@@ -159,6 +165,13 @@ class WarehouseController extends Controller
             $handle = fopen('php://output', 'w');
             fprintf($handle, chr(0xEF).chr(0xBB).chr(0xBF)); // BOM UTF-8
 
+            fputcsv($handle, ['PT. SEIWA INDONESIA - QC VANBELT']);
+            fputcsv($handle, ['LAPORAN DATA STOK GUDANG FINISHED GOODS']);
+            fputcsv($handle, ['Waktu Cetak', now()->translatedFormat('d F Y H:i:s')]);
+            fputcsv($handle, ['Dicetak Oleh', Auth::user()?->name ?? 'System']);
+            fputcsv($handle, ['Total Item', $items->count(), 'Total Stok Tersedia', $items->sum('available_stock').' pcs']);
+            fputcsv($handle, []);
+
             fputcsv($handle, [
                 'Kode Barang', 'Nomor Part', 'Nama Produk', 'Nomor Lot',
                 'Jumlah Total', 'Stok Tersedia', 'Status', 'Lokasi Rak',
@@ -179,6 +192,9 @@ class WarehouseController extends Controller
                     $item->notes ?? '-',
                 ]);
             }
+
+            fputcsv($handle, []);
+            fputcsv($handle, ['TOTAL', '', '', '', $items->sum('quantity'), $items->sum('available_stock')]);
             fclose($handle);
         }, $filename, [
             'Content-Type' => 'text/csv; charset=UTF-8',

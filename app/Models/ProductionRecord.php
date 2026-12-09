@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Models/ProductionRecord.php
+ * Fungsi: Model pencatatan produksi harian
+ * Deskripsi: Menyimpan riwayat agregat jumlah produksi per shift, lini, dan part number untuk evaluasi berkala.
+ */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;

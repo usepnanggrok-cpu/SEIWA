@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Services/QrCodeService.php
+ * Fungsi: Service pembuatan kode QR
+ * Deskripsi: Menghasilkan string format kode QR untuk pelabelan batch inspeksi dan identifikasi cepat lot vanbelt.
+ */
+
 namespace App\Services;
 
 /**

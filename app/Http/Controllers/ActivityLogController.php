@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Controllers/ActivityLogController.php
+ * Fungsi: Controller log aktivitas
+ * Deskripsi: Menampilkan daftar riwayat audit aktivitas dan perubahan sistem oleh pengguna.
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;

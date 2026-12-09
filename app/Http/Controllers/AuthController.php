@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Controllers/AuthController.php
+ * Fungsi: Controller autentikasi pengguna
+ * Deskripsi: Menangani proses login, logout, reset password, dan pembaruan profil user.
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\SystemSetting;

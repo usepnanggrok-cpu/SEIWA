@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: routes/admin.php
+ * Fungsi: Rute manajemen administrator
+ * Deskripsi: Mendefinisikan endpoint untuk pengelolaan user, master data, log aktivitas, dan pengaturan sistem.
+ */
+
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\MasterDataController;
 use App\Http\Controllers\ReportController;

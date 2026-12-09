@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Services/QualityControlService.php
+ * Fungsi: Service analisis Quality Control
+ * Deskripsi: Menghitung persentase kelulusan, tingkat cacat, dan menentukan kepatuhan terhadap standar mutu.
+ */
+
 namespace App\Services;
 
 use App\Models\Inspection;

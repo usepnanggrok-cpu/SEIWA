@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: routes/tracking.php
+ * Fungsi: Rute pelacakan produksi V-Belt
+ * Deskripsi: Mendefinisikan rute tracking ritme produksi harian dan perbandingan komparasi antarperiode.
+ */
+
 use App\Http\Controllers\TrackingController;
 use Illuminate\Support\Facades\Route;
 

@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * File: app/Http/Controllers/TrackingController.php
+ * Fungsi: Controller tracking produksi V-Belt
+ * Deskripsi: Memantau kuantitas output produksi harian, perbandingan performa antar periode (hari/minggu/bulan), dan ekspor data.
+ */
+
 namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
@@ -8,6 +14,7 @@ use App\Models\MasterLine;
 use App\Models\MasterPart;
 use App\Models\ProductionRecord;
 use App\Models\User;
+use App\Services\ExcelXmlBuilder;
 use App\Services\ProductionTrackingService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -279,21 +286,121 @@ class TrackingController extends Controller
     {
         $data = $this->trackingService->buildTrackingData($request);
 
+        $orientation = in_array($request->get('orientation'), ['portrait', 'landscape']) ? $request->get('orientation') : 'landscape';
+        $isPrint = $request->get('action') === 'print';
+
+        $data['orientation'] = $orientation;
+        $data['isPrint'] = $isPrint;
+
         $pdf = Pdf::loadView('tracking.pdf', $data)
-            ->setPaper('a4', 'landscape')
+            ->setPaper('a4', $orientation)
+            ->setOption('isPhpEnabled', true)
             ->setOption('isRemoteEnabled', true);
 
         $filename = 'Laporan-Tracking-VBelt-'.now()->format('Ymd-His').'.pdf';
+
+        if ($isPrint || $request->get('action') === 'stream') {
+            return $pdf->stream($filename);
+        }
 
         return $pdf->download($filename);
     }
 
     /**
-     * Export Tracking Report to Excel/CSV
+     * Export Tracking Report to Excel (.xls native SpreadsheetML)
      */
-    public function exportExcel(Request $request): StreamedResponse
+    public function exportExcel(Request $request)
     {
-        return $this->exportCsv($request);
+        $data = $this->trackingService->buildTrackingData($request, false);
+        $records = $data['records'];
+        $filename = 'Tracking-VBelt-'.now()->format('Ymd-His').'.xls';
+
+        $columns = [
+            ['title' => 'No', 'width' => 36],
+            ['title' => 'Tanggal', 'width' => 82],
+            ['title' => 'Nomor Part', 'width' => 92],
+            ['title' => 'Nama Produk', 'width' => 170],
+            ['title' => 'Line', 'width' => 70],
+            ['title' => 'Shift', 'width' => 65],
+            ['title' => 'Nomor Lot', 'width' => 90],
+            ['title' => 'Total Produksi', 'width' => 88],
+            ['title' => 'Diperiksa', 'width' => 78],
+            ['title' => 'Lulus (OK)', 'width' => 80],
+            ['title' => 'Reject (NG)', 'width' => 80],
+            ['title' => 'Belum Diperiksa', 'width' => 88],
+            ['title' => 'Pass Rate', 'width' => 68],
+            ['title' => 'Reject Rate', 'width' => 68],
+            ['title' => 'Status', 'width' => 85],
+        ];
+
+        $metaItems = [
+            ['label' => 'Periode', 'value' => $data['periodLabel'], 'span' => 5],
+            ['label' => 'Waktu Cetak', 'value' => now()->translatedFormat('d F Y H:i:s'), 'span' => 5],
+            ['label' => 'Dicetak Oleh', 'value' => Auth::user()?->name ?? 'System', 'span' => 5],
+        ];
+
+        $kpiItems = [
+            ['label' => 'TOTAL PRODUKSI', 'value' => number_format($data['kpi']['total_production']).' pcs', 'style' => 'KpiValNavy', 'span' => 3],
+            ['label' => 'SUDAH DIPERIKSA', 'value' => number_format($data['kpi']['total_inspected']).' pcs', 'style' => 'KpiValNavy', 'span' => 3],
+            ['label' => 'LULUS (OK)', 'value' => number_format($data['kpi']['total_ok']).' pcs', 'style' => 'KpiValOk', 'span' => 3],
+            ['label' => 'REJECT (NG)', 'value' => number_format($data['kpi']['total_ng']).' pcs', 'style' => 'KpiValNg', 'span' => 3],
+            ['label' => 'PASS / REJECT RATE', 'value' => $data['kpi']['pass_rate'].'% / '.$data['kpi']['reject_rate'].'%', 'style' => 'KpiValOk', 'span' => 3],
+        ];
+
+        $rows = [];
+        foreach ($records as $index => $row) {
+            $alt = $index % 2 === 1 ? 'Alt' : '';
+            $status = $row->row_status ?? 'Selesai';
+            $statusStyle = $status === 'Selesai' ? 'BadgeOk' : ($status === 'Menunggu QC' ? 'BadgeWarn' : 'BadgeBlue');
+
+            $rows[] = [
+                ['value' => $index + 1, 'type' => 'Number', 'style' => 'CellCenter'.$alt],
+                ['value' => Carbon::parse($row->production_date)->format('d/m/Y'), 'style' => 'CellCenter'.$alt],
+                ['value' => $row->part_number, 'style' => 'CellCode'.$alt],
+                ['value' => $row->product_name ?? '-', 'style' => 'CellLeft'.$alt],
+                ['value' => $row->production_line, 'style' => 'CellCenter'.$alt],
+                ['value' => $row->shift ?? 'Shift 1', 'style' => 'CellCenter'.$alt],
+                ['value' => $row->lot_number, 'style' => 'CellCenter'.$alt],
+                ['value' => (int) $row->quantity, 'type' => 'Number', 'style' => 'CellNum'.$alt],
+                ['value' => (int) $row->row_inspected, 'type' => 'Number', 'style' => 'CellNum'.$alt],
+                ['value' => (int) $row->row_ok, 'type' => 'Number', 'style' => 'CellOk'.$alt],
+                ['value' => (int) $row->row_ng, 'type' => 'Number', 'style' => 'CellNg'.$alt],
+                ['value' => (int) $row->row_uninspected, 'type' => 'Number', 'style' => 'CellWarn'.$alt],
+                ['value' => $row->row_pass_rate.'%', 'style' => 'CellPct'.$alt],
+                ['value' => $row->row_reject_rate.'%', 'style' => 'CellPct'.$alt],
+                ['value' => $status, 'style' => $statusStyle],
+            ];
+        }
+
+        $totalRow = [
+            ['value' => 'TOTAL AKUMULASI', 'style' => 'TotalNavy', 'merge' => 7],
+            ['value' => (int) $data['kpi']['total_production'], 'type' => 'Number', 'style' => 'TotalNavy'],
+            ['value' => (int) $data['kpi']['total_inspected'], 'type' => 'Number', 'style' => 'TotalNavy'],
+            ['value' => (int) $data['kpi']['total_ok'], 'type' => 'Number', 'style' => 'TotalOk'],
+            ['value' => (int) $data['kpi']['total_ng'], 'type' => 'Number', 'style' => 'TotalNg'],
+            ['value' => (int) $data['kpi']['uninspected'], 'type' => 'Number', 'style' => 'TotalWarn'],
+            ['value' => $data['kpi']['pass_rate'].'%', 'style' => 'TotalPct'],
+            ['value' => $data['kpi']['reject_rate'].'%', 'style' => 'TotalNg'],
+            ['value' => '', 'style' => 'TotalNavy'],
+        ];
+
+        $xml = ExcelXmlBuilder::build(
+            'Tracking Produksi',
+            'PT. SEIWA INDONESIA - TRACKING PRODUKSI & HASIL QC V-BELT',
+            $metaItems,
+            $kpiItems,
+            $columns,
+            $rows,
+            $totalRow,
+            'HeaderNavy'
+        );
+
+        return response($xml, 200, [
+            'Content-Type' => 'application/vnd.ms-excel; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+            'Pragma' => 'no-cache',
+            'Expires' => '0',
+        ]);
     }
 
     /**
@@ -319,7 +426,7 @@ class TrackingController extends Controller
             fwrite($handle, "\xEF\xBB\xBF"); // UTF-8 BOM
 
             // Company Title
-            fputcsv($handle, ['SEIWA - MITSUBOSHI QC VANBELT']);
+            fputcsv($handle, ['PT. SEIWA INDONESIA - QC VANBELT']);
             fputcsv($handle, ['QUALITY CONTROL PRODUCTION TRACKING REPORT']);
             fputcsv($handle, ['Periode', $data['periodLabel']]);
             fputcsv($handle, ['Tanggal Cetak', now()->translatedFormat('d F Y H:i:s')]);

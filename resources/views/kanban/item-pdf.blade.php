@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/kanban/item-pdf.blade.php
+    Fungsi: Template cetak dokumen PDF: kanban
+    Deskripsi: Menata tata letak (layout) cetak PDF untuk dokumen kanban agar rapi dan siap cetak/arsip.
+--}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -20,7 +25,7 @@
         .header-table {
             width: 100%;
             border-collapse: collapse;
-            border-bottom: 2.5px solid #011c40;
+            border-bottom: 2.5px solid #005B94;
             padding-bottom: 8px;
             margin-bottom: 12px;
         }
@@ -30,7 +35,7 @@
         .company-name {
             font-size: 14px;
             font-weight: bold;
-            color: #011c40;
+            color: #005B94;
             letter-spacing: 0.5px;
         }
         .company-sub {
@@ -40,7 +45,7 @@
             line-height: 1.3;
         }
         .report-title-box {
-            background-color: #011c40;
+            background-color: #005B94;
             color: #ffffff;
             padding: 6px 12px;
             font-size: 11px;
@@ -75,7 +80,7 @@
         .section-title {
             font-size: 9.5px;
             font-weight: bold;
-            color: #011c40;
+            color: #005B94;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             border-left: 3px solid #2563eb;
@@ -110,7 +115,7 @@
         .showcase-table {
             width: 100%;
             border-collapse: collapse;
-            border: 1.5px solid #011c40;
+            border: 1.5px solid #005B94;
             border-radius: 6px;
             background-color: #f8fafc;
             margin-bottom: 12px;
@@ -210,7 +215,7 @@
                 <div style="background-color: #ffffff; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; display: inline-block;">
                     {!! $qrCodeSvg !!}
                 </div>
-                <div style="font-family: monospace; font-size: 9px; font-weight: bold; color: #011c40; margin-top: 5px;">
+                <div style="font-family: monospace; font-size: 9px; font-weight: bold; color: #005B94; margin-top: 5px;">
                     {{ $inspection->inspection_code }}
                 </div>
                 <div style="font-size: 7px; color: #64748b; margin-top: 2px;">
@@ -221,7 +226,7 @@
             <!-- Kolom 2: Identitas Part & Ringkasan -->
             <td style="width: 45%; padding: 0 12px; border-right: 1px solid #cbd5e1;">
                 <div style="font-size: 7.5px; color: #64748b; text-transform: uppercase; font-weight: bold;">Nomor Part:</div>
-                <div style="font-size: 15px; font-weight: bold; color: #011c40; font-family: monospace; margin-bottom: 3px;">
+                <div style="font-size: 15px; font-weight: bold; color: #005B94; font-family: monospace; margin-bottom: 3px;">
                     {{ $inspection->part_number }}
                 </div>
                 <div style="font-size: 10px; font-weight: bold; color: #1e293b; margin-bottom: 6px;">
